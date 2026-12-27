@@ -520,6 +520,7 @@
   }
 
   .sc-dialog {
+    margin: auto;
     inline-size: min(calc(100% - 2rem), var(--sc-dialog-width, 27rem));
     max-inline-size: none;
     max-block-size: calc(100% - 2rem);

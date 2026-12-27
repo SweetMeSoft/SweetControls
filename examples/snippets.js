@@ -98,6 +98,11 @@ export function DateField({ label, ...props }) {
 @import "@sweetmesoft/sweetcontrols/forms.css";
 @import "@sweetmesoft/sweetcontrols/table.css";`,
 
+  "start-tailwind": `/* Tailwind resets every element, so its base layer goes first and its utilities last. */
+@layer theme, base, sweetcontrols, components, utilities;
+@import "tailwindcss";
+@import "@sweetmesoft/sweetcontrols/all.css";`,
+
   theming: `import { applyPalette } from "@sweetmesoft/sweetcontrols/theme";
 
 // One brand color is enough. Any tone can be replaced.

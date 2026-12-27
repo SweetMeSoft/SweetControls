@@ -95,6 +95,20 @@ Only the current page has DOM rows. Local data caches its search index and reuse
 
 Set `data-sc-theme` to `"system"`, `"light"`, or `"dark"` on the document or a section. System mode follows the operating system. Scoped themes and custom properties inherit through the DOM. SweetControls applies packaged styles in the `sweetcontrols` cascade layer.
 
+### Combine with Tailwind or another reset
+
+A reset such as Tailwind's sets margins, borders, and backgrounds on every element, so it must come before SweetControls. Declare the layer order before any import. Utilities placed last still override the controls.
+
+```css
+@layer theme, base, sweetcontrols, components, utilities;
+@import "tailwindcss";
+@import "@sweetmesoft/sweetcontrols/all.css";
+```
+
+A reset outside any layer always wins over layered styles. Import it into one with `@import "reset.css" layer(base);`.
+
+### Built-in palettes
+
 Load `@sweetmesoft/sweetcontrols/themes.css` to use the built-in `teal`, `cobalt`, `plum`, and `copper` palettes. Set `data-sc-palette` independently of the light or dark mode. Apply it on `<html>` for the whole page or on a container to recolor just one section. The playground has a Palette selector and a separate Theme selector.
 
 ```html

@@ -61,3 +61,30 @@ test("toasts dismiss by keyboard and timed delivery pauses while focused", async
   await page.clock.fastForward(1500);
   await expect(region).toBeEmpty();
 });
+
+test("dialogs stay centered and drawers stay at the edge after a global reset", async ({ page }) => {
+  await page.goto("/");
+  await page.setContent(`<!doctype html>
+    <style>@layer base { *, ::backdrop { margin: 0; padding: 0; border: 0 solid; } }</style>
+    <link rel="stylesheet" href="/src/all.css">
+    <dialog class="sc-dialog" data-sc-motion="off">Dialog</dialog>
+    <dialog class="sc-dialog sc-drawer" data-sc-motion="off">Drawer</dialog>`);
+
+  async function gaps(selector) {
+    return page.locator(selector).evaluate((dialog) => {
+      dialog.showModal();
+      const { left, top, right, bottom } = dialog.getBoundingClientRect();
+      const { clientWidth, clientHeight } = document.documentElement;
+      dialog.close();
+      return { left, top, right: clientWidth - right, bottom: clientHeight - bottom };
+    });
+  }
+
+  const dialog = await gaps(".sc-dialog:not(.sc-drawer)");
+  expect(dialog.left).toBeGreaterThan(16);
+  expect(Math.abs(dialog.left - dialog.right)).toBeLessThan(2);
+  expect(Math.abs(dialog.top - dialog.bottom)).toBeLessThan(2);
+  const drawer = await gaps(".sc-drawer");
+  expect(drawer).toMatchObject({ top: 0, right: 0, bottom: 0 });
+  expect(drawer.left).toBeGreaterThan(16);
+});
