@@ -97,7 +97,7 @@
 
   /* The label rests inside the field only while the field is empty and unfocused. */
   .sc-float:is(
-    :has(.sc-input:not(.sc-combobox-input):placeholder-shown:not(:focus)),
+    :has(.sc-input:not(.sc-combobox-input, [hidden]):placeholder-shown:not(:focus)),
     :has(.sc-combobox-input:placeholder-shown:not(:focus)):not(:has(.sc-combobox-chip)),
     :has(> .sc-select:not([hidden], [multiple], :focus) option[value=""]:checked)
   ) > .sc-label {
@@ -175,6 +175,8 @@
 
   .sc-segmented > :is(label:has(:focus-visible), button:focus-visible) { outline: 2px solid var(--sc-focus); outline-offset: 1px; }
   .sc-segmented > :is(label:has(:disabled), button:disabled) { opacity: 0.5; cursor: not-allowed; }
+
+  .sc-number { font-variant-numeric: tabular-nums; }
 
   .sc-password {
     display: flex;

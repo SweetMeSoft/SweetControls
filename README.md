@@ -59,6 +59,10 @@ For a floating label, wrap a control in `sc-float` and put its `sc-label` last. 
 
 `sc-icon-field` positions an SVG before or after an input. `sc-segmented` turns a radio group, or buttons with `aria-pressed`, into a segmented control.
 
+## Format numbers and currency
+
+Call `enhanceNumberInput(input, { locale, format })` from `@sweetmesoft/sweetcontrols/number` on a labelled `input[type="number"]` with an ID. `format` takes `Intl.NumberFormat` options, such as `{ style: "currency", currency: "COP" }`. Grouping and symbols appear while typing, and the native input keeps the plain value for form submission, validation, reset, and framework bindings. Decimals follow the native `step`, so use `step="0.01"` for cents. For percentages use `{ style: "unit", unit: "percent" }`, which keeps 25 as 25%. Values set from code are formatted on their own.
+
 ## Display patterns
 
 Load `@sweetmesoft/sweetcontrols/display.css` for CSS-only patterns: `sc-card`, `sc-avatar` and `sc-avatar-group`, `sc-chip`, `sc-count` (place it in `sc-overlay` to pin it to a control), `sc-divider`, `sc-toolbar`, `sc-spinner`, `sc-skeleton`, and `sc-steps`. Mark the active step with `aria-current="step"`; later steps render as pending. An `sc-accordion` wrapper joins several `sc-disclosure` elements, and a shared `name` on the native `<details>` keeps one open at a time.

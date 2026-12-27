@@ -126,7 +126,18 @@ applyPalette(document.documentElement, { accent: "#7c3aed", danger: "#be123c" })
   <label class="sc-label" for="country">Country</label>
 </div>`,
 
-  forms: `<div class="sc-field">
+  forms: `<label class="sc-label" for="total">Invoice total</label>
+<input class="sc-input" id="total" name="total" type="number" min="0" step="1" value="1250000">
+<script type="module">
+  import { enhanceNumberInput } from "@sweetmesoft/sweetcontrols/number";
+  // Shows $ 1.250.000 and still submits 1250000.
+  enhanceNumberInput(document.querySelector("#total"), {
+    locale: "es-CO",
+    format: { style: "currency", currency: "COP" },
+  });
+</script>
+
+<div class="sc-field">
   <label class="sc-label" for="customer">Find a customer</label>
   <div class="sc-icon-field">
     <svg>…</svg>

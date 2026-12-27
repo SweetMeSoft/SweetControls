@@ -95,6 +95,7 @@ test("shipped browser assets stay within transfer budgets", async () => {
     [manifest.exports["./datepicker.css"], 1350, 1550],
     [manifest.exports["./datepicker"].default, 2750, 3150],
     [manifest.exports["./menu"].default, 850, 1000],
+    [manifest.exports["./number"].default, 3350, 3850],
     [manifest.exports["./tabs"].default, 1100, 1250],
     [manifest.exports["./table.css"], 900, 1050],
     [manifest.exports["./table"].default, 3700, 4300],

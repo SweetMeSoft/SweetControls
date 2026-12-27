@@ -290,6 +290,16 @@
           <output class="sc-hint" id="price-preview" for="sample-price" aria-label="Formatted sample price"></output>
         </div>
         <div class="sc-field">
+          <label class="sc-label" for="invoice-total">Invoice total</label>
+          <input class="sc-input" id="invoice-total" name="total" type="number" min="0" step="1" value="1250000" aria-describedby="invoice-hint">
+          <p class="sc-hint" id="invoice-hint">Formatted while typing. Submits <output id="invoice-value"></output></p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="exchange-rate">Adjustment in dollars</label>
+          <input class="sc-input" id="exchange-rate" name="adjustment" type="number" min="-5000" step="0.01" value="-45.5">
+          <p class="sc-hint">Accepts negatives. The arrow keys follow the step.</p>
+        </div>
+        <div class="sc-field">
           <label class="sc-label" for="sample-password">Sample password</label>
           <div class="sc-password">
             <input class="sc-input" id="sample-password" type="password" autocomplete="new-password" value="vanilla-demo">

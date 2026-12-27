@@ -4,6 +4,7 @@ export * from "./dialog.js";
 export * from "./files.js";
 export * from "./forms.js";
 export * from "./menu.js";
+export * from "./number.js";
 export * from "./table.js";
 export * from "./tabs.js";
 export * from "./theme.js";

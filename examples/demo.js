@@ -2,6 +2,7 @@ import { confirmAction, confirmDialog } from "../src/dialog.js";
 import { enhanceDatePicker } from "../src/datepicker.js";
 import { bindMenu } from "../src/menu.js";
 import { enhanceCombobox } from "../src/combobox.js";
+import { enhanceNumberInput } from "../src/number.js";
 import { bindFilePicker, uploadFiles } from "../src/files.js";
 import { bindNumberPreview, bindPasswordToggle } from "../src/forms.js";
 import { enhanceTabs } from "../src/tabs.js";
@@ -29,6 +30,15 @@ bindNumberPreview(document.querySelector("#sample-price"), document.querySelecto
   locale: "en-US",
   format: { style: "currency", currency: "USD" },
 });
+const invoice = document.querySelector("#invoice-total");
+const invoiceValue = document.querySelector("#invoice-value");
+const showInvoice = () => { invoiceValue.value = invoice.value || "nothing"; };
+enhanceNumberInput(invoice, { locale: "es-CO", format: { style: "currency", currency: "COP" } });
+enhanceNumberInput(document.querySelector("#exchange-rate"), { locale: "en-US", format: { style: "currency", currency: "USD" } });
+enhanceNumberInput(document.querySelector("#float-amount"), { locale: "es-CO" });
+invoice.addEventListener("input", showInvoice);
+invoice.form.addEventListener("reset", () => setTimeout(showInvoice));
+showInvoice();
 bindPasswordToggle(document.querySelector("#sample-password"), document.querySelector("#show-password"));
 document.querySelector("#form-examples").addEventListener("submit", (event) => event.preventDefault());
 

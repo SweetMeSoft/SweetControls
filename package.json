@@ -50,6 +50,10 @@
       "types": "./src/menu.d.ts",
       "default": "./src/menu.js"
     },
+    "./number": {
+      "types": "./src/number.d.ts",
+      "default": "./src/number.js"
+    },
     "./tabs": {
       "types": "./src/tabs.d.ts",
       "default": "./src/tabs.js"
