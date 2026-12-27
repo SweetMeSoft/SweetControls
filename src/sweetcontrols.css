@@ -29,7 +29,8 @@
     font-family: var(--sc-font);
   }
 
-  :where(.sc-button, .sc-input, .sc-select, .sc-choice, .sc-range, .sc-disclosure > summary):focus-visible {
+  :where(.sc-button, .sc-input, .sc-select, .sc-choice, .sc-range, .sc-disclosure > summary,
+    .sc-tab, .sc-tab-panel):focus-visible {
     outline: 2px solid var(--sc-focus);
     outline-offset: 2px;
   }
@@ -204,6 +205,32 @@
   }
 
   .sc-disclosure > summary { cursor: pointer; font-weight: 650; }
+
+  .sc-tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sc-space);
+    margin-block-end: 1rem;
+    border-block-end: 1px solid var(--sc-border);
+  }
+
+  .sc-tab {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--sc-control-height);
+    padding-inline: 0.625em;
+    border-block-end: 2px solid transparent;
+    color: var(--sc-text);
+    font-family: var(--sc-font);
+  }
+
+  .sc-tab[role="tab"] { text-decoration: none; }
+
+  .sc-tab[aria-selected="true"] {
+    border-block-end-color: currentColor;
+    color: var(--sc-accent);
+  }
 
   .sc-dialog {
     inline-size: min(calc(100% - 2rem), var(--sc-dialog-width, 27rem));

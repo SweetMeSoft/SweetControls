@@ -120,20 +120,34 @@
       <aside class="side">
         <section class="panel" aria-labelledby="feedback-title">
           <h2 id="feedback-title">Feedback</h2>
-          <div class="badges">
-            <span class="sc-badge" data-tone="success">Verified</span>
-            <span class="sc-badge" data-tone="warning">Pending</span>
-            <span class="sc-badge">Draft</span>
+          <div id="feedback-tabs">
+            <nav class="sc-tab-list" aria-label="Feedback views">
+              <a class="sc-tab" id="status-tab" href="#status-panel">Setup</a>
+              <a class="sc-tab" id="delivery-tab" href="#delivery-panel">Delivery</a>
+            </nav>
+            <div class="sc-tab-panel" id="status-panel" tabindex="0">
+              <div class="badges">
+                <span class="sc-badge" data-tone="success">Verified</span>
+                <span class="sc-badge" data-tone="warning">Pending</span>
+                <span class="sc-badge">Draft</span>
+              </div>
+              <p class="sc-message" data-tone="warning">Check notification settings before going live.</p>
+              <div class="sc-field">
+                <label class="sc-label" for="setup-progress">Setup progress</label>
+                <progress class="sc-progress" id="setup-progress" value="75" max="100">75%</progress>
+              </div>
+            </div>
+            <div class="sc-tab-panel" id="delivery-panel" tabindex="0">
+              <div class="sc-field">
+                <label class="sc-label" for="digest-limit">Maximum items per digest</label>
+                <input id="digest-limit" class="sc-range" type="range" min="5" max="20" value="10">
+              </div>
+              <details class="sc-disclosure">
+                <summary>What gets sent?</summary>
+                <p>Updates follow your schedule and use the delivery channel you choose.</p>
+              </details>
+            </div>
           </div>
-          <p class="sc-message" data-tone="warning">Check notification settings before going live.</p>
-          <div class="sc-field">
-            <label class="sc-label" for="setup-progress">Setup progress</label>
-            <progress class="sc-progress" id="setup-progress" value="75" max="100">75%</progress>
-          </div>
-          <details class="sc-disclosure">
-            <summary>What gets sent?</summary>
-            <p>Updates follow your schedule and use the delivery channel you choose.</p>
-          </details>
         </section>
         <section class="panel brand-preview" data-sc-theme="dark" aria-labelledby="brand-title">
           <h2 id="brand-title">Scoped theme</h2>

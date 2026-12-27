@@ -15,6 +15,10 @@
     "./dialog": {
       "types": "./src/dialog.d.ts",
       "default": "./src/dialog.js"
+    },
+    "./tabs": {
+      "types": "./src/tabs.d.ts",
+      "default": "./src/tabs.js"
     }
   },
   "scripts": {

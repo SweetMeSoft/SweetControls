@@ -1,11 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(async ({ page }) => {
-  await page.goto("/");
-});
-
 test("native form validation and serialization work with styled controls", async ({ page }) => {
+  await page.goto("/");
   const name = page.getByLabel("Display name");
   const save = page.getByRole("button", { name: "Save settings" });
   await name.clear();
@@ -29,6 +26,7 @@ test("native form validation and serialization work with styled controls", async
 });
 
 test("the dialog restores defaults, returns keyboard focus, and cancels when reopened", async ({ page }) => {
+  await page.goto("/");
   const name = page.getByLabel("Display name");
   const restore = page.getByRole("button", { name: "Restore defaults" });
   const dialog = page.getByRole("dialog");
@@ -49,6 +47,7 @@ test("the dialog restores defaults, returns keyboard focus, and cancels when reo
 });
 
 test("an aborted dialog can reopen and rejects overlapping calls", async ({ page }) => {
+  await page.goto("/");
   const result = await page.locator("#restore-dialog").evaluate(async (dialog) => {
     const { confirmDialog } = await import("/src/dialog.js");
     const controller = new AbortController();
@@ -66,6 +65,7 @@ test("an aborted dialog can reopen and rejects overlapping calls", async ({ page
 test("theme selection isolates scoped colors and the demo fits narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.goto("/");
   const theme = page.getByRole("combobox", { name: "Theme", exact: true });
   const primary = page.getByRole("button", { name: "Save settings" });
   const scoped = page.getByRole("link", { name: "View source" });
@@ -81,6 +81,7 @@ test("theme selection isolates scoped colors and the demo fits narrow screens", 
 });
 
 test("the form and dialog have no automated WCAG violations in either theme", async ({ page }) => {
+  await page.goto("/");
   const theme = page.getByRole("combobox", { name: "Theme", exact: true });
   for (const mode of ["light", "dark"]) {
     await theme.selectOption(mode);
@@ -93,6 +94,27 @@ test("the form and dialog have no automated WCAG violations in either theme", as
   expect(result.violations).toEqual([]);
 });
 
+test("tabs support deep links, keyboard selection, focus, and pointer input", async ({ page }) => {
+  await page.goto("/#delivery-panel");
+  const setup = page.getByRole("tab", { name: "Setup" });
+  const delivery = page.getByRole("tab", { name: "Delivery" });
+  await expect(delivery).toHaveAttribute("aria-selected", "true");
+  await expect(setup).toHaveAttribute("tabindex", "-1");
+  await expect(page.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+
+  await delivery.press("Home");
+  await expect(setup).toBeFocused();
+  await expect(setup).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#delivery-panel")).toBeHidden();
+  await setup.press("ArrowLeft");
+  await expect(delivery).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("tabpanel", { name: "Delivery" })).toBeFocused();
+
+  await setup.click();
+  await expect(page.getByRole("tabpanel", { name: "Setup" })).toBeVisible();
+});
+
 test("native controls work with JavaScript disabled", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   try {
@@ -102,6 +124,10 @@ test("native controls work with JavaScript disabled", async ({ browser, baseURL 
     await name.clear();
     await page.getByRole("button", { name: "Save settings" }).click();
     await expect(name).toBeFocused();
+    const link = page.getByRole("link", { name: "Delivery", exact: true });
+    await link.click();
+    await expect(page).toHaveURL(/#delivery-panel$/);
+    await expect(page.getByLabel("Setup progress")).toBeVisible();
     await page.getByText("What gets sent?").press("Enter");
     await expect(page.getByText("Updates follow your schedule", { exact: false })).toBeVisible();
   } finally {

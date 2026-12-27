@@ -1,4 +1,7 @@
 import { confirmDialog } from "../src/dialog.js";
+import { enhanceTabs } from "../src/tabs.js";
+
+enhanceTabs(document.querySelector("#feedback-tabs"));
 
 const theme = document.querySelector("#theme");
 theme.addEventListener("change", () => {

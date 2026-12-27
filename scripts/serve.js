@@ -7,6 +7,7 @@ const assets = new Map([
   ["/examples/demo.js", ["../examples/demo.js", "text/javascript"]],
   ["/src/sweetcontrols.css", ["../src/sweetcontrols.css", "text/css"]],
   ["/src/dialog.js", ["../src/dialog.js", "text/javascript"]],
+  ["/src/tabs.js", ["../src/tabs.js", "text/javascript"]],
 ]);
 
 const host = "127.0.0.1";

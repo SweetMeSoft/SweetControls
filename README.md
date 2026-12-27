@@ -2,7 +2,7 @@
 
 SweetControls is a lightweight library of native web controls by SweetMeSoft. It ships plain CSS and optional JavaScript modules with zero runtime dependencies. Use the same files from a static page or a framework application.
 
-Available controls include buttons, text fields, textareas, native selects, input groups, checkboxes, radios, ranges, progress bars, disclosure panels, badges, inline messages, and dialogs. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
+Available controls include buttons, text fields, textareas, native selects, input groups, checkboxes, radios, ranges, progress bars, disclosure panels, badges, inline messages, dialogs, and tabs. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
 
 ## Use the stylesheet
 
@@ -42,6 +42,23 @@ Override semantic tokens such as `--sc-surface`, `--sc-text`, and `--sc-focus`, 
 Style a native `<dialog>` with `sc-dialog`. Give it an accessible name and keep any dialog form outside other forms. Use `<form method="dialog">` with submit buttons whose values are `cancel` and `confirm`. Put `autofocus` on the cancel button for destructive actions.
 
 The optional `confirmDialog(dialog, { signal })` helper is exported from `@sweetmesoft/sweetcontrols/dialog`. It resolves to `true` only for the `confirm` result. Escape, other return values, and an abort signal resolve to `false`. The dialog must be connected and closed, and rejects overlapping calls. Abort the signal when a view that owns an open dialog is unmounted.
+
+## Enhance linked panels into tabs
+
+Mark up a list of links and place the linked panels directly under the same container. Give each link and panel a unique ID. Keep the panels visible in HTML so links and content are usable before the module runs. Use `tabindex="0"` on panels that start with non-focusable content.
+
+```html
+<div id="views">
+  <nav class="sc-tab-list" aria-label="Project views">
+    <a class="sc-tab" id="overview-tab" href="#overview">Overview</a>
+    <a class="sc-tab" id="activity-tab" href="#activity">Activity</a>
+  </nav>
+  <div class="sc-tab-panel" id="overview" tabindex="0">Project overview</div>
+  <div class="sc-tab-panel" id="activity" tabindex="0">Recent activity</div>
+</div>
+```
+
+Import `enhanceTabs` from `@sweetmesoft/sweetcontrols/tabs` and call `enhanceTabs(document.querySelector('#views'))` for that group. The module adds the ARIA tab semantics, selects the panel matching the initial URL fragment when available, and supports Left, Right, Home, and End. Arrow keys immediately select the focused tab. Render a new group when changing the list of tabs. [WAI-ARIA Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
 
 ## Run locally
 
