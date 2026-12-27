@@ -60,6 +60,40 @@ Each control specification will list supported states, keyboard and pointer beha
 | Data table | Local and server-side sort/filter/page modes, selection, loading and empty states, column and cell interactions, and progressive additions for editing, grouping, sticky columns, CSV export, and virtualization. [PrimeNG Table](https://primeng.dev/table) |
 | File upload | Browse and keyboard activation, drag and drop, multiple files, accepted types and size checks, progress, cancel, retry, and custom transports. [PrimeNG FileUpload](https://primeng.dev/fileupload) |
 
+## Migration priorities
+
+The order of work follows how SweetMeSoft applications use PrimeNG. A December 2026 scan of 14 Angular front ends counted the import statements for each module. Combined rows show the highest project count of their modules.
+
+| PrimeNG module | Imports | Projects | SweetControls | Status |
+| --- | --- | --- | --- | --- |
+| Button | 328 | 10 | `sc-button`, `sc-button-group` | Ready |
+| InputText, Textarea | 307 | 12 | `sc-input` | Ready |
+| Select | 161 | 12 | `sc-select`, `enhanceCombobox` | Ready. Needs a form adapter for programmatic values |
+| Dialog, ConfirmDialog | 201 | 10 | `sc-dialog`, `confirmDialog`, `confirmAction` | Ready |
+| FloatLabel, IconField | 162 | 10 | `sc-float`, `sc-icon-field` | Ready |
+| Table, Paginator | 137 | 11 | `enhanceTable` | Local and remote paging, sorting, filters, selection, numbered pages. Missing row expansion, column filter menus, grouping, editing, virtual scroll |
+| Tooltip | 116 | 6 | `bindTooltip` | Ready. Needs a one-line form without extra markup |
+| Toast, Message | 122 | 9 | `showToast`, `sc-message` | Ready |
+| Tag, Badge, Chip, Avatar | 127 | 5 | `sc-badge`, `sc-count`, `sc-chip`, `sc-avatar` | Ready |
+| Card, Divider, Toolbar, Skeleton, ProgressSpinner | 135 | 3 | `display.css` | Ready |
+| DynamicDialog | 64 | 3 | Native dialog hosted by the framework adapter | Pending |
+| DatePicker | 36 | 6 | `enhanceDatePicker` | Single dates. Missing ranges, multiple dates, month view, time |
+| Checkbox, ToggleSwitch, RadioButton, SelectButton | 80 | 4 | `sc-choice`, `sc-switch`, `sc-segmented` | Ready |
+| MultiSelect, AutoComplete | 32 | 5 | `enhanceCombobox` | Local options. Missing remote suggestions and select all |
+| InputNumber | 28 | 8 | `bindNumberPreview` | Missing in-place currency and grouping |
+| FileUpload | 23 | 3 | `bindFilePicker`, `uploadFiles` | Ready |
+| Password | 17 | 5 | `bindPasswordToggle` | Missing strength meter |
+| Tabs, Accordion, Steps, Stepper, Menu, Popover, Drawer | 49 | 4 | `enhanceTabs`, `sc-accordion`, `sc-steps`, `bindMenu`, `overlays.css` | Ready |
+| Chart | 15 | 3 | Separate module | Pending decision |
+
+Next, in order:
+
+1. **Framework adapters.** Publish optional Angular and React entry points over the same modules, starting with a `ControlValueAccessor` for the combobox, a dialog service, and a toast service. Forms that write values from code do not update the combobox today without a `change` event or `refresh()`.
+2. **Number input** with in-place currency and grouping while keeping a plain numeric form value.
+3. **Table additions**: row expansion, column filter menus, and CSV export, then virtual scroll.
+4. **Date ranges and time**, then remote combobox suggestions.
+5. **Pilot migration** of one small application to validate the API before publishing 1.0.
+
 ## Delivery sequence
 
 1. **Foundation.** Create the package boundaries, theme tokens, plain HTML examples, and browser test infrastructure. Ship the first vertical slice with a button, a field with label/help/error, a native select, and a confirmation dialog. Demonstrate submitting a native form and confirming a destructive action in light, dark, and system modes.
