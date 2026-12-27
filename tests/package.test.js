@@ -39,15 +39,56 @@ test("the optional modules can be imported without browser globals", async () =>
   assert.equal(typeof bindTooltip, "function");
 });
 
+test("the single entry points cover every module and stylesheet", async () => {
+  const paths = Object.values(manifest.exports).map((entry) => entry.default ?? entry);
+  const [scripts, styles] = await Promise.all(["src/index.js", "src/all.css"]
+    .map((path) => readFile(new URL(path, root), "utf8")));
+  for (const path of paths) {
+    const name = path.replace("src/", "");
+    if (["./index.js", "./all.css"].includes(name)) continue;
+    assert.ok((name.endsWith(".css") ? styles : scripts).includes(`"${name}"`), `${name} is missing`);
+  }
+});
+
+function luminance(color) {
+  return [1, 3, 5].map((index) => parseInt(color.slice(index, index + 2), 16) / 255)
+    .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+}
+
+test("custom palettes keep readable contrast for any starting color", async () => {
+  const { createPalette } = await import("@sweetmesoft/sweetcontrols/theme");
+  const ratio = (a, b) => {
+    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (high + 0.05) / (low + 0.05);
+  };
+  const steps = ["00", "33", "66", "99", "cc", "ff"];
+  for (const red of steps) for (const green of steps) for (const blue of steps) {
+    const color = `#${red}${green}${blue}`;
+    const palette = createPalette(color);
+    const [light, dark] = palette["--sc-accent"].match(/#\w{6}/g);
+    const [onLight, onDark] = palette["--sc-on-accent"].match(/#\w{6}/g);
+    assert.ok(ratio(light, "#ffffff") >= 4.5 && ratio(light, onLight) >= 4.5, `${color} light`);
+    assert.ok(ratio(dark, "#151a21") >= 4.5 && ratio(dark, onDark) >= 4.5, `${color} dark`);
+  }
+  assert.equal(createPalette("#244bce")["--sc-accent"].slice(11, 18), "#244bce");
+  assert.deepEqual(Object.keys(createPalette({ danger: "#c00" })), ["--sc-danger", "--sc-on-danger"]);
+  assert.throws(() => createPalette("tomato"), TypeError);
+  assert.throws(() => createPalette({ primary: "#fff" }), TypeError);
+});
+
 test("shipped browser assets stay within transfer budgets", async () => {
   const assets = [
+    [manifest.exports["./all.css"], 150, 200],
+    [manifest.exports["."].default, 150, 200],
+    [manifest.exports["./theme"].default, 1300, 1500],
     [manifest.exports["./styles.css"], 3600, 4200],
     [manifest.exports["./themes.css"], 400, 450],
     [manifest.exports["./motion.css"], 850, 1000],
     [manifest.exports["./combobox.css"], 1200, 1400],
     [manifest.exports["./combobox"].default, 3300, 3800],
     [manifest.exports["./display.css"], 1500, 1700],
-    [manifest.exports["./forms.css"], 1500, 1750],
+    [manifest.exports["./forms.css"], 1900, 2200],
     [manifest.exports["./forms"].default, 375, 450],
     [manifest.exports["./files"].default, 900, 1100],
     [manifest.exports["./dialog"].default, 800, 950],

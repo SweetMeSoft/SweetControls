@@ -10,7 +10,13 @@
     "url": "git+https://github.com/SweetMeSoft/SweetControls.git"
   },
   "files": ["src"],
+  "sideEffects": ["*.css"],
   "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./all.css": "./src/all.css",
     "./styles.css": "./src/sweetcontrols.css",
     "./themes.css": "./src/themes.css",
     "./motion.css": "./src/motion.css",
@@ -51,6 +57,10 @@
     "./table": {
       "types": "./src/table.d.ts",
       "default": "./src/table.js"
+    },
+    "./theme": {
+      "types": "./src/theme.d.ts",
+      "default": "./src/theme.js"
     },
     "./toast": {
       "types": "./src/toast.d.ts",
