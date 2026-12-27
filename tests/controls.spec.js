@@ -197,3 +197,42 @@ test("long selected options stay on one line", async ({ page }) => {
   }
   await expect(page.locator("option").first()).toHaveCSS("word-break", "normal");
 });
+
+test("floating labels use the width of narrow fields without covering their icons", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const long = "Etiqueta demasiado larga para este campo";
+  const controls = {
+    input: (value) => `<input class="sc-input" value="${value}" placeholder="0">`,
+    select: (value) => `<select class="sc-select"><option value=""></option><option ${value && "selected"}>${value}</option></select>`,
+    leading: (value) => `<div class="sc-icon-field"><svg></svg><input class="sc-input" value="${value}" placeholder="0"></div>`,
+    trailing: (value) => `<div class="sc-icon-field"><input class="sc-input" value="${value}" placeholder="0"><svg></svg></div>`,
+  };
+  const field = (variant, control, label, value) => `<div class="sc-float" style="width: 130px"
+    data-variant="${variant}" data-control="${control}" data-value="${value}">
+    ${controls[control](value)}<label class="sc-label">${label}</label></div>`;
+  await page.setContent(`<!doctype html><link rel="stylesheet" href="/src/all.css">
+    <body style="font: 16px sans-serif">${["on", "over", "in"].map((variant) => field(variant, "input", "Monto Límite", "5")
+      + Object.keys(controls).map((control) => ["", "5"].map((value) => field(variant, control, long, value)).join("")).join("")).join("")}`);
+
+  const labels = await page.locator(".sc-float").evaluateAll((fields) => fields.map((element) => {
+    const label = element.querySelector(".sc-label");
+    const box = element.getBoundingClientRect();
+    const { left, right } = label.getBoundingClientRect();
+    return {
+      ...element.dataset, name: label.textContent, cut: label.scrollWidth > label.clientWidth,
+      start: left - box.left, end: box.right - right,
+    };
+  }));
+  expect(labels).toHaveLength(27);
+  for (const { name, cut, start, end, ...details } of labels) {
+    const context = JSON.stringify({ name, start, end, ...details });
+    expect(cut, context).toBe(name === long);
+    if (!cut) continue;
+    const covers = details.value === "" || details.variant === "in";
+    const reserved = covers && ["select", "trailing"].includes(details.control);
+    expect(end, context).toBeGreaterThan(reserved ? 26 : -0.5);
+    expect(end, context).toBeLessThan(reserved ? 34 : 9);
+    if (details.control === "leading" && details.value === "") expect(start, context).toBeGreaterThan(30);
+  }
+});

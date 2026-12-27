@@ -66,7 +66,8 @@
     z-index: 1;
     inset-block-start: 0;
     inset-inline-start: 0.5rem;
-    max-inline-size: calc(100% - 2.5rem);
+    box-sizing: border-box;
+    max-inline-size: calc((100% - var(--_sc-float-up-gap, 1rem)) / 0.8125);
     padding-inline: 0.25rem;
     background: linear-gradient(transparent 45%, var(--sc-input-bg, var(--sc-surface)) 45%);
     color: var(--sc-text-muted);
@@ -85,15 +86,16 @@
   .sc-float:focus-within > .sc-label { color: var(--sc-focus); }
   .sc-float:has([aria-invalid="true"], :user-invalid) > .sc-label { color: var(--sc-danger); }
 
-  .sc-float[data-variant="over"] { --_sc-float-up: calc(-50% - 0.75rem); margin-block-start: 1.375rem; }
+  .sc-float[data-variant="over"] { --_sc-float-up: calc(-50% - 0.75rem); --_sc-float-up-gap: 0px; margin-block-start: 1.375rem; }
   .sc-float[data-variant="over"] > .sc-label { inset-inline-start: 0; padding-inline: 0; }
 
-  .sc-float[data-variant="in"] { --_sc-float-up: calc(1rem - 50%); --sc-control-height: 3.25rem; }
+  .sc-float[data-variant="in"] { --_sc-float-up: calc(1rem - 50%); --_sc-float-up-gap: var(--_sc-float-rest-gap, 1rem); --sc-control-height: 3.25rem; }
   .sc-float[data-variant="in"] :is(.sc-input:not(.sc-combobox-input), .sc-select, .sc-combobox-control) { padding-block: 1.375rem 0.25rem; }
   .sc-float[data-variant="in"] .sc-combobox-control::after { margin-block-start: -1.125rem; }
   .sc-float[data-variant="in"] .sc-combobox-input { min-block-size: 1.5rem; padding-block: 0; }
   .sc-float[data-variant="in"] .sc-date-button { inset-block: 0.5rem; }
   .sc-float:is([data-variant="in"], [data-variant="over"]) > .sc-label { background: none; }
+  .sc-float:has(.sc-select, .sc-date, .sc-input ~ svg) { --_sc-float-rest-gap: 2.5rem; }
 
   /* The label rests inside the field only while the field is empty and unfocused. */
   .sc-float:is(
@@ -102,6 +104,7 @@
     :has(> .sc-select:not([hidden], [multiple], :focus) option[value=""]:checked)
   ) > .sc-label {
     inset-inline-start: 0.5rem;
+    max-inline-size: calc(100% - var(--_sc-float-rest-gap, 1rem));
     padding-inline: 0.25rem;
     background: none;
     translate: 0 var(--_sc-float-rest);
@@ -109,7 +112,7 @@
     font-weight: 400;
   }
 
-  .sc-float:has(.sc-icon-field > svg + .sc-input:placeholder-shown:not(:focus)) > .sc-label { inset-inline-start: 2.125rem; }
+  .sc-float:has(.sc-icon-field > svg + .sc-input:placeholder-shown:not(:focus)) > .sc-label { inset-inline-start: 2.125rem; max-inline-size: calc(100% - 2.625rem); }
 
   .sc-float .sc-input:not(:focus)::placeholder { color: transparent; }
   .sc-float > .sc-select:not(:focus):has(option[value=""]:checked) { color: transparent; }
