@@ -1,0 +1,25 @@
+@layer sweetcontrols {
+  [data-sc-palette="teal"] {
+    --sc-accent: light-dark(#0f766e, #5eead4);
+    --sc-on-accent: light-dark(#ffffff, #042f2e);
+    --sc-focus: light-dark(#0e7168, #80f1dc);
+  }
+
+  [data-sc-palette="cobalt"] {
+    --sc-accent: light-dark(#244bce, #a8beff);
+    --sc-on-accent: light-dark(#ffffff, #142659);
+    --sc-focus: light-dark(#2956d8, #9cb6ff);
+  }
+
+  [data-sc-palette="plum"] {
+    --sc-accent: light-dark(#753c86, #edb1f7);
+    --sc-on-accent: light-dark(#ffffff, #391447);
+    --sc-focus: light-dark(#863a97, #edb1f7);
+  }
+
+  [data-sc-palette="copper"] {
+    --sc-accent: light-dark(#99511e, #ffbd87);
+    --sc-on-accent: light-dark(#ffffff, #401f0a);
+    --sc-focus: light-dark(#99511e, #ffc194);
+  }
+}

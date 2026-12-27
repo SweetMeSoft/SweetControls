@@ -36,10 +36,21 @@ document.querySelector("#send-toast").addEventListener("click", () => {
   showToast(document.querySelector("#notifications"), "Notification settings saved.", { tone: "success" });
 });
 
-const theme = document.querySelector("#theme");
-theme.addEventListener("change", () => {
-  document.documentElement.dataset.scTheme = theme.value;
-});
+for (const [id, attribute] of [["theme", "scTheme"], ["palette", "scPalette"]]) {
+  const picker = document.getElementById(id);
+  const key = `sweetcontrols:${id}`;
+  try {
+    const saved = localStorage.getItem(key);
+    if ([...picker.options].some((option) => option.value === saved)) picker.value = saved;
+  } catch {
+    // Appearance controls also work when browser storage is unavailable.
+  }
+  document.documentElement.dataset[attribute] = picker.value;
+  picker.addEventListener("change", () => {
+    document.documentElement.dataset[attribute] = picker.value;
+    try { localStorage.setItem(key, picker.value); } catch { /* The choice still applies to this page. */ }
+  });
+}
 
 const form = document.querySelector("#settings");
 const status = document.querySelector("#form-status");

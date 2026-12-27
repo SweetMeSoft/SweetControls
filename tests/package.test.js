@@ -37,6 +37,7 @@ test("the optional modules can be imported without browser globals", async () =>
 test("shipped browser assets stay within transfer budgets", async () => {
   const assets = [
     [manifest.exports["./styles.css"], 1750, 2100],
+    [manifest.exports["./themes.css"], 400, 450],
     [manifest.exports["./combobox.css"], 1050, 1200],
     [manifest.exports["./combobox"].default, 3300, 3800],
     [manifest.exports["./forms.css"], 750, 900],

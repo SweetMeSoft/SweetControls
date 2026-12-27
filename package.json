@@ -12,6 +12,7 @@
   "files": ["src"],
   "exports": {
     "./styles.css": "./src/sweetcontrols.css",
+    "./themes.css": "./src/themes.css",
     "./forms.css": "./src/forms.css",
     "./overlays.css": "./src/overlays.css",
     "./combobox.css": "./src/combobox.css",

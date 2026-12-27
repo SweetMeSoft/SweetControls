@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en" data-sc-theme="system">
+<html lang="en" data-sc-theme="system" data-sc-palette="teal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>SweetControls</title>
   <link rel="stylesheet" href="./src/sweetcontrols.css">
+  <link rel="stylesheet" href="./src/themes.css">
   <link rel="stylesheet" href="./src/forms.css">
   <link rel="stylesheet" href="./src/overlays.css">
   <link rel="stylesheet" href="./src/combobox.css">
@@ -17,13 +18,24 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="./">SweetControls</a>
-      <div class="theme-picker">
-        <label class="sc-label" for="theme">Theme</label>
-        <select class="sc-select" id="theme">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
+      <div class="appearance" role="group" aria-label="Appearance">
+        <div class="theme-picker">
+          <label class="sc-label" for="theme">Theme</label>
+          <select class="sc-select" id="theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="theme-picker">
+          <label class="sc-label palette-label" for="palette"><span class="palette-swatch" aria-hidden="true"></span>Palette</label>
+          <select class="sc-select" id="palette">
+            <option value="teal">Teal</option>
+            <option value="cobalt">Cobalt</option>
+            <option value="plum">Plum</option>
+            <option value="copper">Copper</option>
+          </select>
+        </div>
       </div>
     </div>
   </header>
