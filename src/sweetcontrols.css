@@ -229,7 +229,16 @@
     .sc-select:where(:not([multiple], [size])),
     .sc-select:where(:not([multiple], [size]))::picker(select) { appearance: base-select; }
 
-    .sc-select:where(:not([multiple], [size])) { align-items: center; }
+    /* text-overflow cannot reach the selected text. */
+    .sc-select:where(:not([multiple], [size])) {
+      display: -webkit-inline-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+      padding-block: max(0.4em, (var(--sc-control-height) - 2px - 1lh) / 2);
+      overflow: clip;
+      overflow-clip-margin: content-box;
+      word-break: break-all;
+    }
     .sc-select::picker-icon { display: none; }
 
     .sc-select::picker(select) {
@@ -237,6 +246,7 @@
       margin-block: 0.25rem;
       max-block-size: min(20rem, 50vh);
       padding: 0.25rem;
+      word-break: normal;
       border: 1px solid var(--sc-divider);
       border-radius: calc(var(--sc-radius) + 0.25rem);
       background: var(--sc-surface);

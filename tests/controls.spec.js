@@ -183,3 +183,17 @@ test("floating labels rest in empty fields and segmented radios work by keyboard
   await month.press("ArrowRight");
   await expect(page.getByRole("radio", { name: "Quarter" })).toBeChecked();
 });
+
+test("long selected options stay on one line", async ({ page }) => {
+  await page.goto("/");
+  await page.setContent(`<!doctype html><link rel="stylesheet" href="/src/all.css">
+    <select class="sc-select" style="width: 8rem"><option>Corta</option></select>
+    <select class="sc-select" style="width: 8rem"><option>Cuenta de Ahorros</option></select>
+    <select class="sc-select" style="width: 8rem"><option>Otorrinolaringología especializada</option></select>`);
+  for (const forcedColors of ["none", "active"]) {
+    await page.emulateMedia({ forcedColors });
+    const heights = await page.locator("select").evaluateAll((selects) => selects.map((select) => select.offsetHeight));
+    expect(new Set(heights).size, `${heights} with forced colors ${forcedColors}`).toBe(1);
+  }
+  await expect(page.locator("option").first()).toHaveCSS("word-break", "normal");
+});
