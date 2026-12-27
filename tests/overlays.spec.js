@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("native popovers dismiss with Escape and drawers restore focus", async ({ page }) => {
@@ -87,4 +88,35 @@ test("dialogs stay centered and drawers stay at the edge after a global reset", 
   const drawer = await gaps(".sc-drawer");
   expect(drawer).toMatchObject({ top: 0, right: 0, bottom: 0 });
   expect(drawer.left).toBeGreaterThan(16);
+});
+
+test("dialog bodies scroll between a fixed header and actions", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 420 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#overlays");
+  const open = page.getByRole("button", { name: "Edit address" });
+  const dialog = page.getByRole("dialog", { name: "Delivery address" });
+  const close = dialog.getByRole("button", { name: "Close address" });
+  const save = dialog.getByRole("button", { name: "Save address" });
+  await expect(page.locator("#address-dialog")).toBeHidden();
+  await open.press("Enter");
+  await expect(dialog.getByLabel("Recipient")).toBeFocused();
+  expect((await new AxeBuilder({ page }).include("#address-dialog").analyze()).violations).toEqual([]);
+
+  const before = await close.boundingBox();
+  const directions = dialog.getByLabel("Directions");
+  await directions.focus();
+  await expect(directions).toBeInViewport();
+  expect(await dialog.locator(".sc-dialog-body").evaluate((body) => body.scrollTop)).toBeGreaterThan(0);
+  expect(await dialog.evaluate((element) => element.scrollTop)).toBe(0);
+  expect(await close.boundingBox()).toEqual(before);
+  await expect(save).toBeInViewport({ ratio: 1 });
+
+  await close.press("Enter");
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+  await expect(page.locator("#overlay-result")).toHaveText("Address unchanged.");
+  await open.press("Enter");
+  await save.press("Enter");
+  await expect(page.locator("#overlay-result")).toHaveText("Address saved (simulated).");
 });

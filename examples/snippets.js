@@ -244,6 +244,26 @@ enhanceTable(document.querySelector("#movements"), { columns, rows, virtual: tru
   <li>Review</li>
 </ol>`,
 
+  dialog: `<dialog class="sc-dialog" id="address" aria-labelledby="address-title" closedby="any">
+  <form class="sc-dialog-header" method="dialog">
+    <h2 id="address-title">Delivery address</h2>
+    <button class="sc-button" data-variant="ghost" data-size="small" data-icon aria-label="Close"><svg>…</svg></button>
+  </form>
+  <!-- Only this part scrolls. autofocus skips the close button. -->
+  <form class="sc-dialog-body" id="address-form" method="dialog">
+    <label class="sc-label" for="street">Street address</label>
+    <input class="sc-input" id="street" name="street" autofocus>
+  </form>
+  <!-- Optional. The form attribute submits the form above. -->
+  <div class="sc-dialog-actions">
+    <button class="sc-button" type="submit" form="address-form" value="save">Save address</button>
+  </div>
+</dialog>
+
+<script type="module">
+  document.querySelector("#address").showModal();
+</script>`,
+
   overlays: `import { confirmAction, bindMenu, showToast } from "@sweetmesoft/sweetcontrols";
 
 const confirmed = await confirmAction({

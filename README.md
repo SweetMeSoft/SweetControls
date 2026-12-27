@@ -143,6 +143,25 @@ The optional `confirmDialog(dialog, { signal })` helper is exported from `@sweet
 
 When there is no markup to reuse, `confirmAction({ title, message, confirmLabel, cancelLabel, tone })` from the same module builds the dialog, resolves to the same boolean, and removes it. The text is inserted as plain text. With `tone: "danger"` the cancel button receives focus first.
 
+## Dialogs with a fixed header
+
+Load `@sweetmesoft/sweetcontrols/dialog.css`, included in `all.css`, for dialogs taller than the screen. Put an `sc-dialog-header`, an `sc-dialog-body`, and optionally an `sc-dialog-actions` directly inside an `sc-dialog`. The body scrolls between the other two. It also works in a drawer.
+
+```html
+<dialog class="sc-dialog" aria-labelledby="address-title" closedby="any">
+  <form class="sc-dialog-header" method="dialog">
+    <h2 id="address-title">Delivery address</h2>
+    <button class="sc-button" data-variant="ghost" data-size="small" data-icon aria-label="Close"><svg>…</svg></button>
+  </form>
+  <form class="sc-dialog-body" id="address-form" method="dialog">…</form>
+  <div class="sc-dialog-actions">
+    <button class="sc-button" type="submit" form="address-form" value="save">Save address</button>
+  </div>
+</dialog>
+```
+
+The header form closes the dialog without JavaScript. Put `autofocus` on the first field, because the close button would receive focus otherwise. Give the body `tabindex="0"` when it holds only text, so it can be scrolled with the keyboard. `closedby="any"` closes on a backdrop click in [browsers that support it](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby).
+
 ## Pick a date
 
 Wrap a native `input[type="date"]` in an `sc-date` element, load `@sweetmesoft/sweetcontrols/datepicker.css`, and call `enhanceDatePicker(input, options)` from `@sweetmesoft/sweetcontrols/datepicker`. It adds a calendar button and popover. The native input keeps typing, `min`, `max`, validation, reset, and a `YYYY-MM-DD` value with no time zone shift. Touch devices keep their system picker.

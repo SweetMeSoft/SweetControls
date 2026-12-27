@@ -69,7 +69,7 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 | Button | 328 | 10 | `sc-button`, `sc-button-group` | Ready |
 | InputText, Textarea | 307 | 12 | `sc-input` | Ready |
 | Select | 161 | 12 | `sc-select`, `enhanceCombobox` | Ready. Follows values set from code |
-| Dialog, ConfirmDialog | 201 | 10 | `sc-dialog`, `confirmDialog`, `confirmAction` | Ready |
+| Dialog, ConfirmDialog | 201 | 10 | `sc-dialog`, `confirmDialog`, `confirmAction` | Ready. Fixed header and actions with a scrolling body. Missing dragging and resizing |
 | FloatLabel, IconField | 162 | 10 | `sc-float`, `sc-icon-field` | Ready |
 | Table, Paginator | 137 | 11 | `enhanceTable` | Local and remote paging, sorting, filters, selection, numbered pages. Row expansion, column filter menus, CSV export, local virtual scroll. Missing grouping and editing |
 | Tooltip | 116 | 6 | `bindTooltip` | Ready. Needs a one-line form without extra markup |

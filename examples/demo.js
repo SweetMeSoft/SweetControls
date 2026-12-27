@@ -87,6 +87,14 @@ document.querySelector("#delete-workspace").addEventListener("click", async () =
 });
 
 bindTooltip(document.querySelector("#tooltip-trigger"), document.querySelector("#sample-tooltip"));
+const addressDialog = document.querySelector("#address-dialog");
+document.querySelector("#open-dialog").addEventListener("click", () => {
+  addressDialog.returnValue = "";
+  addressDialog.showModal();
+});
+addressDialog.addEventListener("close", () => {
+  overlayResult.textContent = addressDialog.returnValue === "save" ? "Address saved (simulated)." : "Address unchanged.";
+});
 document.querySelector("#open-drawer").addEventListener("click", () => {
   document.querySelector("#sample-drawer").showModal();
 });

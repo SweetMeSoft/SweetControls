@@ -637,6 +637,7 @@
       <h2 id="overlays-title">Overlays and notifications</h2>
       <div class="actions">
         <button class="sc-button" data-variant="secondary" type="button" popovertarget="sample-popover">Open popover</button>
+        <button class="sc-button" data-variant="secondary" type="button" id="open-dialog">Edit address</button>
         <button class="sc-button" data-variant="secondary" type="button" id="open-drawer">Open drawer</button>
         <button class="sc-button" data-variant="secondary" type="button" id="send-toast">Show notification</button>
         <button class="sc-button" data-variant="secondary" data-tone="danger" type="button" id="delete-workspace">Delete workspace</button>
@@ -664,6 +665,26 @@
         <p>Weekly notifications run Monday morning.</p>
         <button class="sc-button" type="button" popovertarget="sample-popover" popovertargetaction="hide">Close popover</button>
       </div>
+      <dialog class="sc-dialog" id="address-dialog" aria-labelledby="address-title" closedby="any">
+        <form class="sc-dialog-header" method="dialog">
+          <h2 id="address-title">Delivery address</h2>
+          <button class="sc-button" data-variant="ghost" data-size="small" data-icon aria-label="Close address">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+          </button>
+        </form>
+        <form class="sc-dialog-body demo-rows" id="address-form" method="dialog" autocomplete="off">
+          <div class="sc-field"><label class="sc-label" for="address-name">Recipient</label><input class="sc-input" id="address-name" name="recipient" value="Laura Peña" required autofocus></div>
+          <div class="sc-field"><label class="sc-label" for="address-street">Street address</label><input class="sc-input" id="address-street" name="street" value="Calle 85 # 12-40"></div>
+          <div class="sc-field"><label class="sc-label" for="address-unit">Apartment or office</label><input class="sc-input" id="address-unit" name="unit"></div>
+          <div class="sc-field"><label class="sc-label" for="address-city">City</label><input class="sc-input" id="address-city" name="city" value="Bogotá"></div>
+          <div class="sc-field"><label class="sc-label" for="address-phone">Phone</label><input class="sc-input" id="address-phone" name="phone" type="tel"></div>
+          <div class="sc-field"><label class="sc-label" for="address-notes">Directions</label><textarea class="sc-input" id="address-notes" name="notes" rows="4"></textarea></div>
+        </form>
+        <div class="sc-dialog-actions">
+          <button class="sc-button" data-variant="secondary" type="submit" form="address-form" value="cancel" formnovalidate>Cancel</button>
+          <button class="sc-button" type="submit" form="address-form" value="save">Save address</button>
+        </div>
+      </dialog>
       <dialog class="sc-dialog sc-drawer" id="sample-drawer" aria-labelledby="drawer-title">
         <h2 id="drawer-title">Delivery details</h2>
         <p>Review the channel and schedule before enabling notifications.</p>
@@ -675,6 +696,7 @@
     </section>
     <details class="sc-disclosure code-panel">
       <summary>Code</summary>
+      <pre tabindex="0" data-code="dialog"></pre>
       <pre tabindex="0" data-code="overlays"></pre>
     </details>
     </div>

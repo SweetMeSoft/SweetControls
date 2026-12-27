@@ -93,7 +93,7 @@ body {
   color: var(--sc-text);
 }
 
-.panel h2 { margin: 0 0 1rem; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.35; }
+.panel h2:not(dialog h2) { margin: 0 0 1rem; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.35; }
 
 fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; }

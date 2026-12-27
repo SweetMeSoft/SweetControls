@@ -41,6 +41,7 @@
       "types": "./src/files.d.ts",
       "default": "./src/files.js"
     },
+    "./dialog.css": "./src/dialog.css",
     "./dialog": {
       "types": "./src/dialog.d.ts",
       "default": "./src/dialog.js"
