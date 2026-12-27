@@ -35,6 +35,15 @@
       "types": "./src/dialog.d.ts",
       "default": "./src/dialog.js"
     },
+    "./datepicker.css": "./src/datepicker.css",
+    "./datepicker": {
+      "types": "./src/datepicker.d.ts",
+      "default": "./src/datepicker.js"
+    },
+    "./menu": {
+      "types": "./src/menu.d.ts",
+      "default": "./src/menu.js"
+    },
     "./tabs": {
       "types": "./src/tabs.d.ts",
       "default": "./src/tabs.js"

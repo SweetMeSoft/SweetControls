@@ -4,7 +4,7 @@ SweetControls is a lightweight library of native web controls by SweetMeSoft. It
 
 Try the [interactive controls playground](https://sweetmesoft.github.io/SweetControls/).
 
-Available controls include buttons, text fields, textareas, native selects, input groups, checkboxes, radios, ranges, progress bars, disclosure panels, badges, inline messages, dialogs, and tabs. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
+Available controls include buttons, form fields, native and searchable selects, a date picker, switches, segmented controls, data tables, menus, dialogs, drawers, popovers, toasts, tabs, steps, cards, avatars, and file selection. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
 
 ## Use the stylesheet
 
@@ -47,7 +47,7 @@ The native select owns the form name, values, required validation, and reset beh
 
 Load `@sweetmesoft/sweetcontrols/table.css` and call `enhanceTable(table, options)` from `@sweetmesoft/sweetcontrols/table`. Use a semantic table with column headers and an accessible name. A button with `data-sc-sort="columnKey"` inside a header toggles its sort direction. Supply `columns` in display order and either `rows` for local data or an asynchronous `load(query)` for remote data. The returned page has `{ rows, total }`, where `total` is the count after filtering. Query pages are zero-based.
 
-Connect ordinary inputs and buttons through `controls` for search, exact-value column filters, page size, navigation, and optional checkbox selection. Selection uses stable keys and remains intact when changing pages or filters. `getSelectedKeys()` returns copies of the selected keys as strings. `setRows()` replaces local data, and `refresh()` retries the current query. The remote query includes an `AbortSignal`, and older responses are ignored. The playground demonstrates both local and simulated remote modes. [ARIA sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
+Pass an empty element as `controls.pages` to show up to five numbered page buttons. Connect ordinary inputs and buttons through `controls` for search, exact-value column filters, page size, navigation, and optional checkbox selection. Selection uses stable keys and remains intact when changing pages or filters. `getSelectedKeys()` returns copies of the selected keys as strings. `setRows()` replaces local data, and `refresh()` retries the current query. The remote query includes an `AbortSignal`, and older responses are ignored. The playground demonstrates both local and simulated remote modes. [ARIA sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
 
 Only the current page has DOM rows. Local data caches its search index and reuses filtered and sorted results when changing pages. Call `destroy()` to remove listeners and cancel work when unmounting a bound table.
 
@@ -82,6 +82,18 @@ Load `@sweetmesoft/sweetcontrols/motion.css` after the control styles to enable 
 Style a native `<dialog>` with `sc-dialog`. Give it an accessible name and keep any dialog form outside other forms. Use `<form method="dialog">` with submit buttons whose values are `cancel` and `confirm`. Put `autofocus` on the cancel button for destructive actions.
 
 The optional `confirmDialog(dialog, { signal })` helper is exported from `@sweetmesoft/sweetcontrols/dialog`. It resolves to `true` only for the `confirm` result. Escape, other return values, and an abort signal resolve to `false`. The dialog must be connected and closed, and rejects overlapping calls. Abort the signal when a view that owns an open dialog is unmounted.
+
+When there is no markup to reuse, `confirmAction({ title, message, confirmLabel, cancelLabel, tone })` from the same module builds the dialog, resolves to the same boolean, and removes it. The text is inserted as plain text. With `tone: "danger"` the cancel button receives focus first.
+
+## Pick a date
+
+Wrap a native `input[type="date"]` in an `sc-date` element, load `@sweetmesoft/sweetcontrols/datepicker.css`, and call `enhanceDatePicker(input, options)` from `@sweetmesoft/sweetcontrols/datepicker`. It adds a calendar button and popover. The native input keeps typing, `min`, `max`, validation, reset, and a `YYYY-MM-DD` value with no time zone shift. Touch devices keep their system picker.
+
+Set `locale`, `firstDay` (1 for Monday to 7 for Sunday), `isDisabled(date)`, or `messages` as needed. `isDisabled` guides the calendar only, so validate typed dates separately. Arrow keys move by day and week, Page Up and Page Down by month, and Shift adds a year. `destroy()` or an aborted `signal` leaves the native input in place.
+
+## Action menus
+
+Give a `sc-popover sc-menu` element the `popover` attribute, fill it with `sc-menu-item` buttons or links that have `role="menuitem"`, and call `bindMenu(button, menu, { signal })` from `@sweetmesoft/sweetcontrols/menu`. It adds arrow keys, Home, End, typeahead, and closing on selection. Listen for ordinary click events on the items. Put a primary button and the menu button in an `sc-button-group` to build a split button.
 
 ## Popovers, drawers, tooltips, and toasts
 

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./src/display.css">
   <link rel="stylesheet" href="./src/overlays.css">
   <link rel="stylesheet" href="./src/combobox.css">
+  <link rel="stylesheet" href="./src/datepicker.css">
   <link rel="stylesheet" href="./src/table.css">
   <link rel="stylesheet" href="./src/motion.css">
   <link rel="stylesheet" href="./examples/demo.css">
@@ -255,6 +256,16 @@
           <label class="sc-label" for="sample-color">Label color</label>
           <input class="sc-input" id="sample-color" type="color" value="#0f766e">
         </div>
+        <div class="sc-field">
+          <label class="sc-label" for="due-date">Due date</label>
+          <div class="sc-date"><input class="sc-input" id="due-date" name="due" type="date" min="2026-01-10" max="2027-12-31" value="2026-03-18" aria-describedby="due-hint"></div>
+          <p class="sc-hint" id="due-hint">Weekends are unavailable.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="start-date">Fecha de inicio</label>
+          <div class="sc-date"><input class="sc-input" id="start-date" name="start" type="date"></div>
+          <p class="sc-hint">Calendar localized in Spanish.</p>
+        </div>
         <div class="sc-float">
           <input class="sc-input" id="float-company" name="company" placeholder="Registered name">
           <label class="sc-label" for="float-company">Company</label>
@@ -398,6 +409,7 @@
             <option selected>8</option><option>16</option><option>32</option>
           </select>
           <button class="sc-button" id="records-previous" data-variant="secondary" data-size="small" type="button" disabled>Previous page</button>
+          <span class="sc-table-pages" id="records-pages" role="group" aria-label="Page numbers"></span>
           <button class="sc-button" id="records-next" data-variant="secondary" data-size="small" type="button" disabled>Next page</button>
           <button class="sc-button" id="records-retry" type="button" hidden>Retry</button>
         </div>
@@ -461,11 +473,26 @@
         <button class="sc-button" data-variant="secondary" type="button" popovertarget="sample-popover">Open popover</button>
         <button class="sc-button" data-variant="secondary" type="button" id="open-drawer">Open drawer</button>
         <button class="sc-button" data-variant="secondary" type="button" id="send-toast">Show notification</button>
+        <button class="sc-button" data-variant="secondary" data-tone="danger" type="button" id="delete-workspace">Delete workspace</button>
+        <div class="sc-button-group">
+          <button class="sc-button" type="button">Export</button>
+          <button class="sc-button" type="button" data-icon id="export-menu-button" aria-label="Export options">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+        </div>
+        <div class="sc-popover sc-menu" id="export-menu" popover>
+          <button class="sc-menu-item" role="menuitem" type="button">Excel workbook</button>
+          <button class="sc-menu-item" role="menuitem" type="button">CSV file</button>
+          <button class="sc-menu-item" role="menuitem" type="button" disabled>PDF report</button>
+          <hr>
+          <button class="sc-menu-item" role="menuitem" type="button" data-tone="danger">Clear export history</button>
+        </div>
         <span class="sc-tooltip-anchor">
           <button class="sc-button" data-variant="ghost" type="button" id="tooltip-trigger" aria-describedby="sample-tooltip">Delivery help</button>
           <span class="sc-tooltip" id="sample-tooltip" role="tooltip" hidden>Applies to the next scheduled digest.</span>
         </span>
       </div>
+      <p class="sc-hint" id="overlay-result" role="status"></p>
       <div class="sc-popover" id="sample-popover" popover>
         <h3>Delivery schedule</h3>
         <p>Weekly notifications run Monday morning.</p>

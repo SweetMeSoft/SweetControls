@@ -483,7 +483,7 @@
     font-size: 0.8125em;
     font-weight: var(--sc-weight);
     line-height: 1.35;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .sc-tab-list {

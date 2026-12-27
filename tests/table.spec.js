@@ -107,3 +107,16 @@ test("late remote responses cannot overwrite a newer page and failures can be re
   await page.evaluate(() => window.sweetTableRequests.at(-1).resolve({ rows: [{ name: "Recovered" }], total: 1 }));
   await expect(table).toContainText("Recovered");
 });
+
+test("numbered pages follow the current page and keep keyboard focus", async ({ page }) => {
+  await page.goto("/");
+  const pages = page.getByRole("group", { name: "Page numbers" });
+  await expect(pages.getByRole("button")).toHaveText(["1", "2", "3", "4", "5"]);
+  await pages.getByRole("button", { name: "Page 5" }).press("Enter");
+  await expect(pages.getByRole("button")).toHaveText(["3", "4", "5", "6", "7"]);
+  await expect(pages.getByRole("button", { name: "Page 5" })).toBeFocused();
+  await expect(pages.getByRole("button", { name: "Page 5" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#records-summary")).toHaveText("33–40 of 192 records");
+  await page.getByRole("searchbox", { name: "Search work orders" }).fill("WO-1047");
+  await expect(pages.getByRole("button")).toHaveText(["1"]);
+});

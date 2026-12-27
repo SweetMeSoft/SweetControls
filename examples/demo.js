@@ -1,4 +1,6 @@
-import { confirmDialog } from "../src/dialog.js";
+import { confirmAction, confirmDialog } from "../src/dialog.js";
+import { enhanceDatePicker } from "../src/datepicker.js";
+import { bindMenu } from "../src/menu.js";
 import { enhanceCombobox } from "../src/combobox.js";
 import { bindFilePicker, uploadFiles } from "../src/files.js";
 import { bindNumberPreview, bindPasswordToggle } from "../src/forms.js";
@@ -27,6 +29,35 @@ bindNumberPreview(document.querySelector("#sample-price"), document.querySelecto
 });
 bindPasswordToggle(document.querySelector("#sample-password"), document.querySelector("#show-password"));
 document.querySelector("#form-examples").addEventListener("submit", (event) => event.preventDefault());
+
+enhanceDatePicker(document.querySelector("#due-date"), {
+  locale: "en-US",
+  isDisabled: (date) => [0, 6].includes(new Date(date).getUTCDay()),
+});
+enhanceDatePicker(document.querySelector("#start-date"), {
+  locale: "es-CO",
+  messages: {
+    open: "Elegir fecha", today: "Hoy", clear: "Borrar", previousMonth: "Mes anterior",
+    nextMonth: "Mes siguiente", previousYear: "Año anterior", nextYear: "Año siguiente",
+  },
+});
+
+const overlayResult = document.querySelector("#overlay-result");
+const exportMenu = document.querySelector("#export-menu");
+bindMenu(document.querySelector("#export-menu-button"), exportMenu);
+exportMenu.addEventListener("click", (event) => {
+  const item = event.target.closest("[role='menuitem']");
+  if (item) overlayResult.textContent = `Selected: ${item.textContent}.`;
+});
+document.querySelector("#delete-workspace").addEventListener("click", async () => {
+  const confirmed = await confirmAction({
+    title: "Delete this workspace?",
+    message: "Its projects and files are removed for every member.",
+    confirmLabel: "Delete",
+    tone: "danger",
+  });
+  overlayResult.textContent = confirmed ? "Workspace deleted (simulated)." : "Nothing was deleted.";
+});
 
 bindTooltip(document.querySelector("#tooltip-trigger"), document.querySelector("#sample-tooltip"));
 document.querySelector("#open-drawer").addEventListener("click", () => {

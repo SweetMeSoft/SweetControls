@@ -32,6 +32,8 @@ export function enhanceTable<Row>(table: HTMLTableElement, options: {
     pageSize?: HTMLSelectElement;
     previous?: HTMLButtonElement;
     next?: HTMLButtonElement;
+    /** Receives up to five numbered page buttons. */
+    pages?: HTMLElement;
     retry?: HTMLButtonElement;
     status?: HTMLElement;
     selectAll?: HTMLInputElement;
@@ -48,6 +50,7 @@ export function enhanceTable<Row>(table: HTMLTableElement, options: {
     loading?: string;
     error?: string;
     range?: (first: number, last: number, total: number) => string;
+    page?: (page: number) => string;
     selection?: (total: number) => string;
   };
 }): {

@@ -93,9 +93,37 @@ export function enhanceTable(table, {
     setText(controls.selectionStatus, messages.selection?.(selected.size) ?? `${selected.size} selected`);
   }
 
+  function renderPages(container) {
+    const count = Math.max(1, Math.ceil(total / size()));
+    const length = Math.min(5, count);
+    const first = Math.max(0, Math.min(page - 2, count - length));
+    const focused = container.contains(document.activeElement);
+    while (container.children.length > length) container.lastElementChild.remove();
+    for (let index = 0; index < length; index++) {
+      let button = container.children[index];
+      if (!button) {
+        button = document.createElement("button");
+        button.type = "button";
+        button.className = "sc-button sc-table-page";
+        button.dataset.variant = "ghost";
+        button.dataset.size = "small";
+        container.append(button);
+      }
+      const number = first + index + 1;
+      button.dataset.page = number - 1;
+      button.textContent = number.toLocaleString(locale);
+      button.setAttribute("aria-label", messages.page?.(number) ?? `Page ${number}`);
+      if (number - 1 === page) {
+        button.setAttribute("aria-current", "page");
+        if (focused) button.focus();
+      } else button.removeAttribute("aria-current");
+    }
+  }
+
   function navigation(busy = false) {
     if (controls.previous) controls.previous.disabled = busy || page === 0;
     if (controls.next) controls.next.disabled = busy || (page + 1) * size() >= total;
+    if (controls.pages) renderPages(controls.pages);
   }
 
   function message(text, busy = false, failed = false) {
@@ -241,6 +269,12 @@ export function enhanceTable(table, {
       page++;
       refresh();
     }
+  }, options);
+  controls.pages?.addEventListener("click", (event) => {
+    const target = Number(event.target.closest("[data-page]")?.dataset.page ?? page);
+    if (target === page) return;
+    page = target;
+    refresh();
   }, options);
   controls.retry?.addEventListener("click", refresh, options);
 

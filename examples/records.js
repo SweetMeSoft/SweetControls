@@ -59,6 +59,7 @@ const controls = {
   clearSelection: query("records-clear"),
   selectionStatus: query("records-selected"),
   status: query("records-summary"),
+  pages: query("records-pages"),
   previous: query("records-previous"),
   next: query("records-next"),
   retry: query("records-retry"),
