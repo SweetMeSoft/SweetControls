@@ -1,6 +1,8 @@
 import { confirmDialog } from "../src/dialog.js";
 import { bindNumberPreview, bindPasswordToggle } from "../src/forms.js";
 import { enhanceTabs } from "../src/tabs.js";
+import { showToast } from "../src/toast.js";
+import { bindTooltip } from "../src/tooltip.js";
 
 enhanceTabs(document.querySelector("#feedback-tabs"));
 bindNumberPreview(document.querySelector("#sample-price"), document.querySelector("#price-preview"), {
@@ -9,6 +11,14 @@ bindNumberPreview(document.querySelector("#sample-price"), document.querySelecto
 });
 bindPasswordToggle(document.querySelector("#sample-password"), document.querySelector("#show-password"));
 document.querySelector("#form-examples").addEventListener("submit", (event) => event.preventDefault());
+
+bindTooltip(document.querySelector("#tooltip-trigger"), document.querySelector("#sample-tooltip"));
+document.querySelector("#open-drawer").addEventListener("click", () => {
+  document.querySelector("#sample-drawer").showModal();
+});
+document.querySelector("#send-toast").addEventListener("click", () => {
+  showToast(document.querySelector("#notifications"), "Notification settings saved.", { tone: "success" });
+});
 
 const theme = document.querySelector("#theme");
 theme.addEventListener("change", () => {

@@ -51,6 +51,14 @@ Style a native `<dialog>` with `sc-dialog`. Give it an accessible name and keep 
 
 The optional `confirmDialog(dialog, { signal })` helper is exported from `@sweetmesoft/sweetcontrols/dialog`. It resolves to `true` only for the `confirm` result. Escape, other return values, and an abort signal resolve to `false`. The dialog must be connected and closed, and rejects overlapping calls. Abort the signal when a view that owns an open dialog is unmounted.
 
+## Popovers, drawers, tooltips, and toasts
+
+Load `@sweetmesoft/sweetcontrols/overlays.css` for these patterns. Pair a button with `popovertarget` and a matching `sc-popover` element with the `popover` attribute. The browser handles Escape and outside clicks. Use `sc-dialog sc-drawer` on a native dialog to place it at the inline end. [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API)
+
+Import `bindTooltip(trigger, tooltip, { signal })` from `@sweetmesoft/sweetcontrols/tooltip`. Place the trigger and a hidden `sc-tooltip` sibling inside `sc-tooltip-anchor`. Give the tooltip `role="tooltip"` and an ID, and reference it from the trigger with `aria-describedby`. Keep the text supplemental and pass an abort signal if the tooltip can unmount while open. [ARIA tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)
+
+Import `showToast(region, message, options)` from `@sweetmesoft/sweetcontrols/toast`. Pass an existing `sc-toasts` region with `aria-live="polite"`. Toasts stay visible until dismissed by default. Set `duration` in milliseconds for automatic dismissal, which pauses on hover and keyboard focus. The function returns a dismissal callback. Specify `tone` and `dismissLabel` to set the visual severity and translate the button.
+
 ## Enhance linked panels into tabs
 
 Mark up a list of links and place the linked panels directly under the same container. Give each link and panel a unique ID. Keep the panels visible in HTML so links and content are usable before the module runs. Use `tabindex="0"` on panels that start with non-focusable content.

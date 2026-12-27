@@ -7,6 +7,7 @@
   <title>SweetControls</title>
   <link rel="stylesheet" href="./src/sweetcontrols.css">
   <link rel="stylesheet" href="./src/forms.css">
+  <link rel="stylesheet" href="./src/overlays.css">
   <link rel="stylesheet" href="./examples/demo.css">
   <script type="module" src="./examples/demo.js"></script>
 </head>
@@ -33,6 +34,7 @@
         <ul class="sc-pagination">
           <li><a class="sc-button" data-variant="ghost" href="#settings-title">Settings</a></li>
           <li><a class="sc-button" data-variant="ghost" href="#forms-title">Form controls</a></li>
+          <li><a class="sc-button" data-variant="ghost" href="#overlays-title">Overlays</a></li>
         </ul>
       </nav>
     </div>
@@ -202,6 +204,32 @@
           <button class="sc-button" data-variant="secondary" type="reset">Reset samples</button>
         </div>
       </form>
+    </section>
+
+    <section class="panel playground-section" aria-labelledby="overlays-title">
+      <h2 id="overlays-title">Overlays and notifications</h2>
+      <div class="actions">
+        <button class="sc-button" data-variant="secondary" type="button" popovertarget="sample-popover">Open popover</button>
+        <button class="sc-button" data-variant="secondary" type="button" id="open-drawer">Open drawer</button>
+        <button class="sc-button" data-variant="secondary" type="button" id="send-toast">Show notification</button>
+        <span class="sc-tooltip-anchor">
+          <button class="sc-button" data-variant="ghost" type="button" id="tooltip-trigger" aria-describedby="sample-tooltip">Delivery help</button>
+          <span class="sc-tooltip" id="sample-tooltip" role="tooltip" hidden>Applies to the next scheduled digest.</span>
+        </span>
+      </div>
+      <div class="sc-popover" id="sample-popover" popover>
+        <h3>Delivery schedule</h3>
+        <p>Weekly notifications run Monday morning.</p>
+        <button class="sc-button" type="button" popovertarget="sample-popover" popovertargetaction="hide">Close popover</button>
+      </div>
+      <dialog class="sc-dialog sc-drawer" id="sample-drawer" aria-labelledby="drawer-title">
+        <h2 id="drawer-title">Delivery details</h2>
+        <p>Review the channel and schedule before enabling notifications.</p>
+        <form class="sc-dialog-actions" method="dialog">
+          <button class="sc-button" data-variant="secondary" autofocus>Close drawer</button>
+        </form>
+      </dialog>
+      <div class="sc-toasts" id="notifications" role="region" aria-label="Notifications" aria-live="polite"></div>
     </section>
   </main>
 </body>

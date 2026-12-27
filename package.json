@@ -13,6 +13,7 @@
   "exports": {
     "./styles.css": "./src/sweetcontrols.css",
     "./forms.css": "./src/forms.css",
+    "./overlays.css": "./src/overlays.css",
     "./forms": {
       "types": "./src/forms.d.ts",
       "default": "./src/forms.js"
@@ -24,6 +25,14 @@
     "./tabs": {
       "types": "./src/tabs.d.ts",
       "default": "./src/tabs.js"
+    },
+    "./toast": {
+      "types": "./src/toast.d.ts",
+      "default": "./src/toast.js"
+    },
+    "./tooltip": {
+      "types": "./src/tooltip.d.ts",
+      "default": "./src/tooltip.js"
     }
   },
   "scripts": {

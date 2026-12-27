@@ -1,0 +1,77 @@
+@layer sweetcontrols {
+  .sc-popover {
+    box-sizing: border-box;
+    inline-size: min(calc(100% - 2rem), var(--sc-popover-width, 18rem));
+    max-inline-size: none;
+    padding: 1rem;
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius);
+    background: var(--sc-surface);
+    color: var(--sc-text);
+    font-family: var(--sc-font);
+  }
+
+  @supports (position-area: block-end) {
+    .sc-popover {
+      inset: auto;
+      margin: 0;
+      margin-block: 0.25rem;
+      position-area: block-end;
+      position-try-fallbacks: flip-block;
+    }
+  }
+
+  .sc-drawer {
+    inset-block: 0;
+    inset-inline: auto 0;
+    margin: 0;
+    inline-size: min(calc(100% - 1rem), var(--sc-drawer-width, 24rem));
+    max-block-size: none;
+    block-size: 100%;
+    border-radius: 0;
+  }
+
+  .sc-tooltip-anchor { position: relative; display: inline-flex; }
+
+  .sc-tooltip {
+    position: absolute;
+    z-index: var(--sc-tooltip-layer, 1);
+    inset-block-end: 100%;
+    inset-inline-start: 0;
+    inline-size: max-content;
+    max-inline-size: min(15rem, calc(100vw - 2rem));
+    padding: 0.375em 0.625em;
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius);
+    background: var(--sc-surface-raised);
+    color: var(--sc-text);
+    font: 0.875em / 1.4 var(--sc-font);
+    overflow-wrap: anywhere;
+  }
+
+  .sc-tooltip[data-align="end"] { inset-inline: auto 0; }
+
+  .sc-toasts {
+    position: fixed;
+    z-index: var(--sc-toast-layer, 10);
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+    display: grid;
+    gap: var(--sc-space);
+    inline-size: min(calc(100% - 2rem), 24rem);
+    max-block-size: calc(100% - 2rem);
+    overflow: auto;
+    pointer-events: none;
+  }
+
+  .sc-toast {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sc-space);
+    pointer-events: auto;
+  }
+
+  .sc-toast p { margin: 0; overflow-wrap: anywhere; }
+}
