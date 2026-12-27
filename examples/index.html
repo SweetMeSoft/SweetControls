@@ -439,7 +439,7 @@
       <div class="records-heading">
         <div>
           <h2 id="records-title">Work orders</h2>
-          <p class="sc-hint">Filter by team or status, sort any column, and keep selections across pages.</p>
+          <p class="sc-hint">Expand a row for its details, filter from the column headers, sort, and keep selections across pages.</p>
         </div>
         <label class="sc-check sc-switch">
           <input type="checkbox" id="records-server" role="switch">
@@ -459,32 +459,27 @@
             <option>Finance</option><option>Operations</option><option>Platform</option>
           </select>
         </div>
-        <div class="sc-field">
-          <label class="sc-label" for="records-status">Status</label>
-          <select class="sc-select" id="records-status">
-            <option value="">All statuses</option>
-            <option>Open</option><option>In progress</option><option>Resolved</option><option>Blocked</option>
-          </select>
-        </div>
       </div>
       <div class="records-selection">
         <p class="sc-hint" id="records-selected" role="status"></p>
         <button class="sc-button" id="records-clear" data-variant="ghost" data-size="small" type="button" disabled>Clear row selection</button>
+        <button class="sc-button records-export" id="records-export" data-variant="secondary" data-size="small" type="button">Export CSV</button>
       </div>
       <div class="sc-table-scroll" role="region" aria-label="Scrollable work orders" tabindex="0">
         <table class="sc-table" id="work-orders" aria-labelledby="records-title">
           <thead>
             <tr>
+              <td class="sc-table-choice"></td>
               <th scope="col" class="sc-table-choice"><input class="sc-choice" id="records-select-page" type="checkbox" aria-label="Select this page" disabled></th>
               <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="id">Order</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="task">Task</button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="task">Task</button><button class="sc-table-filter" id="records-filter-task" type="button" aria-label="Filter task"></button></th>
               <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="team">Team</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="status">Status</button></th>
-              <th scope="col" class="sc-table-number"><button class="sc-table-sort" type="button" data-sc-sort="hours">Hours</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="updated">Updated</button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="status">Status</button><button class="sc-table-filter" id="records-filter-status" type="button" aria-label="Filter status"></button></th>
+              <th scope="col" class="sc-table-number"><button class="sc-table-sort" type="button" data-sc-sort="hours">Hours</button><button class="sc-table-filter" id="records-filter-hours" type="button" aria-label="Filter hours"></button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="updated">Updated</button><button class="sc-table-filter" id="records-filter-updated" type="button" aria-label="Filter updated"></button></th>
             </tr>
           </thead>
-          <tbody><tr><td class="sc-table-message" colspan="7">Enable JavaScript to load the sample work orders.</td></tr></tbody>
+          <tbody><tr><td class="sc-table-message" colspan="8">Enable JavaScript to load the sample work orders.</td></tr></tbody>
         </table>
       </div>
       <div class="sc-table-pager">
@@ -500,6 +495,27 @@
           <button class="sc-button" id="records-retry" type="button" hidden>Retry</button>
         </div>
       </div>
+    </section>
+    <section class="panel records-panel playground-section" aria-labelledby="movements-title">
+      <div>
+        <h2 id="movements-title">Stock movements</h2>
+        <p class="sc-hint">10,000 rows on one page. Only the ones in view exist in the document.</p>
+      </div>
+      <div class="sc-field">
+        <label class="sc-label" for="movements-search">Search movements</label>
+        <input class="sc-input" id="movements-search" type="search" placeholder="Reference or site">
+      </div>
+      <div class="sc-table-scroll movements-scroll" role="region" aria-label="Scrollable stock movements" tabindex="0">
+        <table class="sc-table" id="movements" aria-labelledby="movements-title">
+          <thead><tr>
+            <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="reference">Reference</button></th>
+            <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="site">Site</button></th>
+            <th scope="col" class="sc-table-number"><button class="sc-table-sort" type="button" data-sc-sort="units">Units</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="sc-hint" id="movements-summary" role="status"></p>
     </section>
     <details class="sc-disclosure code-panel">
       <summary>Code</summary>

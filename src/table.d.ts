@@ -1,6 +1,8 @@
+import type { TableFilter, TableFilterValue } from "./table-filter.js";
+
 export type TableQuery = {
   search?: string;
-  filters?: Record<string, string>;
+  filters?: Record<string, TableFilterValue>;
   sort?: { key: string; direction: "ascending" | "descending" } | null;
   page?: number;
   pageSize?: number;
@@ -28,7 +30,7 @@ export function enhanceTable<Row>(table: HTMLTableElement, options: {
   load?: (query: Required<TableQuery> & { signal: AbortSignal }) => TablePage<Row> | Promise<TablePage<Row>>;
   controls?: {
     search?: HTMLInputElement;
-    filters?: Record<string, HTMLSelectElement>;
+    filters?: Record<string, HTMLSelectElement | TableFilter>;
     pageSize?: HTMLSelectElement;
     previous?: HTMLButtonElement;
     next?: HTMLButtonElement;
@@ -45,6 +47,11 @@ export function enhanceTable<Row>(table: HTMLTableElement, options: {
   locale?: string | string[];
   rowKey?: (row: Row) => string | number;
   rowLabel?: (row: Row) => string;
+  /** Returns the content of a detail row. Add an empty td at the start of the header row. */
+  expand?: (row: Row) => string | Node | null;
+  expandLabel?: (row: Row) => string;
+  /** Renders only the rows in view instead of pages. Needs local rows inside an sc-table-scroll element. */
+  virtual?: boolean;
   messages?: {
     empty?: string;
     loading?: string;
@@ -56,6 +63,8 @@ export function enhanceTable<Row>(table: HTMLTableElement, options: {
 }): {
   refresh(): Promise<void> | void;
   getSelectedKeys(): string[];
+  /** Every local row that matches the current filters, in the current order. */
+  getRows(): Row[];
   setRows(rows: Row[]): void;
   destroy(): void;
 };

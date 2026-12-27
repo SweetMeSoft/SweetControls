@@ -79,6 +79,12 @@ Load `@sweetmesoft/sweetcontrols/table.css` and call `enhanceTable(table, option
 
 Pass an empty element as `controls.pages` to show up to five numbered page buttons. Connect ordinary inputs and buttons through `controls` for search, exact-value column filters, page size, navigation, and optional checkbox selection. Selection uses stable keys and remains intact when changing pages or filters. `getSelectedKeys()` returns copies of the selected keys as strings. `setRows()` replaces local data, and `refresh()` retries the current query. The remote query includes an `AbortSignal`, and older responses are ignored. The playground demonstrates both local and simulated remote modes. [ARIA sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
 
+For a filter in a column header, add `<button class="sc-table-filter" type="button" aria-label="Filter hours"></button>` next to the sort button, call `enhanceTableFilter(button, { type })` from `@sweetmesoft/sweetcontrols/table-filter`, and pass the result in `controls.filters`. The types are `text`, `number`, `date`, and `set`, which lists its `options` as checkboxes. A remote query receives `{ contains }`, `{ min, max }`, or an array of values. Dates are compared as ISO strings.
+
+Pass `expand(row)` to show its returned text or node below a row, and add an empty `<td>` at the start of the header row for the button column. Set `virtual: true` to scroll thousands of local rows without pages. It needs an `sc-table-scroll` wrapper, keeps every row the same height, and cannot be combined with `expand` or `load`.
+
+`getRows()` returns every local row that matches the filters. `toCSV(rows, columns, { locale })` and `downloadCSV(name, text)` from `@sweetmesoft/sweetcontrols/csv` export them. The locale chooses the decimal mark and the separator that Excel expects there, a column's `label` names its header, and its `csv(value, row)` changes the exported value. Text that a spreadsheet would run as a formula gets a leading apostrophe.
+
 Only the current page has DOM rows. Local data caches its search index and reuses filtered and sorted results when changing pages. Call `destroy()` to remove listeners and cancel work when unmounting a bound table.
 
 ## Customize a theme

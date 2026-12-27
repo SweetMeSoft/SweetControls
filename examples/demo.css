@@ -145,11 +145,16 @@ pre:focus-visible { outline: 2px solid var(--sc-focus); outline-offset: 2px; }
 .records-heading, .records-selection, .records-pages { display: flex; flex-wrap: wrap; align-items: center; }
 .records-heading { justify-content: space-between; gap: 0.75rem 1.25rem; }
 .records-heading h2 { margin-block-end: 0.25rem; }
-.records-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.records-filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.75rem; }
 .records-selection { gap: 0.625rem; min-block-size: 2rem; }
 .records-pages select { --sc-control-height: 2rem; inline-size: 4.5rem; }
-.records-panel .sc-table { min-inline-size: 46rem; }
-.records-panel td:nth-child(2) { white-space: nowrap; }
+.records-panel #work-orders { min-inline-size: 52rem; }
+#work-orders td:is(:nth-child(3), :nth-child(4)) { white-space: nowrap; }
+.records-export { margin-inline-start: auto; }
+.record-details { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 0; }
+.record-details dt { color: var(--sc-text-muted); font-size: 0.875rem; }
+.record-details dd { margin: 0; }
+.movements-scroll { --sc-table-max-height: 22rem; }
 
 @media (max-width: 60rem) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }

@@ -1,3 +1,5 @@
+import { downloadCSV, toCSV } from "../src/csv.js";
+import { enhanceTableFilter } from "../src/table-filter.js";
 import { createTableSource, enhanceTable } from "../src/table.js";
 
 const table = document.querySelector("#work-orders");
@@ -26,6 +28,7 @@ const records = Array.from({ length: 192 }, (_, index) => {
   return {
     id: `WO-${1042 + index}`,
     task: `${task} · ${site}`,
+    site,
     team,
     status: states[(index + Math.floor(index / 7)) % states.length],
     hours: 2 + (index * 11) % 79,
@@ -34,11 +37,12 @@ const records = Array.from({ length: 192 }, (_, index) => {
 });
 
 const columns = [
-  { key: "id" },
-  { key: "task" },
-  { key: "team" },
+  { key: "id", label: "Order" },
+  { key: "task", label: "Task" },
+  { key: "team", label: "Team" },
   {
     key: "status",
+    label: "Status",
     render(value) {
       const badge = document.createElement("span");
       badge.className = "sc-badge";
@@ -47,13 +51,19 @@ const columns = [
       return badge;
     },
   },
-  { key: "hours", numeric: true, searchable: false },
-  { key: "updated", render: (value) => dateFormat.format(new Date(value)) },
+  { key: "hours", label: "Hours", numeric: true, searchable: false },
+  { key: "updated", label: "Updated", render: (value) => dateFormat.format(new Date(value)) },
 ];
 
 const controls = {
   search: query("records-search"),
-  filters: { team: query("records-team"), status: query("records-status") },
+  filters: {
+    team: query("records-team"),
+    task: enhanceTableFilter(query("records-filter-task")),
+    status: enhanceTableFilter(query("records-filter-status"), { type: "set", options: states }),
+    hours: enhanceTableFilter(query("records-filter-hours"), { type: "number" }),
+    updated: enhanceTableFilter(query("records-filter-updated"), { type: "date" }),
+  },
   pageSize: query("records-size"),
   selectAll: query("records-select-page"),
   clearSelection: query("records-clear"),
@@ -64,6 +74,23 @@ const controls = {
   next: query("records-next"),
   retry: query("records-retry"),
 };
+const exporter = query("records-export");
+
+function details({ site, team, hours, updated }) {
+  const list = document.createElement("dl");
+  list.className = "record-details";
+  for (const [term, text] of [
+    ["Site", site], ["Assigned to", `${team} team`], ["Estimated", `${hours} hours`], ["Last update", updated],
+  ]) {
+    const item = document.createElement("div");
+    item.append(document.createElement("dt"), document.createElement("dd"));
+    item.firstChild.textContent = term;
+    item.lastChild.textContent = text;
+    list.append(item);
+  }
+  return list;
+}
+
 const mode = query("records-server");
 let instance;
 
@@ -90,8 +117,24 @@ function mount() {
       return source(request);
     } }),
     rowLabel: ({ id }) => `Select ${id}`,
+    expand: details,
   });
+  exporter.disabled = mode.checked;
 }
 
 mode.addEventListener("change", mount);
 mount();
+exporter.addEventListener("click", () => downloadCSV("work-orders.csv", toCSV(instance.getRows(), columns)));
+
+const movements = Array.from({ length: 10_000 }, (_, index) => ({
+  id: index,
+  reference: `MV-${String(index + 1).padStart(5, "0")}`,
+  site: sites[(index * 7) % sites.length],
+  units: 1 + (index * 37) % 480,
+}));
+enhanceTable(query("movements"), {
+  rows: movements,
+  columns: [{ key: "reference" }, { key: "site" }, { key: "units", numeric: true, searchable: false }],
+  controls: { search: query("movements-search"), status: query("movements-summary") },
+  virtual: true,
+});

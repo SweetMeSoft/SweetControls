@@ -6,18 +6,20 @@ test("sorts semantic headers, filters by multiple columns, and recovers from emp
   const table = page.getByRole("table", { name: "Work orders" });
   const rows = table.locator("tbody tr");
   const hours = table.getByRole("button", { name: "Hours", exact: true });
-  const hoursHeader = table.getByRole("columnheader", { name: "Hours", exact: true });
+  const hoursHeader = table.getByRole("columnheader", { name: /^Hours/ });
   await expect(rows).toHaveCount(8);
   await hours.press("Enter");
   await expect(hoursHeader).toHaveAttribute("aria-sort", "ascending");
-  await expect(rows.first().locator("td").nth(5)).toHaveText("2");
+  await expect(rows.first().locator("td").nth(6)).toHaveText("2");
   await hours.press("Enter");
   await expect(hoursHeader).toHaveAttribute("aria-sort", "descending");
-  await expect(rows.first().locator("td").nth(5)).toHaveText("80");
+  await expect(rows.first().locator("td").nth(6)).toHaveText("80");
 
   const search = page.getByRole("searchbox", { name: "Search work orders" });
   await page.locator("#records-team").selectOption("Finance");
-  await page.locator("#records-status").selectOption("Blocked");
+  await table.getByRole("button", { name: "Filter status" }).click();
+  await page.getByRole("checkbox", { name: "Blocked" }).check();
+  await page.getByRole("button", { name: "Apply", exact: true }).click();
   await search.fill("sao");
   expect(await rows.count()).toBeGreaterThan(0);
   await expect(rows.first()).toContainText("São Paulo");
@@ -119,4 +121,117 @@ test("numbered pages follow the current page and keep keyboard focus", async ({ 
   await expect(page.locator("#records-summary")).toHaveText("33–40 of 192 records");
   await page.getByRole("searchbox", { name: "Search work orders" }).fill("WO-1047");
   await expect(pages.getByRole("button")).toHaveText(["1"]);
+});
+
+test("header filters match sets, ranges, dates, and text, and can be cleared", async ({ page }) => {
+  await page.goto("/#table");
+  const table = page.getByRole("table", { name: "Work orders" });
+  const rows = table.locator("tbody tr");
+  const summary = page.locator("#records-summary");
+  const status = table.getByRole("button", { name: "Filter status" });
+  await status.click();
+  await page.getByRole("checkbox", { name: "Open" }).check();
+  await page.getByRole("checkbox", { name: "Blocked" }).check();
+  expect((await new AxeBuilder({ page }).include(".records-panel").analyze()).violations).toEqual([]);
+  await page.getByRole("button", { name: "Apply", exact: true }).click();
+  await expect(status).toHaveAttribute("data-active", "");
+  for (const text of await rows.locator("td:nth-child(6)").allTextContents()) expect(["Open", "Blocked"]).toContain(text);
+
+  const hours = table.getByRole("button", { name: "Filter hours" });
+  await hours.click();
+  await expect(page.getByLabel("At least")).toBeFocused();
+  await page.getByLabel("At least").fill("10");
+  await page.getByLabel("At most").fill("20");
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("At most")).toBeHidden();
+  for (const text of await rows.locator("td:nth-child(7)").allTextContents()) {
+    expect(Number(text)).toBeGreaterThanOrEqual(10);
+    expect(Number(text)).toBeLessThanOrEqual(20);
+  }
+
+  await hours.click();
+  await expect(page.getByLabel("At least")).toHaveValue("10");
+  await page.getByRole("dialog", { name: "Filter hours" }).getByRole("button", { name: "Clear", exact: true }).click();
+  await status.click();
+  await page.getByRole("dialog", { name: "Filter status" }).getByRole("button", { name: "Clear", exact: true }).click();
+  await expect(status).not.toHaveAttribute("data-active");
+  await expect(summary).toHaveText("1–8 of 192 records");
+
+  await table.getByRole("button", { name: "Filter updated" }).click();
+  await page.getByLabel("From", { exact: true }).fill("2026-12-20");
+  await page.getByLabel("To", { exact: true }).fill("2026-12-22");
+  await page.keyboard.press("Enter");
+  await expect(rows).toHaveCount(3);
+  await table.getByRole("button", { name: "Filter task" }).click();
+  await page.getByLabel("Contains").fill("CARRIER");
+  await page.keyboard.press("Enter");
+  await expect(rows).toHaveCount(1);
+});
+
+test("expanded rows show details and stay open across pages", async ({ page }) => {
+  await page.goto("/#table");
+  const table = page.getByRole("table", { name: "Work orders" });
+  const toggle = table.getByRole("button", { name: "Details for WO-1042" });
+  await toggle.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(toggle).toBeFocused();
+  await expect(table.locator(".sc-table-detail")).toContainText("Ashburn");
+  expect((await new AxeBuilder({ page }).include(".records-panel").analyze()).violations).toEqual([]);
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(table.locator(".sc-table-detail")).toHaveCount(0);
+  await page.getByRole("button", { name: "Previous page" }).click();
+  await expect(table.locator(".sc-table-detail")).toHaveCount(1);
+  await toggle.click();
+  await expect(table.locator(".sc-table-detail")).toHaveCount(0);
+});
+
+test("the export holds every matching row in order", async ({ page }) => {
+  await page.goto("/#table");
+  await page.locator("#records-team").selectOption("Finance");
+  await page.getByRole("table", { name: "Work orders" }).getByRole("button", { name: "Hours", exact: true }).click();
+  const waiting = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export CSV" }).click();
+  const download = await waiting;
+  expect(download.suggestedFilename()).toBe("work-orders.csv");
+  const chunks = [];
+  for await (const chunk of await download.createReadStream()) chunks.push(chunk);
+  const lines = Buffer.concat(chunks).toString("utf8").split("\r\n");
+  expect(lines[0]).toBe("\ufeffOrder,Task,Team,Status,Hours,Updated");
+  expect(lines).toHaveLength(65);
+  const hours = lines.slice(1).map((line) => Number(line.split(",")[4]));
+  expect(hours).toEqual([...hours].sort((a, b) => a - b));
+});
+
+test("virtual scrolling keeps few rows, reaches the end, and preserves focus", async ({ page }) => {
+  await page.goto("/#table");
+  const table = page.getByRole("table", { name: "Stock movements" });
+  const scroller = page.locator(".movements-scroll");
+  const rows = table.locator("tbody tr:not(.sc-table-spacer)");
+  await expect(table).toHaveAttribute("aria-rowcount", "10001");
+  await expect(rows.first()).toContainText("MV-00001");
+  expect(await rows.count()).toBeLessThan(40);
+
+  await scroller.scrollIntoViewIfNeeded();
+  await scroller.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+  await expect(rows.last()).toContainText("MV-10000");
+  await expect(rows.last()).toBeInViewport();
+  await expect(rows.last()).toHaveAttribute("aria-rowindex", "10001");
+  expect(await rows.count()).toBeLessThan(40);
+
+  await scroller.evaluate((element) => { element.scrollTop = 5000 * 41; });
+  const kept = await scroller.evaluate(async (element) => {
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const body = element.querySelector("tbody");
+    const row = body.rows[12];
+    element.scrollTop += 41 * 3;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const order = [...body.querySelectorAll("[aria-rowindex]")].map((item) => Number(item.getAttribute("aria-rowindex")));
+    return { same: row.isConnected, ordered: order.every((value, index) => !index || value === order[index - 1] + 1) };
+  });
+  expect(kept).toEqual({ same: true, ordered: true });
+
+  await page.getByRole("searchbox", { name: "Search movements" }).fill("MV-0999");
+  await expect(rows).toHaveCount(10);
+  await expect(page.locator("#movements-summary")).toHaveText("10 records");
+  expect((await new AxeBuilder({ page }).include("#table").analyze()).violations).toEqual([]);
 });

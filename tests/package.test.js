@@ -97,8 +97,10 @@ test("shipped browser assets stay within transfer budgets", async () => {
     [manifest.exports["./menu"].default, 850, 1000],
     [manifest.exports["./number"].default, 3350, 3850],
     [manifest.exports["./tabs"].default, 1100, 1250],
-    [manifest.exports["./table.css"], 900, 1050],
-    [manifest.exports["./table"].default, 3700, 4300],
+    [manifest.exports["./table.css"], 1600, 1850],
+    [manifest.exports["./table"].default, 4900, 5600],
+    [manifest.exports["./table-filter"].default, 1550, 1800],
+    [manifest.exports["./csv"].default, 800, 950],
     [manifest.exports["./overlays.css"], 1100, 1300],
     [manifest.exports["./toast"].default, 650, 775],
     [manifest.exports["./tooltip"].default, 575, 700],
@@ -117,4 +119,19 @@ test("shipped browser assets stay within transfer budgets", async () => {
     assert.ok(gzip <= gzipLimit, `${path}: ${gzip} bytes gzip exceeds ${gzipLimit}`);
     console.log(`${path}: ${brotli} bytes Brotli, ${gzip} bytes gzip`);
   }
+});
+
+test("CSV output quotes cells, follows the locale, and defuses formulas", async () => {
+  const { toCSV } = await import("../src/csv.js");
+  const rows = [{ name: 'Say "hi", all', amount: 1234.5, note: "=1+1" }, { name: "Línea\nnueva", amount: -3, note: null }];
+  const columns = [{ key: "name", label: "Name" }, { key: "amount" }, { key: "note" }];
+  assert.equal(toCSV(rows, columns), 'Name,amount,note\r\n"Say ""hi"", all",1234.5,\'=1+1\r\n"Línea\nnueva",-3,');
+  assert.equal(toCSV(rows.slice(0, 1), columns, { locale: "es-CO" }).split("\r\n")[1], '"Say ""hi"", all";1234,5;\'=1+1');
+});
+
+test("table filters keep the whole last day and ignore missing values", async () => {
+  const { createTableSource } = await import("../src/table.js");
+  const source = createTableSource([{ at: "2026-12-24T18:00" }, { at: "2026-12-25T01:00" }, { at: null }], [{ key: "at" }]);
+  assert.equal(source({ filters: { at: { max: "2026-12-24" } } }).total, 1);
+  assert.equal(source({ filters: { at: { min: "2026-12-24" } } }).total, 2);
 });

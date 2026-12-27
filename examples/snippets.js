@@ -183,10 +183,11 @@ applyPalette(document.documentElement, { accent: "#7c3aed", danger: "#be123c" })
   });
 </script>`,
 
-  table: `import { enhanceTable } from "@sweetmesoft/sweetcontrols/table";
+  table: `import { downloadCSV, enhanceTable, enhanceTableFilter, toCSV } from "@sweetmesoft/sweetcontrols";
 
-enhanceTable(document.querySelector("#orders"), {
-  columns: [{ key: "id" }, { key: "task" }, { key: "hours", numeric: true }],
+const columns = [{ key: "id", label: "Order" }, { key: "task" }, { key: "hours", numeric: true }];
+const table = enhanceTable(document.querySelector("#orders"), {
+  columns,
   rows,
   // Or page on the server: load: ({ page, pageSize, sort, search, signal }) => fetch(…)
   controls: {
@@ -194,8 +195,18 @@ enhanceTable(document.querySelector("#orders"), {
     pageSize: document.querySelector("#size"),
     pages: document.querySelector("#pages"),
     status: document.querySelector("#summary"),
+    // <button class="sc-table-filter" aria-label="Filter hours"></button> inside the column header
+    filters: { hours: enhanceTableFilter(document.querySelector("#filter-hours"), { type: "number" }) },
   },
-});`,
+  // Optional detail row. Add an empty <td> at the start of the header row.
+  expand: (row) => row.notes,
+});
+
+// Every row that matches the filters. The locale picks Excel's separator.
+downloadCSV("orders.csv", toCSV(table.getRows(), columns, { locale: "es-CO" }));
+
+// Thousands of local rows without pages, inside an sc-table-scroll element
+enhanceTable(document.querySelector("#movements"), { columns, rows, virtual: true });`,
 
   display: `<span class="sc-badge" data-tone="success">Verified</span>
 <span class="sc-avatar" role="img" aria-label="Laura Peña">LP</span>
