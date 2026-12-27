@@ -89,6 +89,8 @@ Pass `expand(row)` to show its returned text or node below a row, and add an emp
 
 `getRows()` returns every local row that matches the filters. `toCSV(rows, columns, { locale })` and `downloadCSV(name, text)` from `@sweetmesoft/sweetcontrols/csv` export them. The locale chooses the decimal mark and the separator that Excel expects there, a column's `label` names its header, and its `csv(value, row)` changes the exported value. Text that a spreadsheet would run as a formula gets a leading apostrophe.
 
+When a framework or your own code renders the rows, call `enhancePager(nav, { total, pageSize, onChange })` from `@sweetmesoft/sweetcontrols/pager` on an empty `<nav class="sc-pager" aria-label="…">`. It adds the first, previous, numbered, next, and last buttons, and calls `onChange(page)` with a zero-based page. Call `update({ total })` after filtering. If the current page no longer exists, the pager moves to the last one and calls `onChange`. `messages` translates the labels. `enhanceTable` uses the same module through `bindPager(controls, options)`, which connects buttons you already have.
+
 Only the current page has DOM rows. Local data caches its search index and reuses filtered and sorted results when changing pages. Call `destroy()` to remove listeners and cancel work when unmounting a bound table.
 
 ## Customize a theme

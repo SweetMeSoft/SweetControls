@@ -6,6 +6,7 @@ export * from "./files.js";
 export * from "./forms.js";
 export * from "./menu.js";
 export * from "./number.js";
+export * from "./pager.js";
 export * from "./table-filter.js";
 export * from "./table.js";
 export * from "./tabs.js";

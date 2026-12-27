@@ -555,9 +555,27 @@
       </div>
       <p class="sc-hint" id="movements-summary" role="status"></p>
     </section>
+    <section class="panel records-panel playground-section" aria-labelledby="payments-title">
+      <div>
+        <h2 id="payments-title">Pages for your own rows</h2>
+        <p class="sc-hint">For rows rendered by Angular, React, or your code. The pager only reports which page to show.</p>
+      </div>
+      <div class="sc-field">
+        <label class="sc-label" for="payments-year">Year</label>
+        <select class="sc-select" id="payments-year"><option value="">All years</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option></select>
+      </div>
+      <div class="sc-table-scroll" role="region" aria-label="Scrollable payment plan" tabindex="0">
+        <table class="sc-table" aria-labelledby="payments-title">
+          <thead><tr><th scope="col">Payment</th><th scope="col">Due</th><th scope="col" class="sc-table-number">Balance</th></tr></thead>
+          <tbody id="payments"></tbody>
+        </table>
+      </div>
+      <nav class="sc-pager" id="payments-pager" aria-label="Payment plan pages"></nav>
+    </section>
     <details class="sc-disclosure code-panel">
       <summary>Code</summary>
       <pre tabindex="0" data-code="table"></pre>
+      <pre tabindex="0" data-code="pager"></pre>
     </details>
     </div>
 

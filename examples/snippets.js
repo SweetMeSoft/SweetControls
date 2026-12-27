@@ -233,6 +233,33 @@ downloadCSV("orders.csv", toCSV(table.getRows(), columns, { locale: "es-CO" }));
 // Thousands of local rows without pages, inside an sc-table-scroll element
 enhanceTable(document.querySelector("#movements"), { columns, rows, virtual: true });`,
 
+  pager: `// <nav class="sc-pager" aria-label="Payment pages"></nav>
+import { enhancePager } from "@sweetmesoft/sweetcontrols/pager";
+
+const pager = enhancePager(document.querySelector(".sc-pager"), {
+  total: rows.length,
+  pageSize: 8,
+  onChange: (page) => showRows(rows.slice(page * 8, page * 8 + 8)), // page starts at 0
+});
+
+// After filtering. onChange runs if the current page no longer exists.
+pager.update({ total: filtered.length });
+
+// Angular
+rows = input.required<Row[]>();
+page = signal(0);
+pageRows = computed(() => this.rows().slice(this.page() * 8, this.page() * 8 + 8));
+private nav = viewChild.required<ElementRef<HTMLElement>>("nav");
+
+constructor() {
+  let pager: ReturnType<typeof enhancePager> | undefined;
+  afterRenderEffect(() => {
+    const total = this.rows().length;
+    pager ??= enhancePager(this.nav().nativeElement, { pageSize: 8, onChange: (page) => this.page.set(page) });
+    pager.update({ total });
+  });
+}`,
+
   display: `<span class="sc-badge" data-tone="success">Verified</span>
 <span class="sc-avatar" role="img" aria-label="Laura Peña">LP</span>
 <span class="sc-chip">Colombia</span>

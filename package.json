@@ -59,6 +59,10 @@
       "types": "./src/number.d.ts",
       "default": "./src/number.js"
     },
+    "./pager": {
+      "types": "./src/pager.d.ts",
+      "default": "./src/pager.js"
+    },
     "./tabs": {
       "types": "./src/tabs.d.ts",
       "default": "./src/tabs.js"

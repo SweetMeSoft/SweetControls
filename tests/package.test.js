@@ -19,6 +19,7 @@ test("the optional modules can be imported without browser globals", async () =>
   const { enhanceDatePicker } = await import("@sweetmesoft/sweetcontrols/datepicker");
   const { bindMenu } = await import("@sweetmesoft/sweetcontrols/menu");
   const { bindFilePicker, uploadFiles } = await import("@sweetmesoft/sweetcontrols/files");
+  const { bindPager, enhancePager } = await import("@sweetmesoft/sweetcontrols/pager");
   const { enhanceTabs } = await import("@sweetmesoft/sweetcontrols/tabs");
   const { createTableSource, enhanceTable } = await import("@sweetmesoft/sweetcontrols/table");
   const { showToast } = await import("@sweetmesoft/sweetcontrols/toast");
@@ -32,6 +33,8 @@ test("the optional modules can be imported without browser globals", async () =>
   assert.equal(typeof bindPasswordToggle, "function");
   assert.equal(typeof bindFilePicker, "function");
   assert.equal(typeof uploadFiles, "function");
+  assert.equal(typeof bindPager, "function");
+  assert.equal(typeof enhancePager, "function");
   assert.equal(typeof enhanceTabs, "function");
   assert.equal(typeof createTableSource, "function");
   assert.equal(typeof enhanceTable, "function");
@@ -97,6 +100,7 @@ test("shipped browser assets stay within transfer budgets", async () => {
     [manifest.exports["./datepicker"].default, 4250, 4850],
     [manifest.exports["./menu"].default, 850, 1000],
     [manifest.exports["./number"].default, 3350, 3850],
+    [manifest.exports["./pager"].default, 1350, 1550],
     [manifest.exports["./tabs"].default, 1100, 1250],
     [manifest.exports["./table.css"], 1600, 1850],
     [manifest.exports["./table"].default, 4900, 5600],

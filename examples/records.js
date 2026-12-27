@@ -1,4 +1,5 @@
 import { downloadCSV, toCSV } from "../src/csv.js";
+import { enhancePager } from "../src/pager.js";
 import { enhanceTableFilter } from "../src/table-filter.js";
 import { createTableSource, enhanceTable } from "../src/table.js";
 
@@ -138,3 +139,29 @@ enhanceTable(query("movements"), {
   controls: { search: query("movements-search"), status: query("movements-summary") },
   virtual: true,
 });
+
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const payments = Array.from({ length: 48 }, (_, index) => ({
+  number: index + 1,
+  due: new Date(Date.UTC(2026, index, 15)).toISOString().slice(0, 10),
+  balance: 24_000 - 500 * (index + 1),
+}));
+const year = query("payments-year");
+let plan = payments;
+
+function showPayments(page) {
+  query("payments").replaceChildren(...plan.slice(page * 6, page * 6 + 6).map(({ number, due, balance }) => {
+    const row = document.createElement("tr");
+    for (const text of [number, due, money.format(balance)]) row.insertCell().textContent = text;
+    row.lastElementChild.className = "sc-table-number";
+    return row;
+  }));
+}
+
+const pager = enhancePager(query("payments-pager"), { total: plan.length, pageSize: 6, onChange: showPayments });
+year.addEventListener("change", () => {
+  plan = payments.filter(({ due }) => due.startsWith(year.value));
+  pager.update({ total: plan.length });
+  showPayments(pager.page);
+});
+showPayments(pager.page);

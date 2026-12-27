@@ -32,8 +32,10 @@ export function enhanceTable<Row>(table: HTMLTableElement, options: {
     search?: HTMLInputElement;
     filters?: Record<string, HTMLSelectElement | TableFilter>;
     pageSize?: HTMLSelectElement;
+    first?: HTMLButtonElement;
     previous?: HTMLButtonElement;
     next?: HTMLButtonElement;
+    last?: HTMLButtonElement;
     /** Receives up to five numbered page buttons. */
     pages?: HTMLElement;
     retry?: HTMLButtonElement;

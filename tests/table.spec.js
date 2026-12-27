@@ -2,7 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // Panel buttons are pressed with the keyboard: Chromium can scroll the page when automation clicks inside
-// a panel that has just opened, although it is already in view.
+// a panel that has just opened, although it is already in view. The panel takes the focus shortly after
+// opening, so tests wait for that before pressing keys.
 test("sorts semantic headers, filters by multiple columns, and recovers from empty results", async ({ page }) => {
   await page.goto("/#all");
   const table = page.getByRole("table", { name: "Work orders" });
@@ -20,6 +21,7 @@ test("sorts semantic headers, filters by multiple columns, and recovers from emp
   const search = page.getByRole("searchbox", { name: "Search work orders" });
   await page.locator("#records-team").selectOption("Finance");
   await table.getByRole("button", { name: "Filter status" }).click();
+  await expect(page.getByRole("checkbox", { name: "Open" })).toBeFocused();
   await page.getByRole("checkbox", { name: "Blocked" }).press("Space");
   await page.getByRole("button", { name: "Apply", exact: true }).press("Enter");
   await search.fill("sao");
@@ -32,7 +34,7 @@ test("sorts semantic headers, filters by multiple columns, and recovers from emp
 
   await search.fill("Missing workspace");
   await expect(table).toContainText("No matching records.");
-  await expect(page.getByRole("button", { name: "Next page" })).toBeDisabled();
+  await expect(page.getByRole("group", { name: "Work order pages" }).getByRole("button", { name: "Next page" })).toBeDisabled();
   await search.clear();
   await expect(table).not.toContainText("No matching records.");
 });
@@ -44,11 +46,11 @@ test("row selection persists across pages and the table limits rendered rows", a
   const all = table.getByRole("checkbox", { name: "Select this page" });
   await first.check();
   await expect(all).toHaveJSProperty("indeterminate", true);
-  await page.getByRole("button", { name: "Next page" }).click();
+  await page.getByRole("group", { name: "Work order pages" }).getByRole("button", { name: "Next page" }).click();
   await expect(page.locator("#records-summary")).toHaveText("9–16 of 192 records");
   await all.check();
   await expect(page.locator("#records-selected")).toHaveText("9 selected");
-  await page.getByRole("button", { name: "Previous page" }).click();
+  await page.getByRole("group", { name: "Work order pages" }).getByRole("button", { name: "Previous page" }).click();
   await expect(first).toBeChecked();
   await expect(all).toHaveJSProperty("indeterminate", true);
   await page.getByRole("button", { name: "Clear row selection" }).click();
@@ -132,6 +134,7 @@ test("header filters match sets, ranges, dates, and text, and can be cleared", a
   const summary = page.locator("#records-summary");
   const status = table.getByRole("button", { name: "Filter status" });
   await status.click();
+  await expect(page.getByRole("checkbox", { name: "Open" })).toBeFocused();
   await page.getByRole("checkbox", { name: "Open" }).press("Space");
   await page.getByRole("checkbox", { name: "Blocked" }).press("Space");
   expect((await new AxeBuilder({ page }).include(".records-panel").analyze()).violations).toEqual([]);
@@ -153,8 +156,10 @@ test("header filters match sets, ranges, dates, and text, and can be cleared", a
 
   await hours.click();
   await expect(page.getByLabel("At least")).toHaveValue("10");
+  await expect(page.getByLabel("At least")).toBeFocused();
   await page.getByRole("dialog", { name: "Filter hours" }).getByRole("button", { name: "Clear", exact: true }).press("Enter");
   await status.click();
+  await expect(page.getByRole("checkbox", { name: "Open" })).toBeFocused();
   await page.getByRole("dialog", { name: "Filter status" }).getByRole("button", { name: "Clear", exact: true }).press("Enter");
   await expect(status).not.toHaveAttribute("data-active");
   await expect(summary).toHaveText("1–8 of 192 records");
@@ -179,9 +184,9 @@ test("expanded rows show details and stay open across pages", async ({ page }) =
   await expect(toggle).toBeFocused();
   await expect(table.locator(".sc-table-detail")).toContainText("Ashburn");
   expect((await new AxeBuilder({ page }).include(".records-panel").analyze()).violations).toEqual([]);
-  await page.getByRole("button", { name: "Next page" }).click();
+  await page.getByRole("group", { name: "Work order pages" }).getByRole("button", { name: "Next page" }).click();
   await expect(table.locator(".sc-table-detail")).toHaveCount(0);
-  await page.getByRole("button", { name: "Previous page" }).click();
+  await page.getByRole("group", { name: "Work order pages" }).getByRole("button", { name: "Previous page" }).click();
   await expect(table.locator(".sc-table-detail")).toHaveCount(1);
   await toggle.click();
   await expect(table.locator(".sc-table-detail")).toHaveCount(0);
@@ -236,4 +241,57 @@ test("virtual scrolling keeps few rows, reaches the end, and preserves focus", a
   await expect(rows).toHaveCount(10);
   await expect(page.locator("#movements-summary")).toHaveText("10 records");
   expect((await new AxeBuilder({ page }).include("#table").analyze()).violations).toEqual([]);
+});
+
+test("a standalone pager drives rows rendered elsewhere", async ({ page }) => {
+  await page.goto("/#table");
+  const pager = page.getByRole("navigation", { name: "Payment plan pages" });
+  const rows = page.locator("#payments tr");
+  const button = (name) => pager.getByRole("button", { name, exact: true });
+  await expect(rows).toHaveCount(6);
+  await expect(button("First page")).toBeDisabled();
+  await expect(button("Previous page")).toBeDisabled();
+
+  await button("Next page").press("Enter");
+  await expect(rows.first()).toContainText("7");
+  await expect(button("Next page")).toBeFocused();
+  await button("Page 5").press("Enter");
+  await expect(button("Page 5")).toBeFocused();
+  await expect(button("Page 5")).toHaveAttribute("aria-current", "page");
+  await expect(pager.locator(".sc-table-page")).toHaveText(["3", "4", "5", "6", "7"]);
+  await button("Last page").press("Enter");
+  await expect(rows.first()).toContainText("43");
+  await expect(button("Last page")).toBeDisabled();
+  await expect(button("Page 8")).toBeFocused();
+  expect((await new AxeBuilder({ page }).include("#payments-pager").analyze()).violations).toEqual([]);
+
+  await page.locator("#payments-year").selectOption("2027");
+  await expect(pager.locator(".sc-table-page")).toHaveText(["1", "2"]);
+  await expect(button("Page 2")).toHaveAttribute("aria-current", "page");
+  await expect(rows.first()).toContainText("19");
+});
+
+test("a pager reports a corrected page, translates labels, and removes its buttons", async ({ page }) => {
+  await page.goto("/");
+  const result = await page.evaluate(async () => {
+    const { enhancePager } = await import("/src/pager.js");
+    const nav = document.createElement("nav");
+    const calls = [];
+    const pager = enhancePager(nav, {
+      page: 3, pageSize: 8, total: 30, onChange: (value) => calls.push(value),
+      messages: { next: "Página siguiente", page: (number) => `Página ${number}` },
+    });
+    const labels = [...nav.querySelectorAll("button")].map((button) => button.getAttribute("aria-label"));
+    pager.update({ total: 40 });
+    pager.update({ total: 10 });
+    pager.update({ total: 0 });
+    const disabled = nav.querySelectorAll(":disabled").length;
+    const pages = nav.querySelectorAll(".sc-table-page").length;
+    pager.destroy();
+    return { calls, labels, disabled, pages, page: pager.page, left: nav.childElementCount };
+  });
+  expect(result).toEqual({
+    calls: [1, 0], disabled: 4, pages: 1, page: 0, left: 0,
+    labels: ["First page", "Previous page", "Página 1", "Página 2", "Página 3", "Página 4", "Página siguiente", "Last page"],
+  });
 });

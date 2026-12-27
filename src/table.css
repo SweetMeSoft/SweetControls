@@ -139,6 +139,22 @@
     --_sc-button-fg: var(--sc-accent);
   }
 
+  .sc-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.125rem; }
+  .sc-pager-step::before {
+    content: "";
+    inline-size: 1rem;
+    block-size: 1rem;
+    background: currentColor;
+    mask: var(--sc-icon-chevron) center / contain no-repeat;
+    rotate: 90deg;
+    forced-color-adjust: none;
+  }
+  .sc-pager-step:is([data-icon="first"], [data-icon="last"])::before {
+    mask: var(--sc-icon-chevron) 0 -0.1875rem / 1rem no-repeat, var(--sc-icon-chevron) 0 0.1875rem / 1rem no-repeat;
+  }
+  .sc-pager-step:is([data-icon="next"], [data-icon="last"])::before { rotate: -90deg; }
+  .sc-pager-step:dir(rtl)::before { scale: 1 -1; }
+
   .sc-table-pager {
     display: flex;
     flex-wrap: wrap;
