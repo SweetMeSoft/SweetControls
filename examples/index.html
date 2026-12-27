@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>SweetControls</title>
   <link rel="stylesheet" href="./src/sweetcontrols.css">
+  <link rel="stylesheet" href="./src/forms.css">
   <link rel="stylesheet" href="./examples/demo.css">
   <script type="module" src="./examples/demo.js"></script>
 </head>
@@ -28,6 +29,12 @@
     <div class="intro">
       <h1>Native web controls</h1>
       <p>Try a SweetControls form, preview its states, and switch themes.</p>
+      <nav aria-label="Control examples">
+        <ul class="sc-pagination">
+          <li><a class="sc-button" data-variant="ghost" href="#settings-title">Settings</a></li>
+          <li><a class="sc-button" data-variant="ghost" href="#forms-title">Form controls</a></li>
+        </ul>
+      </nav>
     </div>
 
     <div class="examples">
@@ -156,6 +163,46 @@
         </section>
       </aside>
     </div>
+
+    <section class="panel playground-section" aria-labelledby="forms-title">
+      <nav aria-label="Breadcrumb">
+        <ol class="sc-breadcrumbs" role="list">
+          <li><a href="./">Playground</a></li>
+          <li aria-current="page">Forms</li>
+        </ol>
+      </nav>
+      <h2 id="forms-title">Form controls</h2>
+      <form id="form-examples" class="playground-grid" autocomplete="off">
+        <div class="sc-field">
+          <label class="sc-label" for="sample-price">Sample price</label>
+          <input class="sc-input" id="sample-price" name="price" type="number" min="0" step="0.01" value="1234.50">
+          <output class="sc-hint" id="price-preview" for="sample-price" aria-label="Formatted sample price"></output>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="sample-password">Sample password</label>
+          <div class="sc-password">
+            <input class="sc-input" id="sample-password" type="password" autocomplete="new-password" value="vanilla-demo">
+            <button class="sc-button" id="show-password" data-variant="secondary" type="button" aria-controls="sample-password">Show password</button>
+          </div>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="sample-code">Six-digit code</label>
+          <input class="sc-input" id="sample-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="sample-color">Label color</label>
+          <input class="sc-input" id="sample-color" type="color" value="#0f766e">
+        </div>
+        <label class="sc-check sc-switch">
+          <input type="checkbox" role="switch" name="reminders" value="yes" checked>
+          <span class="sc-switch-track" aria-hidden="true"></span>
+          Enable reminders
+        </label>
+        <div class="actions">
+          <button class="sc-button" data-variant="secondary" type="reset">Reset samples</button>
+        </div>
+      </form>
+    </section>
   </main>
 </body>
 </html>

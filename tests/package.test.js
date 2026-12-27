@@ -14,14 +14,19 @@ test("the published package has no runtime, optional, or peer dependencies", () 
 
 test("the optional modules can be imported without browser globals", async () => {
   const { confirmDialog } = await import("@sweetmesoft/sweetcontrols/dialog");
+  const { bindNumberPreview, bindPasswordToggle } = await import("@sweetmesoft/sweetcontrols/forms");
   const { enhanceTabs } = await import("@sweetmesoft/sweetcontrols/tabs");
   assert.equal(typeof confirmDialog, "function");
+  assert.equal(typeof bindNumberPreview, "function");
+  assert.equal(typeof bindPasswordToggle, "function");
   assert.equal(typeof enhanceTabs, "function");
 });
 
 test("shipped browser assets stay within transfer budgets", async () => {
   const assets = [
     [manifest.exports["./styles.css"], 1750, 2100],
+    [manifest.exports["./forms.css"], 750, 900],
+    [manifest.exports["./forms"].default, 375, 450],
     [manifest.exports["./dialog"].default, 450, 550],
     [manifest.exports["./tabs"].default, 1100, 1250],
   ];

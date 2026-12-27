@@ -1,0 +1,95 @@
+@layer sweetcontrols {
+  .sc-switch {
+    position: relative;
+  }
+
+  .sc-switch > input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+  }
+
+  .sc-switch-track {
+    box-sizing: border-box;
+    position: relative;
+    inline-size: 2.75rem;
+    block-size: 1.5rem;
+    flex: none;
+    border: 1px solid var(--sc-border);
+    border-radius: 1rem;
+    background: var(--sc-surface-raised);
+    color: var(--sc-text-muted);
+  }
+
+  .sc-switch-track::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.1875rem;
+    inset-inline-start: 0.1875rem;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .sc-switch > input:checked + .sc-switch-track {
+    background: var(--sc-accent);
+    border-color: var(--sc-accent);
+    color: var(--sc-on-accent);
+  }
+
+  .sc-switch > input:checked + .sc-switch-track::before { inset-inline-start: 1.4375rem; }
+
+  .sc-switch > input:focus-visible + .sc-switch-track {
+    outline: 2px solid var(--sc-focus);
+    outline-offset: 2px;
+  }
+
+  .sc-switch > input:disabled + .sc-switch-track { opacity: 0.55; }
+
+  .sc-password {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sc-space);
+    align-items: center;
+  }
+
+  .sc-password > .sc-input { flex: 1 1 9rem; }
+
+  :where(.sc-breadcrumbs, .sc-pagination) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sc-space);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  :where(.sc-breadcrumbs, .sc-pagination) a:focus-visible {
+    outline: 2px solid var(--sc-focus);
+    outline-offset: 2px;
+  }
+
+  .sc-breadcrumbs a { color: var(--sc-accent); }
+  .sc-breadcrumbs li + li::before {
+    content: "";
+    display: inline-block;
+    block-size: 0.75em;
+    margin-inline-end: var(--sc-space);
+    border-inline-start: 1px solid var(--sc-border);
+  }
+
+  .sc-pagination [aria-current="page"] {
+    border-color: var(--sc-accent);
+    color: var(--sc-accent);
+  }
+
+  @media (forced-colors: active) {
+    .sc-switch-track::before { background: CanvasText; forced-color-adjust: none; }
+    .sc-switch > input:checked + .sc-switch-track { border-color: Highlight; }
+    .sc-switch > input:checked + .sc-switch-track::before { background: Highlight; }
+  }
+}

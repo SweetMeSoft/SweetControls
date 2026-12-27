@@ -50,6 +50,7 @@ body {
 
 .intro p, .brand-preview p, #restore-description { color: var(--sc-text-muted); }
 .intro p { margin-block: 0.75rem 0; }
+.intro nav { margin-block-start: 1rem; }
 
 .examples {
   display: grid;
@@ -108,10 +109,18 @@ fieldset {
   --sc-on-accent: #1e1b4b;
 }
 
+.playground-section { margin-block-start: 1.25rem; }
+.playground-section > nav { margin-block-end: 0.75rem; }
+.playground-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
 @media (max-width: 48rem) {
   .examples { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 32rem) {
-  .field-row { grid-template-columns: minmax(0, 1fr); }
+  .field-row, .playground-grid { grid-template-columns: minmax(0, 1fr); }
 }

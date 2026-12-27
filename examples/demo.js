@@ -1,7 +1,14 @@
 import { confirmDialog } from "../src/dialog.js";
+import { bindNumberPreview, bindPasswordToggle } from "../src/forms.js";
 import { enhanceTabs } from "../src/tabs.js";
 
 enhanceTabs(document.querySelector("#feedback-tabs"));
+bindNumberPreview(document.querySelector("#sample-price"), document.querySelector("#price-preview"), {
+  locale: "en-US",
+  format: { style: "currency", currency: "USD" },
+});
+bindPasswordToggle(document.querySelector("#sample-password"), document.querySelector("#show-password"));
+document.querySelector("#form-examples").addEventListener("submit", (event) => event.preventDefault());
 
 const theme = document.querySelector("#theme");
 theme.addEventListener("change", () => {

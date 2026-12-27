@@ -16,7 +16,7 @@ test("native form validation and serialization work with styled controls", async
   await page.getByRole("radio", { name: "Web" }).check();
   await page.getByLabel("Include a summary").uncheck();
   await save.click();
-  await expect(page.getByRole("status")).toHaveText(
+  await expect(page.locator("#form-status")).toHaveText(
     "Settings saved for Jamie Jones. Frequency set to monthly.",
   );
   await expect(page.getByText("Enter a display name.")).toBeHidden();
@@ -92,6 +92,31 @@ test("the form and dialog have no automated WCAG violations in either theme", as
   await page.getByRole("button", { name: "Restore defaults" }).press("Enter");
   const result = await new AxeBuilder({ page }).analyze();
   expect(result.violations).toEqual([]);
+});
+
+test("number formatting, password reveal, and switches preserve native form state", async ({ page }) => {
+  await page.goto("/");
+  const price = page.getByRole("spinbutton", { name: "Sample price" });
+  const preview = page.getByLabel("Formatted sample price");
+  await expect(preview).toHaveText("$1,234.50");
+  await price.fill("23.99");
+  await expect(preview).toHaveText("$23.99");
+  await expect(price).toHaveValue("23.99");
+
+  const toggle = page.getByRole("button", { name: "Show password" });
+  const password = page.getByLabel("Sample password");
+  await toggle.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(password).toHaveAttribute("type", "text");
+  await toggle.press("Enter");
+  await expect(password).toHaveAttribute("type", "password");
+
+  const reminders = page.getByRole("switch", { name: "Enable reminders" });
+  await reminders.press("Space");
+  await expect(reminders).not.toBeChecked();
+  await page.getByRole("button", { name: "Reset samples" }).click();
+  await expect(preview).toHaveText("$1,234.50");
+  await expect(reminders).toBeChecked();
 });
 
 test("tabs support deep links, keyboard selection, focus, and pointer input", async ({ page }) => {

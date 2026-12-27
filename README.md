@@ -25,6 +25,12 @@ Import `@sweetmesoft/sweetcontrols/styles.css` from an installed package, or ser
 
 Use `data-variant="secondary"`, `"ghost"`, or `"danger"` to style a button. Use `aria-invalid="true"` and link an error message with `aria-describedby` when showing an application-supplied error. The browser still handles native validation. For a select, use `class="sc-select"`. For a checkbox or radio, apply `class="sc-choice"` to the input and `class="sc-check"` to the surrounding label.
 
+## Form enhancements and navigation
+
+Load `@sweetmesoft/sweetcontrols/forms.css` for switches, password groups, breadcrumbs, and pagination. A switch uses a native checkbox with `role="switch"` inside a `sc-check sc-switch` label, followed by a `sc-switch-track` span with `aria-hidden="true"` and the visible label. Style navigation lists with `sc-breadcrumbs` or `sc-pagination` and mark the current link with `aria-current`.
+
+The optional `@sweetmesoft/sweetcontrols/forms` module exports `bindNumberPreview(input, output, { locale, format, signal })` and `bindPasswordToggle(input, button, { signal })`. The preview applies `Intl.NumberFormat` to a separate output, preserving the number input and the value submitted by the form. The password helper uses a regular button with `type="button"` and updates `aria-pressed`. Use native input types and attributes for colors, dates, and one-time codes. The playground shows the complete markup.
+
 ## Customize a theme
 
 Set `data-sc-theme` to `"system"`, `"light"`, or `"dark"` on the document or a section. System mode follows the operating system. Scoped themes and custom properties inherit through the DOM. SweetControls applies packaged styles in the `sweetcontrols` cascade layer.
