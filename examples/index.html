@@ -35,6 +35,7 @@
           <li><a class="sc-button" data-variant="ghost" href="#settings-title">Settings</a></li>
           <li><a class="sc-button" data-variant="ghost" href="#forms-title">Form controls</a></li>
           <li><a class="sc-button" data-variant="ghost" href="#overlays-title">Overlays</a></li>
+          <li><a class="sc-button" data-variant="ghost" href="#files-title">Files</a></li>
         </ul>
       </nav>
     </div>
@@ -230,6 +231,27 @@
         </form>
       </dialog>
       <div class="sc-toasts" id="notifications" role="region" aria-label="Notifications" aria-live="polite"></div>
+    </section>
+
+    <section class="panel playground-section" aria-labelledby="files-title">
+      <h2 id="files-title">File selection and upload</h2>
+      <form id="file-demo" class="sc-field">
+        <div class="sc-field sc-dropzone" id="file-dropzone">
+          <label class="sc-label" for="sample-files">Sample files</label>
+          <input class="sc-input" id="sample-files" name="files" type="file" accept=".txt,.csv" multiple required aria-describedby="file-hint">
+          <p class="sc-hint" id="file-hint">Browse or drop up to three TXT or CSV files, each under 2 MiB. The playground simulates the upload locally.</p>
+        </div>
+        <p class="sc-hint" id="file-selection" role="status"></p>
+        <div class="sc-field">
+          <label class="sc-label" for="file-progress">Upload progress</label>
+          <progress class="sc-progress" id="file-progress" value="0" max="100">0%</progress>
+        </div>
+        <p class="sc-hint" id="file-status" role="status"></p>
+        <div class="actions">
+          <button class="sc-button" id="start-upload" type="submit" disabled>Simulate upload</button>
+          <button class="sc-button" id="cancel-upload" type="button" data-variant="secondary" disabled>Cancel upload</button>
+        </div>
+      </form>
     </section>
   </main>
 </body>

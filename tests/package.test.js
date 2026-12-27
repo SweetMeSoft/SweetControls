@@ -15,12 +15,15 @@ test("the published package has no runtime, optional, or peer dependencies", () 
 test("the optional modules can be imported without browser globals", async () => {
   const { confirmDialog } = await import("@sweetmesoft/sweetcontrols/dialog");
   const { bindNumberPreview, bindPasswordToggle } = await import("@sweetmesoft/sweetcontrols/forms");
+  const { bindFilePicker, uploadFiles } = await import("@sweetmesoft/sweetcontrols/files");
   const { enhanceTabs } = await import("@sweetmesoft/sweetcontrols/tabs");
   const { showToast } = await import("@sweetmesoft/sweetcontrols/toast");
   const { bindTooltip } = await import("@sweetmesoft/sweetcontrols/tooltip");
   assert.equal(typeof confirmDialog, "function");
   assert.equal(typeof bindNumberPreview, "function");
   assert.equal(typeof bindPasswordToggle, "function");
+  assert.equal(typeof bindFilePicker, "function");
+  assert.equal(typeof uploadFiles, "function");
   assert.equal(typeof enhanceTabs, "function");
   assert.equal(typeof showToast, "function");
   assert.equal(typeof bindTooltip, "function");
@@ -31,12 +34,18 @@ test("shipped browser assets stay within transfer budgets", async () => {
     [manifest.exports["./styles.css"], 1750, 2100],
     [manifest.exports["./forms.css"], 750, 900],
     [manifest.exports["./forms"].default, 375, 450],
+    [manifest.exports["./files"].default, 900, 1100],
     [manifest.exports["./dialog"].default, 450, 550],
     [manifest.exports["./tabs"].default, 1100, 1250],
     [manifest.exports["./overlays.css"], 850, 1050],
     [manifest.exports["./toast"].default, 650, 775],
     [manifest.exports["./tooltip"].default, 575, 700],
   ];
+
+  assert.deepEqual(
+    assets.map(([path]) => path).sort(),
+    Object.values(manifest.exports).map((entry) => typeof entry === "string" ? entry : entry.default).sort(),
+  );
 
   for (const [path, brotliLimit, gzipLimit] of assets) {
     const contents = await readFile(new URL(path, root));

@@ -58,6 +58,21 @@
 
   .sc-password > .sc-input { flex: 1 1 9rem; }
 
+  .sc-dropzone {
+    padding: 1rem;
+    border: 1px dashed var(--sc-border);
+    border-radius: var(--sc-radius);
+  }
+
+  .sc-input::file-selector-button {
+    margin-inline-end: var(--sc-space);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius);
+    background: var(--sc-surface-raised);
+    color: var(--sc-text);
+    font: inherit;
+  }
+
   :where(.sc-breadcrumbs, .sc-pagination) {
     display: flex;
     flex-wrap: wrap;

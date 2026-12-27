@@ -1,4 +1,5 @@
 import { confirmDialog } from "../src/dialog.js";
+import { bindFilePicker, uploadFiles } from "../src/files.js";
 import { bindNumberPreview, bindPasswordToggle } from "../src/forms.js";
 import { enhanceTabs } from "../src/tabs.js";
 import { showToast } from "../src/toast.js";
@@ -59,3 +60,65 @@ document.querySelector("#restore-button").addEventListener("click", async () => 
     status.textContent = "Default settings restored.";
   }
 });
+
+const fileForm = document.querySelector("#file-demo");
+const fileInput = document.querySelector("#sample-files");
+const fileSelection = document.querySelector("#file-selection");
+const uploadStatus = document.querySelector("#file-status");
+const progress = document.querySelector("#file-progress");
+const uploadButton = document.querySelector("#start-upload");
+const cancelButton = document.querySelector("#cancel-upload");
+let upload;
+
+bindFilePicker(fileInput, {
+  dropTarget: document.querySelector("#file-dropzone"),
+  maxFiles: 3,
+  maxFileBytes: 2 * 1024 ** 2,
+  onSelection({ files, rejected }) {
+    const reasonText = { type: "unsupported type", size: "too large", count: "file limit reached" };
+    const failures = rejected.map(({ file, reason }) => `Skipped ${file.name} (${reasonText[reason]}).`);
+    fileSelection.textContent = [`${files.length} selected.`, ...failures].join(" ");
+    uploadButton.disabled = !files.length || Boolean(upload);
+  },
+});
+
+async function simulateTransport(files, { signal, onProgress }) {
+  const total = files.reduce((sum, file) => sum + file.size, 0);
+  let loaded = 0;
+
+  for (const file of files) {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    signal.throwIfAborted();
+    loaded += file.size;
+    onProgress(loaded, total);
+  }
+}
+
+fileForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (upload) return;
+
+  upload = new AbortController();
+  fileInput.disabled = true;
+  uploadButton.disabled = true;
+  cancelButton.disabled = false;
+  progress.value = 0;
+  uploadStatus.textContent = "Simulating upload…";
+
+  try {
+    await uploadFiles(fileInput, simulateTransport, {
+      signal: upload.signal,
+      onProgress(loaded, total) { progress.value = total ? 100 * loaded / total : 100; },
+    });
+    uploadStatus.textContent = "Simulation complete.";
+  } catch (error) {
+    uploadStatus.textContent = error.name === "AbortError" ? "Upload canceled." : "Simulation failed.";
+  } finally {
+    upload = undefined;
+    fileInput.disabled = false;
+    uploadButton.disabled = !fileInput.files.length;
+    cancelButton.disabled = true;
+  }
+});
+
+cancelButton.addEventListener("click", () => upload?.abort());

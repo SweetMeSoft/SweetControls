@@ -59,6 +59,12 @@ Import `bindTooltip(trigger, tooltip, { signal })` from `@sweetmesoft/sweetcontr
 
 Import `showToast(region, message, options)` from `@sweetmesoft/sweetcontrols/toast`. Pass an existing `sc-toasts` region with `aria-live="polite"`. Toasts stay visible until dismissed by default. Set `duration` in milliseconds for automatic dismissal, which pauses on hover and keyboard focus. The function returns a dismissal callback. Specify `tone` and `dismissLabel` to set the visual severity and translate the button.
 
+## Pick and upload files
+
+Use a native `input[type="file"]` with `sc-input`, a label, and the appropriate `accept` and `multiple` attributes. Import `bindFilePicker(input, options)` from `@sweetmesoft/sweetcontrols/files` to add a `dropTarget`, file count and byte limits, and an `onSelection` callback with accepted files and rejection reasons. Dropped files replace the current selection and are present in native form submissions. A `signal` can remove the picker listeners when the view unmounts. File metadata checks improve picker feedback. Validate file contents and limits on the server for real uploads. [HTML accept attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept)
+
+Call `uploadFiles(input, transport, { signal, onProgress })` to pass a snapshot of the selected files to your transport. The transport receives `(files, { signal, onProgress })`, reports byte counts by calling `onProgress(loaded, total)`, and handles cancellation. The playground demonstrates the contract with a local simulation.
+
 ## Enhance linked panels into tabs
 
 Mark up a list of links and place the linked panels directly under the same container. Give each link and panel a unique ID. Keep the panels visible in HTML so links and content are usable before the module runs. Use `tabindex="0"` on panels that start with non-focusable content.

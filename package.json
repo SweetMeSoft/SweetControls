@@ -18,6 +18,10 @@
       "types": "./src/forms.d.ts",
       "default": "./src/forms.js"
     },
+    "./files": {
+      "types": "./src/files.d.ts",
+      "default": "./src/files.js"
+    },
     "./dialog": {
       "types": "./src/dialog.d.ts",
       "default": "./src/dialog.js"
