@@ -61,12 +61,7 @@ export class CountryField {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const combobox = enhanceCombobox(this.country().nativeElement);
-      // Values set from code need one refresh. User changes sync on their own.
-      const changes = this.control.valueChanges.subscribe(() => combobox.refresh());
-      destroyRef.onDestroy(() => {
-        changes.unsubscribe();
-        combobox.destroy();
-      });
+      destroyRef.onDestroy(() => combobox.destroy());
     });
   }
 }`,

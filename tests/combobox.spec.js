@@ -92,6 +92,37 @@ test("large option lists cap rendered matches and restore the native control on 
   await expect(page.locator("#large-options-search")).toHaveCount(0);
 });
 
+test("values, options, and disabled state changed from code appear without refresh", async ({ page }) => {
+  await page.goto("/#all");
+  const region = page.getByRole("combobox", { name: "Storage region" });
+  const native = page.locator("#storage-region");
+  await native.evaluate((select) => { select.value = "es-south"; });
+  await expect(region).toHaveValue("Madrid");
+  await native.evaluate((select) => { select.selectedIndex = 0; });
+  await expect(region).toHaveValue("");
+  await native.evaluate((select) => {
+    select.add(new Option("Bogotá", "co-central"));
+    select.options[select.options.length - 1].selected = true;
+  });
+  await expect(region).toHaveValue("Bogotá");
+  await native.evaluate((select) => { select.selectedOptions[0].firstChild.data = "Bogotá D.C."; });
+  await expect(region).toHaveValue("Bogotá D.C.");
+  await native.evaluate((select) => { select.disabled = true; });
+  await expect(region).toBeDisabled();
+
+  await page.locator("#project-labels").evaluate((select) => {
+    for (const option of select.options) option.selected = ["billing", "security"].includes(option.value);
+  });
+  await expect(page.locator("#catalog-form .sc-combobox-chip")).toHaveText(["Security ×", "Billing ×"]);
+
+  const restored = await native.evaluate(async (select) => {
+    const { enhanceCombobox } = await import("/src/combobox.js");
+    enhanceCombobox(select).destroy();
+    return Object.hasOwn(select, "value") || [...select.options].some((option) => Object.hasOwn(option, "selected"));
+  });
+  expect(restored).toBe(false);
+});
+
 test("the list opens above clipping ancestors and matches the control width", async ({ page }) => {
   await page.goto("/#all");
   await page.locator("#catalog-form").evaluate((form) => { form.style.overflow = "hidden"; });

@@ -159,7 +159,8 @@ export function enhanceDatePicker(input, {
 
   function choose(value) {
     if (input.value !== value) {
-      input.value = value;
+      // React tracks the instance property, so write through the prototype to let it see a user change.
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(input, value);
       input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));
     }

@@ -86,7 +86,7 @@ test("shipped browser assets stay within transfer budgets", async () => {
     [manifest.exports["./themes.css"], 400, 450],
     [manifest.exports["./motion.css"], 850, 1000],
     [manifest.exports["./combobox.css"], 1200, 1400],
-    [manifest.exports["./combobox"].default, 3300, 3800],
+    [manifest.exports["./combobox"].default, 4300, 4900],
     [manifest.exports["./display.css"], 1500, 1700],
     [manifest.exports["./forms.css"], 1900, 2200],
     [manifest.exports["./forms"].default, 375, 450],

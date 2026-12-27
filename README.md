@@ -67,7 +67,7 @@ Load `@sweetmesoft/sweetcontrols/display.css` for CSS-only patterns: `sc-card`, 
 
 Load `@sweetmesoft/sweetcontrols/combobox.css` and call `enhanceCombobox(select, options)` from `@sweetmesoft/sweetcontrols/combobox`. Start with a labelled native select with an ID. Use `optgroup` for section headings, `multiple` for removable selections, and `data-search` on options for aliases such as product codes. Empty values are placeholders. Disabled options stay visible and cannot be chosen.
 
-The native select owns the form name, values, required validation, and reset behavior. The enhanced search uses arrow keys and Enter and closes with Escape. Matching ignores accents and renders at most 60 options by default. Override `limit`, `locale`, or `messages` when needed. Call `refresh()` after changing the native options or disabled state. A programmatic selection can be synchronized by dispatching `change` on the select. `destroy()` restores the original native control. [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
+The native select owns the form name, values, required validation, and reset behavior. The enhanced search uses arrow keys and Enter and closes with Escape. Matching ignores accents and renders at most 60 options by default. Override `limit`, `locale`, or `messages` when needed. Values, options, and the disabled state changed from code or by a framework appear on their own. `destroy()` restores the original native control. [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 
 ## Data tables
 

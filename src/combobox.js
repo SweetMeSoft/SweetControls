@@ -231,7 +231,33 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     if (multiple) input.focus({ preventScroll: true });
   }
 
+  let syncing = false;
+  function scheduleSync() {
+    if (syncing) return;
+    syncing = true;
+    queueMicrotask(() => {
+      syncing = false;
+      if (!lifetime.signal.aborted) sync();
+    });
+  }
+
+  // Assigning a property fires no event, so watch the ones that scripts and frameworks use to set a value.
+  function watch(element, name) {
+    const native = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), name);
+    Object.defineProperty(element, name, {
+      configurable: true,
+      enumerable: true,
+      get() { return native.get.call(this); },
+      set(value) {
+        native.set.call(this, value);
+        scheduleSync();
+      },
+    });
+  }
+
   function refresh() {
+    observer.takeRecords();
+    for (const option of select.options) if (!Object.hasOwn(option, "selected")) watch(option, "selected");
     items = [...select.options].flatMap((option, index) => {
       const group = option.closest("optgroup");
       if (option.value === "" || option.hidden || group?.hidden) return [];
@@ -241,9 +267,9 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
         search: searchKey(`${option.label} ${group?.label ?? ""} ${option.dataset.search ?? ""}`, locale),
       }];
     });
-    input.disabled = select.matches(":disabled");
+    input.disabled = select.disabled;
     input.setAttribute("aria-required", String(select.required));
-    if (input.disabled) close();
+    if (input.matches(":disabled")) close();
     sync();
     if (!popup.hidden) render();
   }
@@ -285,7 +311,9 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   }, options);
 
   root.addEventListener("focusout", (event) => {
-    if (!root.contains(event.relatedTarget)) close();
+    if (root.contains(event.relatedTarget)) return;
+    close();
+    select.dispatchEvent(new FocusEvent("blur"));
   }, options);
 
   list.addEventListener("mousedown", (event) => event.preventDefault(), options);
@@ -329,12 +357,26 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   select.after(root);
   select.hidden = true;
   for (const [label] of labels) label.htmlFor = input.id;
+  watch(select, "value");
+  watch(select, "selectedIndex");
+  const observer = new document.defaultView.MutationObserver(refresh);
+  observer.observe(select, {
+    attributes: true,
+    attributeFilter: ["disabled", "hidden", "label", "required", "selected", "value"],
+    characterData: true,
+    childList: true,
+    subtree: true,
+  });
   refresh();
 
   const instance = {
     refresh,
     destroy() {
       lifetime.abort();
+      observer.disconnect();
+      delete select.value;
+      delete select.selectedIndex;
+      for (const option of select.options) delete option.selected;
       instances.delete(select);
       select.hidden = wasHidden;
       for (const [label, previous] of labels) {
