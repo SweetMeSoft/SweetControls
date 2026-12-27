@@ -2,28 +2,35 @@
   :root {
     --sc-motion-fast: 140ms;
     --sc-motion-panel: 200ms;
-    --sc-motion-ease: cubic-bezier(0.2, 0.75, 0.3, 1);
-    --sc-motion-press: 1px;
+    --sc-motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --sc-motion-press: 0.97;
   }
 
   [data-sc-motion="off"] {
     --sc-motion-fast: 0ms;
     --sc-motion-panel: 0ms;
-    --sc-motion-press: 0px;
+    --sc-motion-press: 1;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     :where(.sc-button, .sc-input, .sc-select, .sc-switch-track, .sc-tab) {
-      transition-property: border-color, translate;
+      transition-property: border-color, scale;
       transition-duration: var(--sc-motion-fast);
       transition-timing-function: var(--sc-motion-ease);
     }
 
-    .sc-button:active:not(:disabled) { translate: 0 var(--sc-motion-press); }
+    .sc-button:active:not(:disabled) { scale: var(--sc-motion-press); }
 
     .sc-switch-track::before {
       transition: translate var(--sc-motion-panel) var(--sc-motion-ease);
     }
+
+    .sc-float > .sc-label {
+      transition: translate var(--sc-motion-fast) var(--sc-motion-ease), scale var(--sc-motion-fast) var(--sc-motion-ease);
+    }
+
+    .sc-choice::before { transition: scale var(--sc-motion-fast) var(--sc-motion-ease); }
+    .sc-disclosure > summary::after { transition: rotate var(--sc-motion-panel) var(--sc-motion-ease); }
 
     .sc-drawer { --_sc-motion-inline: 1.5rem; --_sc-motion-block: 0px; }
     .sc-drawer:dir(rtl) { --_sc-motion-inline: -1.5rem; }
@@ -41,7 +48,7 @@
     @supports (transition-behavior: allow-discrete) and (overlay: auto) and (interactivity: inert) {
       :is(.sc-dialog, .sc-popover[popover]) {
         opacity: 0;
-        translate: var(--_sc-motion-inline, 0px) var(--_sc-motion-block, 0.625rem);
+        translate: var(--_sc-motion-inline, 0px) var(--_sc-motion-block, 0.25rem);
         transition: opacity var(--sc-motion-panel) var(--sc-motion-ease),
           translate var(--sc-motion-panel) var(--sc-motion-ease),
           display var(--sc-motion-panel) allow-discrete,
@@ -70,7 +77,7 @@
 
       @starting-style {
         :is(.sc-dialog[open], .sc-popover:popover-open) {
-          translate: var(--_sc-motion-inline, 0px) var(--_sc-motion-block, 0.625rem);
+          translate: var(--_sc-motion-inline, 0px) var(--_sc-motion-block, 0.25rem);
         }
 
         .sc-dialog[open]::backdrop { opacity: 0; }
@@ -79,7 +86,7 @@
   }
 
   @keyframes sc-reveal {
-    from { translate: var(--_sc-motion-inline, 0px) var(--_sc-motion-block, 0.625rem); }
+    from { translate: var(--_sc-motion-inline, 0px) var(--_sc-motion-block, 0.25rem); }
     to { translate: 0 0; }
   }
 

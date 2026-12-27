@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("native popovers dismiss with Escape and drawers restore focus", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const popover = page.locator("#sample-popover");
   const popoverButton = page.getByRole("button", { name: "Open popover" });
   await popoverButton.press("Enter");
@@ -19,7 +19,7 @@ test("native popovers dismiss with Escape and drawers restore focus", async ({ p
 });
 
 test("tooltips are keyboard dismissible and stay open when hovered", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#overlays");
   const trigger = page.getByRole("button", { name: "Delivery help" });
   const tooltip = page.locator("#sample-tooltip");
   const other = page.getByRole("button", { name: "Show notification" });
@@ -40,7 +40,7 @@ test("tooltips are keyboard dismissible and stay open when hovered", async ({ pa
 });
 
 test("toasts dismiss by keyboard and timed delivery pauses while focused", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const trigger = page.getByRole("button", { name: "Show notification" });
   const region = page.getByRole("region", { name: "Notifications", exact: true });
   await trigger.press("Enter");

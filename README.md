@@ -4,7 +4,31 @@ SweetControls is a lightweight library of native web controls by SweetMeSoft. It
 
 Try the [interactive controls playground](https://sweetmesoft.github.io/SweetControls/).
 
-Available controls include buttons, text fields, textareas, native selects, input groups, checkboxes, radios, ranges, progress bars, disclosure panels, badges, inline messages, dialogs, and tabs. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
+Available controls include buttons, form fields, native and searchable selects, a date picker, switches, segmented controls, data tables, menus, dialogs, drawers, popovers, toasts, tabs, steps, cards, avatars, and file selection. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
+
+## Getting started
+
+The library is plain CSS and JavaScript, so it needs no framework, build step, or runtime dependency. In an HTML page, load the files from a CDN or copy the `src` folder into your site:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SweetMeSoft/SweetControls@main/src/all.css">
+<script type="module">
+  import { enhanceDatePicker } from "https://cdn.jsdelivr.net/gh/SweetMeSoft/SweetControls@main/src/index.js";
+</script>
+```
+
+In a project with a bundler, install it from GitHub. It is not on the npm registry yet.
+
+```sh
+npm install github:SweetMeSoft/SweetControls
+```
+
+```js
+import "@sweetmesoft/sweetcontrols/all.css";
+import { enhanceDatePicker } from "@sweetmesoft/sweetcontrols";
+```
+
+Both entry points cover the whole library. Pin a commit in production, because `main` changes. Each control also has its own stylesheet and module, described below, for pages that need less. The playground has complete examples for Angular, React, and Next.js.
 
 ## Use the stylesheet
 
@@ -23,7 +47,7 @@ Import `@sweetmesoft/sweetcontrols/styles.css` from an installed package, or ser
 </form>
 ```
 
-Use `data-variant="secondary"`, `"ghost"`, or `"danger"` to style a button. Use `aria-invalid="true"` and link an error message with `aria-describedby` when showing an application-supplied error. The browser still handles native validation. For a select, use `class="sc-select"`. For a checkbox or radio, apply `class="sc-choice"` to the input and `class="sc-check"` to the surrounding label.
+Use `data-variant="secondary"`, `"soft"`, `"ghost"`, or `"danger"` to style a button, and `data-tone="success"`, `"warning"`, `"info"`, or `"danger"` to recolor any variant. `data-size="small"` and `"large"` change the size, `data-icon` makes a square icon button that needs an `aria-label`, and `aria-busy="true"` shows a spinner. Join adjacent buttons with an `sc-button-group` wrapper. Use `aria-invalid="true"` and link an error message with `aria-describedby` when showing an application-supplied error. The browser still handles native validation. For a select, use `class="sc-select"`. Browsers with [customizable selects](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select) also style its option list, and others open their native list. For a checkbox or radio, apply `class="sc-choice"` to the input and `class="sc-check"` to the surrounding label.
 
 ## Form enhancements and navigation
 
@@ -31,17 +55,39 @@ Load `@sweetmesoft/sweetcontrols/forms.css` for switches, password groups, bread
 
 The optional `@sweetmesoft/sweetcontrols/forms` module exports `bindNumberPreview(input, output, { locale, format, signal })` and `bindPasswordToggle(input, button, { signal })`. The preview applies `Intl.NumberFormat` to a separate output, preserving the number input and the value submitted by the form. The password helper uses a regular button with `type="button"` and updates `aria-pressed`. Use native input types and attributes for colors, dates, and one-time codes. The playground shows the complete markup.
 
+For a floating label, wrap a control in `sc-float` and put its `sc-label` last. It works with inputs, textareas, native selects, searchable selects, icon fields, and date inputs. Text controls need a `placeholder`, and selects need an empty first `<option value=""></option>`, so the label can rest inside while the field is empty. Set `data-variant="over"` to move the label above the field or `"in"` to keep it inside a taller field. The default sits on the border. Native date inputs always show their own format, so their label stays raised.
+
+`sc-icon-field` positions an SVG before or after an input. `sc-segmented` turns a radio group, or buttons with `aria-pressed`, into a segmented control.
+
+## Format numbers and currency
+
+Call `enhanceNumberInput(input, { locale, format })` from `@sweetmesoft/sweetcontrols/number` on a labelled `input[type="number"]` with an ID. `format` takes `Intl.NumberFormat` options, such as `{ style: "currency", currency: "COP" }`. Grouping and symbols appear while typing, and the native input keeps the plain value for form submission, validation, reset, and framework bindings. Decimals follow the native `step`, so use `step="0.01"` for cents. For percentages use `{ style: "unit", unit: "percent" }`, which keeps 25 as 25%. Values set from code are formatted on their own.
+
+## Display patterns
+
+Load `@sweetmesoft/sweetcontrols/display.css` for CSS-only patterns: `sc-card`, `sc-avatar` and `sc-avatar-group`, `sc-chip`, `sc-count` (place it in `sc-overlay` to pin it to a control), `sc-divider`, `sc-toolbar`, `sc-spinner`, `sc-skeleton`, and `sc-steps`. Mark the active step with `aria-current="step"`; later steps render as pending. An `sc-accordion` wrapper joins several `sc-disclosure` elements, and a shared `name` on the native `<details>` keeps one open at a time.
+
 ## Searchable selection
 
 Load `@sweetmesoft/sweetcontrols/combobox.css` and call `enhanceCombobox(select, options)` from `@sweetmesoft/sweetcontrols/combobox`. Start with a labelled native select with an ID. Use `optgroup` for section headings, `multiple` for removable selections, and `data-search` on options for aliases such as product codes. Empty values are placeholders. Disabled options stay visible and cannot be chosen.
 
-The native select owns the form name, values, required validation, and reset behavior. The enhanced search uses arrow keys and Enter and closes with Escape. Matching ignores accents and renders at most 60 options by default. Override `limit`, `locale`, or `messages` when needed. Call `refresh()` after changing the native options or disabled state. A programmatic selection can be synchronized by dispatching `change` on the select. `destroy()` restores the original native control. [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
+The native select owns the form name, values, required validation, and reset behavior. The enhanced search uses arrow keys and Enter and closes with Escape. Matching ignores accents and renders at most 60 options by default. Override `limit`, `locale`, or `messages` when needed. Values, options, and the disabled state changed from code or by a framework appear on their own. Pass `selectAll: true` on a multiple select for a button that selects every match, and `maxChips` to change how many selections appear before a count.
+
+For remote suggestions, pass `load(query, { signal })` and return `[{ value, label, disabled }]`. `delay` waits after typing and `minLength` sets how many characters start a search. Selected options stay in the native select while results change, and superseded requests are aborted. To show an initial or code-assigned value, render its `<option>` first.
+
+`destroy()` restores the original native control. [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 
 ## Data tables
 
 Load `@sweetmesoft/sweetcontrols/table.css` and call `enhanceTable(table, options)` from `@sweetmesoft/sweetcontrols/table`. Use a semantic table with column headers and an accessible name. A button with `data-sc-sort="columnKey"` inside a header toggles its sort direction. Supply `columns` in display order and either `rows` for local data or an asynchronous `load(query)` for remote data. The returned page has `{ rows, total }`, where `total` is the count after filtering. Query pages are zero-based.
 
-Connect ordinary inputs and buttons through `controls` for search, exact-value column filters, page size, navigation, and optional checkbox selection. Selection uses stable keys and remains intact when changing pages or filters. `getSelectedKeys()` returns copies of the selected keys as strings. `setRows()` replaces local data, and `refresh()` retries the current query. The remote query includes an `AbortSignal`, and older responses are ignored. The playground demonstrates both local and simulated remote modes. [ARIA sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
+Pass an empty element as `controls.pages` to show up to five numbered page buttons. Connect ordinary inputs and buttons through `controls` for search, exact-value column filters, page size, navigation, and optional checkbox selection. Selection uses stable keys and remains intact when changing pages or filters. `getSelectedKeys()` returns copies of the selected keys as strings. `setRows()` replaces local data, and `refresh()` retries the current query. The remote query includes an `AbortSignal`, and older responses are ignored. The playground demonstrates both local and simulated remote modes. [ARIA sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
+
+For a filter in a column header, add `<button class="sc-table-filter" type="button" aria-label="Filter hours"></button>` next to the sort button, call `enhanceTableFilter(button, { type })` from `@sweetmesoft/sweetcontrols/table-filter`, and pass the result in `controls.filters`. The types are `text`, `number`, `date`, and `set`, which lists its `options` as checkboxes. A remote query receives `{ contains }`, `{ min, max }`, or an array of values. Dates are compared as ISO strings.
+
+Pass `expand(row)` to show its returned text or node below a row, and add an empty `<td>` at the start of the header row for the button column. Set `virtual: true` to scroll thousands of local rows without pages. It needs an `sc-table-scroll` wrapper, keeps every row the same height, and cannot be combined with `expand` or `load`.
+
+`getRows()` returns every local row that matches the filters. `toCSV(rows, columns, { locale })` and `downloadCSV(name, text)` from `@sweetmesoft/sweetcontrols/csv` export them. The locale chooses the decimal mark and the separator that Excel expects there, a column's `label` names its header, and its `csv(value, row)` changes the exported value. Text that a spreadsheet would run as a formula gets a leading apostrophe.
 
 Only the current page has DOM rows. Local data caches its search index and reuses filtered and sorted results when changing pages. Call `destroy()` to remove listeners and cancel work when unmounting a bound table.
 
@@ -67,6 +113,10 @@ Load `@sweetmesoft/sweetcontrols/themes.css` to use the built-in `teal`, `cobalt
 
 Override semantic tokens such as `--sc-surface`, `--sc-text`, and `--sc-focus`, or use per-control overrides such as `--sc-button-bg`, `--sc-input-border`, and `--sc-dialog-width`. Check contrast in both modes when overriding the default colors. The shipped paired palettes use the broadly supported [CSS light-dark() function](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark).
 
+### Use your own colors
+
+`applyPalette(element, colors)` from `@sweetmesoft/sweetcontrols/theme` accepts a hex color, or an object with `accent`, `success`, `warning`, `danger`, and `info`. It generates light and dark values, and shifts lightness only when text on or in that color would fall below the WCAG AA contrast ratio. It returns a function that removes the palette. `createPalette(colors)` returns the same custom properties as an object for server rendering or a static stylesheet. The playground can export that CSS from a color picker.
+
 ## Enable motion
 
 Load `@sweetmesoft/sweetcontrols/motion.css` after the control styles to enable press feedback, switch transitions, and animated dialogs, drawers, popovers, search lists, tooltips, and toasts. Dialogs and popovers animate out on browsers that can make the closing panel inert. Set `--sc-motion-fast`, `--sc-motion-panel`, or `--sc-motion-ease` to adjust timing. The stylesheet respects the system reduced-motion preference, and `data-sc-motion="off"` disables motion for a container. [CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
@@ -76,6 +126,22 @@ Load `@sweetmesoft/sweetcontrols/motion.css` after the control styles to enable 
 Style a native `<dialog>` with `sc-dialog`. Give it an accessible name and keep any dialog form outside other forms. Use `<form method="dialog">` with submit buttons whose values are `cancel` and `confirm`. Put `autofocus` on the cancel button for destructive actions.
 
 The optional `confirmDialog(dialog, { signal })` helper is exported from `@sweetmesoft/sweetcontrols/dialog`. It resolves to `true` only for the `confirm` result. Escape, other return values, and an abort signal resolve to `false`. The dialog must be connected and closed, and rejects overlapping calls. Abort the signal when a view that owns an open dialog is unmounted.
+
+When there is no markup to reuse, `confirmAction({ title, message, confirmLabel, cancelLabel, tone })` from the same module builds the dialog, resolves to the same boolean, and removes it. The text is inserted as plain text. With `tone: "danger"` the cancel button receives focus first.
+
+## Pick a date
+
+Wrap a native `input[type="date"]` in an `sc-date` element, load `@sweetmesoft/sweetcontrols/datepicker.css`, and call `enhanceDatePicker(input, options)` from `@sweetmesoft/sweetcontrols/datepicker`. It adds a calendar button and popover. The native input keeps typing, `min`, `max`, validation, reset, and a `YYYY-MM-DD` value with no time zone shift. Touch devices keep their system picker.
+
+The same function accepts `type="datetime-local"`, which adds a time field and keeps the panel open until Done, and `type="month"`, which shows months instead of days. `defaultTime` sets the time used when a day is chosen first.
+
+For a range, put two date inputs in their own `sc-date` elements inside an `sc-date-range` group and call `enhanceDateRange(start, end, options)`. Both buttons open one calendar. Values are written when both ends are chosen, and a typed end date before the start fails native validation.
+
+Set `locale`, `firstDay` (1 for Monday to 7 for Sunday), `isDisabled(date)`, or `messages` as needed. `isDisabled` guides the calendar only, so validate typed dates separately. Arrow keys move by day and week, Page Up and Page Down by month, and Shift adds a year. `destroy()` or an aborted `signal` leaves the native input in place.
+
+## Action menus
+
+Give a `sc-popover sc-menu` element the `popover` attribute, fill it with `sc-menu-item` buttons or links that have `role="menuitem"`, and call `bindMenu(button, menu, { signal })` from `@sweetmesoft/sweetcontrols/menu`. It adds arrow keys, Home, End, typeahead, and closing on selection. Listen for ordinary click events on the items. Put a primary button and the menu button in an `sc-button-group` to build a split button.
 
 ## Popovers, drawers, tooltips, and toasts
 

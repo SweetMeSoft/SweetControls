@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("native form validation and serialization work with styled controls", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const name = page.getByLabel("Display name");
   const save = page.getByRole("button", { name: "Save settings" });
   await name.clear();
@@ -26,7 +26,7 @@ test("native form validation and serialization work with styled controls", async
 });
 
 test("the dialog restores defaults, returns keyboard focus, and cancels when reopened", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const name = page.getByLabel("Display name");
   const restore = page.locator("#settings").getByRole("button", { name: "Restore defaults" });
   const dialog = page.getByRole("dialog");
@@ -48,7 +48,7 @@ test("the dialog restores defaults, returns keyboard focus, and cancels when reo
 });
 
 test("an aborted dialog can reopen and rejects overlapping calls", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const result = await page.locator("#restore-dialog").evaluate(async (dialog) => {
     const { confirmDialog } = await import("/src/dialog.js");
     const controller = new AbortController();
@@ -66,7 +66,7 @@ test("an aborted dialog can reopen and rejects overlapping calls", async ({ page
 test("theme selection isolates scoped colors and the demo fits narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/#all");
   const theme = page.getByRole("combobox", { name: "Theme", exact: true });
   const primary = page.getByRole("button", { name: "Save settings" });
   const scoped = page.getByRole("link", { name: "View source" });
@@ -82,7 +82,7 @@ test("theme selection isolates scoped colors and the demo fits narrow screens", 
 });
 
 test("the form and dialog have no automated WCAG violations in either theme", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const theme = page.getByRole("combobox", { name: "Theme", exact: true });
   for (const mode of ["light", "dark"]) {
     await theme.selectOption(mode);
@@ -96,7 +96,7 @@ test("the form and dialog have no automated WCAG violations in either theme", as
 });
 
 test("number formatting, password reveal, and switches preserve native form state", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const price = page.getByRole("spinbutton", { name: "Sample price" });
   const preview = page.getByLabel("Formatted sample price");
   await expect(preview).toHaveText("$1,234.50");
@@ -159,4 +159,27 @@ test("native controls work with JavaScript disabled", async ({ browser, baseURL 
   } finally {
     await page.close();
   }
+});
+
+test("the hidden attribute wins over control display styles", async ({ page }) => {
+  await page.goto("/#all");
+  await expect(page.locator("#records-retry")).toBeHidden();
+});
+
+test("floating labels rest in empty fields and segmented radios work by keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#all");
+  const company = page.getByLabel("Company");
+  const top = () => page.locator("label[for='float-company']").evaluate((label) => label.getBoundingClientRect().top);
+  const resting = await top();
+  await company.focus();
+  expect(await top()).toBeLessThan(resting - 10);
+  await company.fill("SweetMeSoft");
+  await company.blur();
+  expect(await top()).toBeLessThan(resting - 10);
+
+  const month = page.getByRole("radio", { name: "Month" });
+  await month.focus();
+  await month.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "Quarter" })).toBeChecked();
 });

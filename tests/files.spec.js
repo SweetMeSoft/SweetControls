@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("file selection enforces type and size constraints and keeps accepted native values", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   await page.getByLabel("Sample files").setInputFiles([
     { name: "digest.txt", mimeType: "text/plain", buffer: Buffer.from("sample") },
     { name: "large.csv", mimeType: "text/csv", buffer: Buffer.alloc(2 * 1024 ** 2 + 1) },
@@ -16,7 +16,7 @@ test("file selection enforces type and size constraints and keeps accepted nativ
 });
 
 test("dropping files dispatches a single change and preserves count-limited form data", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const result = await page.locator("#file-dropzone").evaluate((dropzone) => {
     const input = dropzone.querySelector("input");
     let changes = 0;
@@ -39,8 +39,10 @@ test("dropping files dispatches a single change and preserves count-limited form
 });
 
 test("the transport reports progress, cancels, and can be retried", async ({ page }) => {
-  await page.goto("/");
-  await page.clock.install();
+  await page.goto("/#all");
+  // An installed clock keeps ticking on its own, so pause it to control each transport step.
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(60_000);
   await page.getByLabel("Sample files").setInputFiles([
     { name: "first.txt", mimeType: "text/plain", buffer: Buffer.from("one") },
     { name: "second.txt", mimeType: "text/plain", buffer: Buffer.from("two") },

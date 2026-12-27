@@ -9,6 +9,7 @@ const files = [
   ["examples/demo.css", "examples/demo.css"],
   ["examples/demo.js", "examples/demo.js"],
   ["examples/records.js", "examples/records.js"],
+  ["examples/snippets.js", "examples/snippets.js"],
   ["LICENSE", "LICENSE"],
   ...Object.values(manifest.exports).map((entry) => {
     const source = typeof entry === "string" ? entry : entry.default;

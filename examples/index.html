@@ -5,13 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>SweetControls</title>
-  <link rel="stylesheet" href="./src/sweetcontrols.css">
-  <link rel="stylesheet" href="./src/themes.css">
-  <link rel="stylesheet" href="./src/forms.css">
-  <link rel="stylesheet" href="./src/overlays.css">
-  <link rel="stylesheet" href="./src/combobox.css">
-  <link rel="stylesheet" href="./src/table.css">
-  <link rel="stylesheet" href="./src/motion.css">
+  <link rel="stylesheet" href="./src/all.css">
   <link rel="stylesheet" href="./examples/demo.css">
   <script type="module" src="./examples/demo.js"></script>
 </head>
@@ -35,94 +29,327 @@
             <option value="cobalt">Cobalt</option>
             <option value="plum">Plum</option>
             <option value="copper">Copper</option>
+            <option value="custom">Custom</option>
           </select>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="page">
-    <div class="intro">
-      <h1>SweetControls playground</h1>
-      <p>Work with sortable records, searchable selection, and native form controls.</p>
-      <nav aria-label="Control examples">
-        <ul class="sc-pagination">
-          <li><a class="sc-button" data-variant="ghost" href="#records-title">Records</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#catalog-title">Searchable selection</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#settings-title">Settings</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#forms-title">Form controls</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#overlays-title">Overlays</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#files-title">Files</a></li>
-        </ul>
-      </nav>
-    </div>
+  <div class="layout">
+    <nav class="side-nav" aria-label="Playground">
+      <h2 id="nav-guide">Guide</h2>
+      <ul aria-labelledby="nav-guide">
+        <li><a href="#start">Getting started</a></li>
+        <li><a href="#theming">Colors and themes</a></li>
+      </ul>
+      <h2 id="nav-controls">Controls</h2>
+      <ul aria-labelledby="nav-controls">
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#float">Floating labels</a></li>
+        <li><a href="#forms">Form controls</a></li>
+        <li><a href="#selects">Selects</a></li>
+        <li><a href="#dates">Dates</a></li>
+        <li><a href="#table">Data table</a></li>
+        <li><a href="#display">Display</a></li>
+        <li><a href="#overlays">Overlays</a></li>
+        <li><a href="#files">Files</a></li>
+      </ul>
+      <h2 id="nav-more">More</h2>
+      <ul aria-labelledby="nav-more">
+        <li><a href="#example">Example form</a></li>
+        <li><a href="#all">Everything on one page</a></li>
+      </ul>
+    </nav>
 
-    <section class="panel records-panel" aria-labelledby="records-title">
-      <div class="records-heading">
-        <div>
-          <h2 id="records-title">Work orders</h2>
-          <p class="sc-hint">Filter by team or status, sort any column, and keep selections across pages.</p>
-        </div>
-        <label class="sc-check sc-switch">
-          <input type="checkbox" id="records-server" role="switch">
-          <span class="sc-switch-track" aria-hidden="true"></span>
-          Simulate remote data
-        </label>
+  <main class="page">
+    <div class="view" id="start" data-view>
+      <div class="intro">
+        <h1>Getting started</h1>
+        <p>From nothing to a working control in a few minutes.</p>
       </div>
-      <div class="records-filters">
-        <div class="sc-field">
-          <label class="sc-label" for="records-search">Search work orders</label>
-          <input class="sc-input" id="records-search" type="search" placeholder="Order ID, task, or location">
+    <section class="panel" aria-labelledby="install-title">
+      <h2 id="install-title">1. Add the library</h2>
+      <p>SweetControls is plain CSS and JavaScript. There is no framework, build step, or runtime dependency. Choose how your project loads files.</p>
+      <div id="start-tabs">
+        <nav class="sc-tab-list" aria-label="Project type">
+          <a class="sc-tab" id="start-html-tab" href="#start-html">HTML page</a>
+          <a class="sc-tab" id="start-bundler-tab" href="#start-bundler">Vite or webpack</a>
+          <a class="sc-tab" id="start-angular-tab" href="#start-angular">Angular</a>
+          <a class="sc-tab" id="start-react-tab" href="#start-react">React and Next.js</a>
+        </nav>
+        <div class="sc-tab-panel" id="start-html">
+          <p>Copy this into a file and open it. Nothing to download. To host the files yourself, copy the <code>src</code> folder from the repository.</p>
+          <pre tabindex="0" data-code="start-html"></pre>
         </div>
-        <div class="sc-field">
-          <label class="sc-label" for="records-team">Team</label>
-          <select class="sc-select" id="records-team">
-            <option value="">All teams</option>
-            <option>Finance</option><option>Operations</option><option>Platform</option>
-          </select>
+        <div class="sc-tab-panel" id="start-bundler">
+          <p>Install from GitHub, then import the stylesheet once. The package is not on the npm registry yet.</p>
+          <pre tabindex="0" data-code="install-npm"></pre>
+          <pre tabindex="0" data-code="start-bundler"></pre>
         </div>
-        <div class="sc-field">
-          <label class="sc-label" for="records-status">Status</label>
-          <select class="sc-select" id="records-status">
-            <option value="">All statuses</option>
-            <option>Open</option><option>In progress</option><option>Resolved</option><option>Blocked</option>
-          </select>
+        <div class="sc-tab-panel" id="start-angular">
+          <p>Most controls are native elements with a class, so <code>formControl</code> and <code>ngModel</code> work as usual. Controls with extra behavior need one call after rendering.</p>
+          <pre tabindex="0" data-code="install-npm"></pre>
+          <pre tabindex="0" data-code="start-angular"></pre>
         </div>
-      </div>
-      <div class="records-selection">
-        <p class="sc-hint" id="records-selected" role="status"></p>
-        <button class="sc-button" id="records-clear" data-variant="ghost" type="button" disabled>Clear row selection</button>
-      </div>
-      <div class="sc-table-scroll" role="region" aria-label="Scrollable work orders" tabindex="0">
-        <table class="sc-table" id="work-orders" aria-labelledby="records-title">
-          <thead>
-            <tr>
-              <th scope="col" class="sc-table-choice"><input class="sc-choice" id="records-select-page" type="checkbox" aria-label="Select this page" disabled></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="id">Order</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="task">Task</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="team">Team</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="status">Status</button></th>
-              <th scope="col" class="sc-table-number"><button class="sc-table-sort" type="button" data-sc-sort="hours">Hours</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="updated">Updated</button></th>
-            </tr>
-          </thead>
-          <tbody><tr><td class="sc-table-message" colspan="7">Enable JavaScript to load the sample work orders.</td></tr></tbody>
-        </table>
-      </div>
-      <div class="sc-table-pager">
-        <p class="sc-hint" id="records-summary" role="status"></p>
-        <div class="actions records-pages" role="group" aria-label="Work order pages">
-          <label for="records-size">Rows per page</label>
-          <select class="sc-select" id="records-size">
-            <option selected>8</option><option>16</option><option>32</option>
-          </select>
-          <button class="sc-button" id="records-previous" data-variant="secondary" type="button" disabled>Previous page</button>
-          <button class="sc-button" id="records-next" data-variant="secondary" type="button" disabled>Next page</button>
-          <button class="sc-button" id="records-retry" type="button" hidden>Retry</button>
+        <div class="sc-tab-panel" id="start-react">
+          <p>Modules are safe to import on the server. Call the enhancing function in an effect.</p>
+          <pre tabindex="0" data-code="install-npm"></pre>
+          <pre tabindex="0" data-code="start-react"></pre>
         </div>
       </div>
     </section>
+    <section class="panel playground-section" aria-labelledby="usage-title">
+      <h2 id="usage-title">2. Write HTML with classes</h2>
+      <p>Add an <code>sc-</code> class to a native element. Buttons, inputs, selects, switches, cards, badges, and floating labels need only CSS.</p>
+      <p>Import a function when a control adds behavior: searchable selects, date pickers, tables, menus, tabs, tooltips, and toasts. Each section in the menu shows its code.</p>
+    </section>
+    <section class="panel playground-section" aria-labelledby="pick-title">
+      <h2 id="pick-title">3. Load less, if you want</h2>
+      <p>Every stylesheet and module can be imported on its own. Bundlers drop the functions you do not import.</p>
+      <pre tabindex="0" data-code="start-pick"></pre>
+    </section>
+    </div>
 
+    <div class="view" id="theming" data-view>
+      <div class="intro">
+        <h1>Colors and themes</h1>
+        <p>Use a built-in palette or your own brand colors.</p>
+      </div>
+    <section class="panel" aria-labelledby="colors-title">
+      <h2 id="colors-title">Your colors</h2>
+      <p class="sc-hint">Pick any color. Light and dark shades are adjusted only when text would be hard to read.</p>
+      <form class="demo-rows" id="palette-form">
+        <div class="color-fields">
+          <div class="sc-field">
+            <label class="sc-label" for="color-accent">Brand</label>
+            <input class="sc-input" id="color-accent" data-color="accent" type="color" value="#0f766e">
+          </div>
+          <div class="sc-field">
+            <label class="sc-label" for="color-success">Success</label>
+            <input class="sc-input" id="color-success" data-color="success" type="color" value="#166534">
+          </div>
+          <div class="sc-field">
+            <label class="sc-label" for="color-warning">Warning</label>
+            <input class="sc-input" id="color-warning" data-color="warning" type="color" value="#92400e">
+          </div>
+          <div class="sc-field">
+            <label class="sc-label" for="color-danger">Error</label>
+            <input class="sc-input" id="color-danger" data-color="danger" type="color" value="#b91c1c">
+          </div>
+          <div class="sc-field">
+            <label class="sc-label" for="color-info">Information</label>
+            <input class="sc-input" id="color-info" data-color="info" type="color" value="#1e40af">
+          </div>
+        </div>
+        <div class="demo-row" role="group" aria-label="Palette preview">
+          <button class="sc-button" type="button">Brand button</button>
+          <button class="sc-button" data-variant="soft" type="button">Soft button</button>
+          <span class="sc-badge" data-tone="success">Paid</span>
+          <span class="sc-badge" data-tone="warning">Due soon</span>
+          <span class="sc-badge" data-tone="danger">Overdue</span>
+          <span class="sc-badge">New</span>
+        </div>
+        <div><button class="sc-button" data-variant="secondary" type="reset">Restore original colors</button></div>
+      </form>
+    </section>
+    <section class="panel playground-section" aria-labelledby="palette-css-title">
+      <h2 id="palette-css-title">Copy the result</h2>
+      <p class="sc-hint">Paste this CSS after the SweetControls stylesheet, or generate it at run time with the code below.</p>
+      <pre tabindex="0" id="palette-css"></pre>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="theming"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="buttons" data-view>
+      <div class="intro">
+        <h1>Buttons</h1>
+        <p>Variants, tones, sizes, icons, and loading state.</p>
+      </div>
+    <section class="panel playground-section" aria-labelledby="buttons-title">
+      <h2 id="buttons-title">All variants</h2>
+      <div class="demo-rows">
+        <div class="demo-row" role="group" aria-label="Variants">
+          <button class="sc-button" type="button">Primary</button>
+          <button class="sc-button" data-variant="secondary" type="button">Secondary</button>
+          <button class="sc-button" data-variant="soft" type="button">Soft</button>
+          <button class="sc-button" data-variant="ghost" type="button">Ghost</button>
+          <button class="sc-button" data-variant="danger" type="button">Danger</button>
+          <button class="sc-button" type="button" disabled>Disabled</button>
+        </div>
+        <div class="demo-row" role="group" aria-label="Tones">
+          <button class="sc-button" data-tone="success" type="button">Approve</button>
+          <button class="sc-button" data-variant="soft" data-tone="success" type="button">Approve softly</button>
+          <button class="sc-button" data-variant="soft" data-tone="warning" type="button">Hold</button>
+          <button class="sc-button" data-variant="soft" data-tone="info" type="button">Details</button>
+          <button class="sc-button" data-variant="secondary" data-tone="danger" type="button">Reject</button>
+        </div>
+        <div class="demo-row" role="group" aria-label="Sizes and states">
+          <button class="sc-button" data-size="small" type="button">Small</button>
+          <button class="sc-button" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            With icon
+          </button>
+          <button class="sc-button" data-size="large" type="button">Large</button>
+          <button class="sc-button" aria-busy="true" type="button">Publishing</button>
+          <button class="sc-button" data-variant="secondary" data-icon type="button" aria-label="More actions">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/></svg>
+          </button>
+          <div class="sc-button-group" role="group" aria-label="Zoom">
+            <button class="sc-button" data-variant="secondary" type="button">Zoom out</button>
+            <button class="sc-button" data-variant="secondary" type="button">Zoom in</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="buttons"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="float" data-view>
+      <div class="intro">
+        <h1>Floating labels</h1>
+        <p>The label rests inside an empty field and moves out of the way when it is used.</p>
+      </div>
+    <section class="panel playground-section" aria-labelledby="float-title">
+      <h2 id="float-title">Every field type</h2>
+      <div class="demo-rows">
+        <fieldset>
+          <legend class="sc-label demo-legend">Label position</legend>
+          <div class="sc-segmented" id="float-variant">
+            <label><input type="radio" name="floatVariant" value="on" checked>On the border</label>
+            <label><input type="radio" name="floatVariant" value="over">Over the field</label>
+            <label><input type="radio" name="floatVariant" value="in">Inside the field</label>
+          </div>
+        </fieldset>
+        <form class="playground-grid" id="float-demo" autocomplete="off">
+          <div class="sc-float">
+            <input class="sc-input" id="float-company" name="company" placeholder="Registered name">
+            <label class="sc-label" for="float-company">Company</label>
+          </div>
+          <div class="sc-float">
+            <input class="sc-input" id="float-contact" name="contact" value="Valentina Rojas" placeholder="First and last name">
+            <label class="sc-label" for="float-contact">Contact person</label>
+          </div>
+          <div class="sc-float">
+            <select class="sc-select" id="float-city" name="city"><option value=""></option><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Cartagena</option></select>
+            <label class="sc-label" for="float-city">City</label>
+          </div>
+          <div class="sc-float">
+            <select class="sc-select" id="float-warehouse" name="warehouse"><option value=""></option><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Cartagena</option></select>
+            <label class="sc-label" for="float-warehouse">Warehouse, searchable</label>
+          </div>
+          <div class="sc-float">
+            <select class="sc-select" id="float-cities" name="cities" multiple><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Cartagena</option></select>
+            <label class="sc-label" for="float-cities">Delivery cities, multiple</label>
+          </div>
+          <div class="sc-float">
+            <div class="sc-date"><input class="sc-input" id="float-date" name="opening" type="date"></div>
+            <label class="sc-label" for="float-date">Opening date</label>
+          </div>
+          <div class="sc-float">
+            <input class="sc-input" id="float-amount" name="amount" type="number" placeholder="0">
+            <label class="sc-label" for="float-amount">Credit limit</label>
+          </div>
+          <div class="sc-float">
+            <div class="sc-icon-field">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13v9h-13zM4 6l6 5 6-5"/></svg>
+              <input class="sc-input" id="float-email" name="mail" type="email" placeholder="name@example.com">
+            </div>
+            <label class="sc-label" for="float-email">Billing email</label>
+          </div>
+          <div class="sc-float demo-wide">
+            <textarea class="sc-input" id="float-notes" name="notes" rows="3" placeholder="Access, schedule, or anything else"></textarea>
+            <label class="sc-label" for="float-notes">Delivery notes</label>
+          </div>
+        </form>
+      </div>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="float"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="forms" data-view>
+      <div class="intro">
+        <h1>Form controls</h1>
+        <p>Native inputs with help, icons, switches, and formatting.</p>
+      </div>
+    <section class="panel playground-section" aria-labelledby="forms-title">
+      <h2 id="forms-title">Inputs and switches</h2>
+      <form id="form-examples" class="playground-grid" autocomplete="off">
+        <div class="sc-field">
+          <label class="sc-label" for="sample-price">Sample price</label>
+          <input class="sc-input" id="sample-price" name="price" type="number" min="0" step="0.01" value="1234.50">
+          <output class="sc-hint" id="price-preview" for="sample-price" aria-label="Formatted sample price"></output>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="invoice-total">Invoice total</label>
+          <input class="sc-input" id="invoice-total" name="total" type="number" min="0" step="1" value="1250000" aria-describedby="invoice-hint">
+          <p class="sc-hint" id="invoice-hint">Formatted while typing. Submits <output id="invoice-value"></output></p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="exchange-rate">Adjustment in dollars</label>
+          <input class="sc-input" id="exchange-rate" name="adjustment" type="number" min="-5000" step="0.01" value="-45.5">
+          <p class="sc-hint">Accepts negatives. The arrow keys follow the step.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="sample-password">Sample password</label>
+          <div class="sc-password">
+            <input class="sc-input" id="sample-password" type="password" autocomplete="new-password" value="vanilla-demo">
+            <button class="sc-button" id="show-password" data-variant="secondary" type="button" aria-controls="sample-password">Show password</button>
+          </div>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="sample-code">Six-digit code</label>
+          <input class="sc-input" id="sample-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="sample-color">Label color</label>
+          <input class="sc-input" id="sample-color" type="color" value="#0f766e">
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="icon-search">Find a customer</label>
+          <div class="sc-icon-field">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.25"/><path d="m13 13 3.5 3.5"/></svg>
+            <input class="sc-input" id="icon-search" placeholder="Name or tax ID">
+          </div>
+        </div>
+        <fieldset>
+          <legend class="sc-label demo-legend">Billing period</legend>
+          <div class="sc-segmented">
+            <label><input type="radio" name="period" value="month" checked>Month</label>
+            <label><input type="radio" name="period" value="quarter">Quarter</label>
+            <label><input type="radio" name="period" value="year">Year</label>
+          </div>
+        </fieldset>
+        <label class="sc-check sc-switch">
+          <input type="checkbox" role="switch" name="reminders" value="yes" checked>
+          <span class="sc-switch-track" aria-hidden="true"></span>
+          Enable reminders
+        </label>
+        <div class="actions">
+          <button class="sc-button" data-variant="secondary" type="reset">Reset samples</button>
+        </div>
+      </form>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="forms"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="selects" data-view>
+      <div class="intro">
+        <h1>Selects</h1>
+        <p>Searchable, grouped, and multiple selection over a native select.</p>
+      </div>
     <section class="panel playground-section catalog-panel" aria-labelledby="catalog-title">
       <h2 id="catalog-title">Workspace catalog</h2>
       <p class="sc-hint">Search by region, code, or team, then apply the selection to the workspace.</p>
@@ -171,7 +398,318 @@
         <p class="sc-hint catalog-result" id="catalog-result" role="status"></p>
       </form>
     </section>
+    <section class="panel playground-section" aria-labelledby="remote-title">
+      <h2 id="remote-title">Remote suggestions</h2>
+      <div class="playground-grid">
+        <div class="sc-field">
+          <label class="sc-label" for="customer">Customer</label>
+          <select class="sc-select" id="customer" name="customer"><option value=""></option></select>
+          <p class="sc-hint">Searches 5,000 simulated records on a server.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="recipients">Recipients</label>
+          <select class="sc-select" id="recipients" name="recipients" multiple></select>
+          <p class="sc-hint">Starts after two letters and keeps earlier choices.</p>
+        </div>
+      </div>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="selects"></pre>
+    </details>
+    </div>
 
+    <div class="view" id="dates" data-view>
+      <div class="intro">
+        <h1>Dates</h1>
+        <p>A calendar for single dates, ranges, date and time, and months, on top of native inputs.</p>
+      </div>
+    <section class="panel playground-section" aria-labelledby="dates-title">
+      <h2 id="dates-title">Date picker</h2>
+      <div class="playground-grid">
+        <div class="sc-field">
+          <label class="sc-label" for="due-date">Due date</label>
+          <div class="sc-date"><input class="sc-input" id="due-date" name="due" type="date" min="2026-01-10" max="2027-12-31" value="2026-03-18" aria-describedby="due-hint"></div>
+          <p class="sc-hint" id="due-hint">Weekends are unavailable.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="start-date">Fecha de inicio</label>
+          <div class="sc-date"><input class="sc-input" id="start-date" name="start" type="date"></div>
+          <p class="sc-hint">Calendar localized in Spanish.</p>
+        </div>
+        <div class="sc-field">
+          <span class="sc-label" id="stay-label">Stay</span>
+          <div class="sc-date-range" role="group" aria-labelledby="stay-label">
+            <div class="sc-date"><input class="sc-input" id="stay-start" name="check-in" type="date" aria-label="Check-in" value="2026-03-10"></div>
+            <div class="sc-date"><input class="sc-input" id="stay-end" name="check-out" type="date" aria-label="Check-out" value="2026-03-14"></div>
+          </div>
+          <p class="sc-hint">Two native inputs share one calendar.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="pickup-time">Pickup time</label>
+          <div class="sc-date"><input class="sc-input" id="pickup-time" name="pickup" type="datetime-local" value="2026-03-18T14:30"></div>
+          <p class="sc-hint">Date and time in one value.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="billing-month">Billing month</label>
+          <div class="sc-date"><input class="sc-input" id="billing-month" name="period" type="month" min="2025-06" value="2026-03"></div>
+          <p class="sc-hint">Whole months for reports and statements.</p>
+        </div>
+      </div>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="dates"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="table" data-view>
+      <div class="intro">
+        <h1>Data table</h1>
+        <p>Sort, filter, select, and page through local or remote records.</p>
+      </div>
+    <section class="panel records-panel playground-section" aria-labelledby="records-title">
+      <div class="records-heading">
+        <div>
+          <h2 id="records-title">Work orders</h2>
+          <p class="sc-hint">Expand a row for its details, filter from the column headers, sort, and keep selections across pages.</p>
+        </div>
+        <label class="sc-check sc-switch">
+          <input type="checkbox" id="records-server" role="switch">
+          <span class="sc-switch-track" aria-hidden="true"></span>
+          Simulate remote data
+        </label>
+      </div>
+      <div class="records-filters">
+        <div class="sc-field">
+          <label class="sc-label" for="records-search">Search work orders</label>
+          <input class="sc-input" id="records-search" type="search" placeholder="Order ID, task, or location">
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="records-team">Team</label>
+          <select class="sc-select" id="records-team">
+            <option value="">All teams</option>
+            <option>Finance</option><option>Operations</option><option>Platform</option>
+          </select>
+        </div>
+      </div>
+      <div class="records-selection">
+        <p class="sc-hint" id="records-selected" role="status"></p>
+        <button class="sc-button" id="records-clear" data-variant="ghost" data-size="small" type="button" disabled>Clear row selection</button>
+        <button class="sc-button records-export" id="records-export" data-variant="secondary" data-size="small" type="button">Export CSV</button>
+      </div>
+      <div class="sc-table-scroll" role="region" aria-label="Scrollable work orders" tabindex="0">
+        <table class="sc-table" id="work-orders" aria-labelledby="records-title">
+          <thead>
+            <tr>
+              <td class="sc-table-choice"></td>
+              <th scope="col" class="sc-table-choice"><input class="sc-choice" id="records-select-page" type="checkbox" aria-label="Select this page" disabled></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="id">Order</button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="task">Task</button><button class="sc-table-filter" id="records-filter-task" type="button" aria-label="Filter task"></button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="team">Team</button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="status">Status</button><button class="sc-table-filter" id="records-filter-status" type="button" aria-label="Filter status"></button></th>
+              <th scope="col" class="sc-table-number"><button class="sc-table-sort" type="button" data-sc-sort="hours">Hours</button><button class="sc-table-filter" id="records-filter-hours" type="button" aria-label="Filter hours"></button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="updated">Updated</button><button class="sc-table-filter" id="records-filter-updated" type="button" aria-label="Filter updated"></button></th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="sc-table-message" colspan="8">Enable JavaScript to load the sample work orders.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="sc-table-pager">
+        <p class="sc-hint" id="records-summary" role="status"></p>
+        <div class="actions records-pages" role="group" aria-label="Work order pages">
+          <label for="records-size">Rows per page</label>
+          <select class="sc-select" id="records-size">
+            <option selected>8</option><option>16</option><option>32</option>
+          </select>
+          <button class="sc-button" id="records-previous" data-variant="secondary" data-size="small" type="button" disabled>Previous page</button>
+          <span class="sc-table-pages" id="records-pages" role="group" aria-label="Page numbers"></span>
+          <button class="sc-button" id="records-next" data-variant="secondary" data-size="small" type="button" disabled>Next page</button>
+          <button class="sc-button" id="records-retry" type="button" hidden>Retry</button>
+        </div>
+      </div>
+    </section>
+    <section class="panel records-panel playground-section" aria-labelledby="movements-title">
+      <div>
+        <h2 id="movements-title">Stock movements</h2>
+        <p class="sc-hint">10,000 rows on one page. Only the ones in view exist in the document.</p>
+      </div>
+      <div class="sc-field">
+        <label class="sc-label" for="movements-search">Search movements</label>
+        <input class="sc-input" id="movements-search" type="search" placeholder="Reference or site">
+      </div>
+      <div class="sc-table-scroll movements-scroll" role="region" aria-label="Scrollable stock movements" tabindex="0">
+        <table class="sc-table" id="movements" aria-labelledby="movements-title">
+          <thead><tr>
+            <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="reference">Reference</button></th>
+            <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="site">Site</button></th>
+            <th scope="col" class="sc-table-number"><button class="sc-table-sort" type="button" data-sc-sort="units">Units</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="sc-hint" id="movements-summary" role="status"></p>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="table"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="display" data-view>
+      <div class="intro">
+        <h1>Display</h1>
+        <p>Steps, avatars, chips, cards, loading states, and accordions.</p>
+      </div>
+    <section class="panel playground-section" aria-labelledby="display-title">
+      <h2 id="display-title">Patterns</h2>
+      <div class="demo-rows">
+        <nav aria-label="Breadcrumb">
+          <ol class="sc-breadcrumbs" role="list">
+            <li><a href="#buttons">Playground</a></li>
+            <li aria-current="page">Display</li>
+          </ol>
+        </nav>
+        <ol class="sc-steps" role="list" aria-label="Order progress">
+          <li>Cart</li>
+          <li>Shipping</li>
+          <li aria-current="step">Payment</li>
+          <li>Review</li>
+        </ol>
+        <div class="demo-row">
+          <span class="sc-avatar" role="img" aria-label="Laura Peña">LP</span>
+          <span class="sc-avatar" data-shape="square" role="img" aria-label="SweetMeSoft">SM</span>
+          <span class="sc-avatar-group" role="group" aria-label="Reviewers">
+            <span class="sc-avatar" role="img" aria-label="Ana Díaz">AD</span>
+            <span class="sc-avatar" role="img" aria-label="Juan Ruiz">JR</span>
+            <span class="sc-avatar" role="img" aria-label="3 more">+3</span>
+          </span>
+          <span class="sc-overlay">
+            <button class="sc-button" data-variant="secondary" type="button">Inbox</button>
+            <span class="sc-count" aria-hidden="true">4</span>
+          </span>
+          <span class="sc-chip">Colombia</span>
+          <span class="sc-chip"><span class="sc-avatar" aria-hidden="true">V</span>Valentina <button type="button" aria-label="Remove Valentina">×</button></span>
+          <span class="sc-spinner" role="status" aria-label="Loading"></span>
+        </div>
+        <div class="sc-toolbar" role="group" aria-label="Document actions">
+          <button class="sc-button" data-variant="ghost" data-size="small" type="button">Duplicate</button>
+          <button class="sc-button" data-variant="ghost" data-size="small" type="button">Archive</button>
+          <div class="sc-toolbar-end"><button class="sc-button" data-size="small" type="button">Publish</button></div>
+        </div>
+        <div class="playground-grid">
+          <article class="sc-card">
+            <h3 class="sc-card-title">Team plan</h3>
+            <p class="sc-hint">Up to 20 members, shared workspaces, and priority support.</p>
+            <div class="sc-divider">includes</div>
+            <button class="sc-button" data-variant="soft" type="button">Choose plan</button>
+          </article>
+          <div class="sc-card" role="img" aria-label="Loading preview">
+            <span class="sc-skeleton" data-shape="circle"></span>
+            <span class="sc-skeleton"></span>
+            <span class="sc-skeleton" style="inline-size: 60%"></span>
+            <span class="sc-skeleton" style="block-size: 2.5rem"></span>
+          </div>
+        </div>
+        <div class="sc-accordion">
+          <details class="sc-disclosure" name="faq" open><summary>Can I change plans later?</summary><p>Yes. The new price applies from the next invoice.</p></details>
+          <details class="sc-disclosure" name="faq"><summary>Which currencies are supported?</summary><p>Invoices are issued in COP, USD, or EUR.</p></details>
+        </div>
+      </div>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="display"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="overlays" data-view>
+      <div class="intro">
+        <h1>Overlays</h1>
+        <p>Dialogs, drawers, popovers, menus, tooltips, and notifications.</p>
+      </div>
+    <section class="panel playground-section" aria-labelledby="overlays-title">
+      <h2 id="overlays-title">Overlays and notifications</h2>
+      <div class="actions">
+        <button class="sc-button" data-variant="secondary" type="button" popovertarget="sample-popover">Open popover</button>
+        <button class="sc-button" data-variant="secondary" type="button" id="open-drawer">Open drawer</button>
+        <button class="sc-button" data-variant="secondary" type="button" id="send-toast">Show notification</button>
+        <button class="sc-button" data-variant="secondary" data-tone="danger" type="button" id="delete-workspace">Delete workspace</button>
+        <div class="sc-button-group">
+          <button class="sc-button" type="button">Export</button>
+          <button class="sc-button" type="button" data-icon id="export-menu-button" aria-label="Export options">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+        </div>
+        <div class="sc-popover sc-menu" id="export-menu" popover>
+          <button class="sc-menu-item" role="menuitem" type="button">Excel workbook</button>
+          <button class="sc-menu-item" role="menuitem" type="button">CSV file</button>
+          <button class="sc-menu-item" role="menuitem" type="button" disabled>PDF report</button>
+          <hr>
+          <button class="sc-menu-item" role="menuitem" type="button" data-tone="danger">Clear export history</button>
+        </div>
+        <span class="sc-tooltip-anchor">
+          <button class="sc-button" data-variant="ghost" type="button" id="tooltip-trigger" aria-describedby="sample-tooltip">Delivery help</button>
+          <span class="sc-tooltip" id="sample-tooltip" role="tooltip" hidden>Applies to the next scheduled digest.</span>
+        </span>
+      </div>
+      <p class="sc-hint" id="overlay-result" role="status"></p>
+      <div class="sc-popover" id="sample-popover" popover>
+        <h3>Delivery schedule</h3>
+        <p>Weekly notifications run Monday morning.</p>
+        <button class="sc-button" type="button" popovertarget="sample-popover" popovertargetaction="hide">Close popover</button>
+      </div>
+      <dialog class="sc-dialog sc-drawer" id="sample-drawer" aria-labelledby="drawer-title">
+        <h2 id="drawer-title">Delivery details</h2>
+        <p>Review the channel and schedule before enabling notifications.</p>
+        <form class="sc-dialog-actions" method="dialog">
+          <button class="sc-button" data-variant="secondary" autofocus>Close drawer</button>
+        </form>
+      </dialog>
+      <div class="sc-toasts" id="notifications" role="region" aria-label="Notifications" aria-live="polite"></div>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="overlays"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="files" data-view>
+      <div class="intro">
+        <h1>Files</h1>
+        <p>Pick, validate, and upload files.</p>
+      </div>
+    <section class="panel playground-section" aria-labelledby="files-title">
+      <h2 id="files-title">File selection and upload</h2>
+      <form id="file-demo" class="sc-field">
+        <div class="sc-field sc-dropzone" id="file-dropzone">
+          <label class="sc-label" for="sample-files">Sample files</label>
+          <input class="sc-input" id="sample-files" name="files" type="file" accept=".txt,.csv" multiple required aria-describedby="file-hint">
+          <p class="sc-hint" id="file-hint">Browse or drop up to three TXT or CSV files, each under 2 MiB. The playground simulates the upload locally.</p>
+        </div>
+        <p class="sc-hint" id="file-selection" role="status"></p>
+        <div class="sc-field">
+          <label class="sc-label" for="file-progress">Upload progress</label>
+          <progress class="sc-progress" id="file-progress" value="0" max="100">0%</progress>
+        </div>
+        <p class="sc-hint" id="file-status" role="status"></p>
+        <div class="actions">
+          <button class="sc-button" id="start-upload" type="submit" disabled>Simulate upload</button>
+          <button class="sc-button" id="cancel-upload" type="button" data-variant="secondary" disabled>Cancel upload</button>
+        </div>
+      </form>
+    </section>
+    <details class="sc-disclosure code-panel">
+      <summary>Code</summary>
+      <pre tabindex="0" data-code="files"></pre>
+    </details>
+    </div>
+
+    <div class="view" id="example" data-view>
+      <div class="intro">
+        <h1>Example form</h1>
+        <p>Controls working together in a settings page.</p>
+      </div>
     <div class="examples">
       <section class="panel" aria-labelledby="settings-title">
         <h2 id="settings-title">Notification settings</h2>
@@ -298,93 +836,8 @@
         </section>
       </aside>
     </div>
-
-    <section class="panel playground-section" aria-labelledby="forms-title">
-      <nav aria-label="Breadcrumb">
-        <ol class="sc-breadcrumbs" role="list">
-          <li><a href="./">Playground</a></li>
-          <li aria-current="page">Forms</li>
-        </ol>
-      </nav>
-      <h2 id="forms-title">Form controls</h2>
-      <form id="form-examples" class="playground-grid" autocomplete="off">
-        <div class="sc-field">
-          <label class="sc-label" for="sample-price">Sample price</label>
-          <input class="sc-input" id="sample-price" name="price" type="number" min="0" step="0.01" value="1234.50">
-          <output class="sc-hint" id="price-preview" for="sample-price" aria-label="Formatted sample price"></output>
-        </div>
-        <div class="sc-field">
-          <label class="sc-label" for="sample-password">Sample password</label>
-          <div class="sc-password">
-            <input class="sc-input" id="sample-password" type="password" autocomplete="new-password" value="vanilla-demo">
-            <button class="sc-button" id="show-password" data-variant="secondary" type="button" aria-controls="sample-password">Show password</button>
-          </div>
-        </div>
-        <div class="sc-field">
-          <label class="sc-label" for="sample-code">Six-digit code</label>
-          <input class="sc-input" id="sample-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
-        </div>
-        <div class="sc-field">
-          <label class="sc-label" for="sample-color">Label color</label>
-          <input class="sc-input" id="sample-color" type="color" value="#0f766e">
-        </div>
-        <label class="sc-check sc-switch">
-          <input type="checkbox" role="switch" name="reminders" value="yes" checked>
-          <span class="sc-switch-track" aria-hidden="true"></span>
-          Enable reminders
-        </label>
-        <div class="actions">
-          <button class="sc-button" data-variant="secondary" type="reset">Reset samples</button>
-        </div>
-      </form>
-    </section>
-
-    <section class="panel playground-section" aria-labelledby="overlays-title">
-      <h2 id="overlays-title">Overlays and notifications</h2>
-      <div class="actions">
-        <button class="sc-button" data-variant="secondary" type="button" popovertarget="sample-popover">Open popover</button>
-        <button class="sc-button" data-variant="secondary" type="button" id="open-drawer">Open drawer</button>
-        <button class="sc-button" data-variant="secondary" type="button" id="send-toast">Show notification</button>
-        <span class="sc-tooltip-anchor">
-          <button class="sc-button" data-variant="ghost" type="button" id="tooltip-trigger" aria-describedby="sample-tooltip">Delivery help</button>
-          <span class="sc-tooltip" id="sample-tooltip" role="tooltip" hidden>Applies to the next scheduled digest.</span>
-        </span>
-      </div>
-      <div class="sc-popover" id="sample-popover" popover>
-        <h3>Delivery schedule</h3>
-        <p>Weekly notifications run Monday morning.</p>
-        <button class="sc-button" type="button" popovertarget="sample-popover" popovertargetaction="hide">Close popover</button>
-      </div>
-      <dialog class="sc-dialog sc-drawer" id="sample-drawer" aria-labelledby="drawer-title">
-        <h2 id="drawer-title">Delivery details</h2>
-        <p>Review the channel and schedule before enabling notifications.</p>
-        <form class="sc-dialog-actions" method="dialog">
-          <button class="sc-button" data-variant="secondary" autofocus>Close drawer</button>
-        </form>
-      </dialog>
-      <div class="sc-toasts" id="notifications" role="region" aria-label="Notifications" aria-live="polite"></div>
-    </section>
-
-    <section class="panel playground-section" aria-labelledby="files-title">
-      <h2 id="files-title">File selection and upload</h2>
-      <form id="file-demo" class="sc-field">
-        <div class="sc-field sc-dropzone" id="file-dropzone">
-          <label class="sc-label" for="sample-files">Sample files</label>
-          <input class="sc-input" id="sample-files" name="files" type="file" accept=".txt,.csv" multiple required aria-describedby="file-hint">
-          <p class="sc-hint" id="file-hint">Browse or drop up to three TXT or CSV files, each under 2 MiB. The playground simulates the upload locally.</p>
-        </div>
-        <p class="sc-hint" id="file-selection" role="status"></p>
-        <div class="sc-field">
-          <label class="sc-label" for="file-progress">Upload progress</label>
-          <progress class="sc-progress" id="file-progress" value="0" max="100">0%</progress>
-        </div>
-        <p class="sc-hint" id="file-status" role="status"></p>
-        <div class="actions">
-          <button class="sc-button" id="start-upload" type="submit" disabled>Simulate upload</button>
-          <button class="sc-button" id="cancel-upload" type="button" data-variant="secondary" disabled>Cancel upload</button>
-        </div>
-      </form>
-    </section>
+    </div>
   </main>
+  </div>
 </body>
 </html>

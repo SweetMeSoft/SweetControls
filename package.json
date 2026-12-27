@@ -10,10 +10,17 @@
     "url": "git+https://github.com/SweetMeSoft/SweetControls.git"
   },
   "files": ["src"],
+  "sideEffects": ["*.css"],
   "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./all.css": "./src/all.css",
     "./styles.css": "./src/sweetcontrols.css",
     "./themes.css": "./src/themes.css",
     "./motion.css": "./src/motion.css",
+    "./display.css": "./src/display.css",
     "./forms.css": "./src/forms.css",
     "./overlays.css": "./src/overlays.css",
     "./combobox.css": "./src/combobox.css",
@@ -21,6 +28,10 @@
     "./combobox": {
       "types": "./src/combobox.d.ts",
       "default": "./src/combobox.js"
+    },
+    "./csv": {
+      "types": "./src/csv.d.ts",
+      "default": "./src/csv.js"
     },
     "./forms": {
       "types": "./src/forms.d.ts",
@@ -34,13 +45,34 @@
       "types": "./src/dialog.d.ts",
       "default": "./src/dialog.js"
     },
+    "./datepicker.css": "./src/datepicker.css",
+    "./datepicker": {
+      "types": "./src/datepicker.d.ts",
+      "default": "./src/datepicker.js"
+    },
+    "./menu": {
+      "types": "./src/menu.d.ts",
+      "default": "./src/menu.js"
+    },
+    "./number": {
+      "types": "./src/number.d.ts",
+      "default": "./src/number.js"
+    },
     "./tabs": {
       "types": "./src/tabs.d.ts",
       "default": "./src/tabs.js"
     },
+    "./table-filter": {
+      "types": "./src/table-filter.d.ts",
+      "default": "./src/table-filter.js"
+    },
     "./table": {
       "types": "./src/table.d.ts",
       "default": "./src/table.js"
+    },
+    "./theme": {
+      "types": "./src/theme.d.ts",
+      "default": "./src/theme.js"
     },
     "./toast": {
       "types": "./src/toast.d.ts",
