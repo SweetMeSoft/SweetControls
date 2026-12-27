@@ -86,7 +86,23 @@ test("large option lists cap rendered matches and restore the native control on 
   await catalog.fill("Record 4987");
   await expect(list.getByRole("option")).toHaveCount(1);
   await expect(list.getByRole("option", { name: "Record 4987" })).toBeVisible();
+  await catalog.press("Escape");
   await page.getByRole("button", { name: "Destroy large catalog" }).click();
   await expect(page.locator("#large-options")).toBeVisible();
   await expect(page.locator("#large-options-search")).toHaveCount(0);
+});
+
+test("the list opens above clipping ancestors and matches the control width", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#catalog-form").evaluate((form) => { form.style.overflow = "hidden"; });
+  const region = page.getByRole("combobox", { name: "Storage region" });
+  await region.click();
+  const madrid = page.getByRole("option", { name: "Madrid" });
+  await madrid.click();
+  await expect(region).toHaveValue("Madrid");
+  await region.click();
+  const [control, popup] = await page.locator("#catalog-form .sc-combobox").first().evaluate((root) =>
+    [".sc-combobox-control", ".sc-combobox-popup"].map((name) => root.querySelector(name).getBoundingClientRect().toJSON()));
+  expect(Math.abs(control.width - popup.width)).toBeLessThan(2);
+  expect(Math.abs(control.x - popup.x)).toBeLessThan(2);
 });

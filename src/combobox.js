@@ -50,6 +50,8 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   const popup = document.createElement("div");
   popup.className = "sc-combobox-popup";
   popup.hidden = true;
+  const layered = document.defaultView.CSS.supports("position-area: block-end");
+  if (layered) popup.popover = "manual";
   const list = document.createElement("div");
   list.id = `${select.id}-options`;
   list.className = "sc-combobox-list";
@@ -129,6 +131,7 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     list.replaceChildren(fragment);
     list.hidden = !visible.length;
     list.scrollTop = 0;
+    popup.toggleAttribute("data-quiet", matches > 0 && matches <= limit);
     feedback.textContent = !matches
       ? (messages.empty ?? "No matching options.")
       : matches > limit
@@ -176,6 +179,7 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   }
 
   function close() {
+    if (layered && !popup.hidden && popup.isConnected) popup.hidePopover();
     popup.hidden = true;
     input.setAttribute("aria-expanded", "false");
     clearActive();
@@ -186,7 +190,9 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   }
 
   function open() {
+    const opening = popup.hidden;
     popup.hidden = false;
+    if (layered && opening) popup.showPopover({ source: control });
     input.setAttribute("aria-expanded", "true");
     render();
   }

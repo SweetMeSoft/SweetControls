@@ -41,135 +41,60 @@
     </div>
   </header>
 
+  <div class="layout">
+    <nav class="side-nav" aria-label="Control examples">
+      <ul>
+        <li><a href="#buttons-title">Buttons</a></li>
+        <li><a href="#settings-title">Settings form</a></li>
+        <li><a href="#forms-title">Form controls</a></li>
+        <li><a href="#catalog-title">Searchable selection</a></li>
+        <li><a href="#records-title">Data table</a></li>
+        <li><a href="#overlays-title">Overlays</a></li>
+        <li><a href="#files-title">Files</a></li>
+      </ul>
+    </nav>
+
   <main class="page">
     <div class="intro">
-      <h1>SweetControls playground</h1>
-      <p>Work with sortable records, searchable selection, and native form controls.</p>
-      <nav aria-label="Control examples">
-        <ul class="sc-pagination">
-          <li><a class="sc-button" data-variant="ghost" href="#records-title">Records</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#catalog-title">Searchable selection</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#settings-title">Settings</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#forms-title">Form controls</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#overlays-title">Overlays</a></li>
-          <li><a class="sc-button" data-variant="ghost" href="#files-title">Files</a></li>
-        </ul>
-      </nav>
+      <h1>Playground</h1>
+      <p>Every control, live. Change the theme or palette above to check each state.</p>
     </div>
 
-    <section class="panel records-panel" aria-labelledby="records-title">
-      <div class="records-heading">
-        <div>
-          <h2 id="records-title">Work orders</h2>
-          <p class="sc-hint">Filter by team or status, sort any column, and keep selections across pages.</p>
+    <section class="panel playground-section" aria-labelledby="buttons-title">
+      <h2 id="buttons-title">Buttons</h2>
+      <div class="demo-rows">
+        <div class="demo-row" role="group" aria-label="Variants">
+          <button class="sc-button" type="button">Primary</button>
+          <button class="sc-button" data-variant="secondary" type="button">Secondary</button>
+          <button class="sc-button" data-variant="soft" type="button">Soft</button>
+          <button class="sc-button" data-variant="ghost" type="button">Ghost</button>
+          <button class="sc-button" data-variant="danger" type="button">Danger</button>
+          <button class="sc-button" type="button" disabled>Disabled</button>
         </div>
-        <label class="sc-check sc-switch">
-          <input type="checkbox" id="records-server" role="switch">
-          <span class="sc-switch-track" aria-hidden="true"></span>
-          Simulate remote data
-        </label>
-      </div>
-      <div class="records-filters">
-        <div class="sc-field">
-          <label class="sc-label" for="records-search">Search work orders</label>
-          <input class="sc-input" id="records-search" type="search" placeholder="Order ID, task, or location">
+        <div class="demo-row" role="group" aria-label="Tones">
+          <button class="sc-button" data-tone="success" type="button">Approve</button>
+          <button class="sc-button" data-variant="soft" data-tone="success" type="button">Approve softly</button>
+          <button class="sc-button" data-variant="soft" data-tone="warning" type="button">Hold</button>
+          <button class="sc-button" data-variant="soft" data-tone="info" type="button">Details</button>
+          <button class="sc-button" data-variant="secondary" data-tone="danger" type="button">Reject</button>
         </div>
-        <div class="sc-field">
-          <label class="sc-label" for="records-team">Team</label>
-          <select class="sc-select" id="records-team">
-            <option value="">All teams</option>
-            <option>Finance</option><option>Operations</option><option>Platform</option>
-          </select>
-        </div>
-        <div class="sc-field">
-          <label class="sc-label" for="records-status">Status</label>
-          <select class="sc-select" id="records-status">
-            <option value="">All statuses</option>
-            <option>Open</option><option>In progress</option><option>Resolved</option><option>Blocked</option>
-          </select>
-        </div>
-      </div>
-      <div class="records-selection">
-        <p class="sc-hint" id="records-selected" role="status"></p>
-        <button class="sc-button" id="records-clear" data-variant="ghost" type="button" disabled>Clear row selection</button>
-      </div>
-      <div class="sc-table-scroll" role="region" aria-label="Scrollable work orders" tabindex="0">
-        <table class="sc-table" id="work-orders" aria-labelledby="records-title">
-          <thead>
-            <tr>
-              <th scope="col" class="sc-table-choice"><input class="sc-choice" id="records-select-page" type="checkbox" aria-label="Select this page" disabled></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="id">Order</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="task">Task</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="team">Team</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="status">Status</button></th>
-              <th scope="col" class="sc-table-number"><button class="sc-table-sort" type="button" data-sc-sort="hours">Hours</button></th>
-              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="updated">Updated</button></th>
-            </tr>
-          </thead>
-          <tbody><tr><td class="sc-table-message" colspan="7">Enable JavaScript to load the sample work orders.</td></tr></tbody>
-        </table>
-      </div>
-      <div class="sc-table-pager">
-        <p class="sc-hint" id="records-summary" role="status"></p>
-        <div class="actions records-pages" role="group" aria-label="Work order pages">
-          <label for="records-size">Rows per page</label>
-          <select class="sc-select" id="records-size">
-            <option selected>8</option><option>16</option><option>32</option>
-          </select>
-          <button class="sc-button" id="records-previous" data-variant="secondary" type="button" disabled>Previous page</button>
-          <button class="sc-button" id="records-next" data-variant="secondary" type="button" disabled>Next page</button>
-          <button class="sc-button" id="records-retry" type="button" hidden>Retry</button>
+        <div class="demo-row" role="group" aria-label="Sizes and states">
+          <button class="sc-button" data-size="small" type="button">Small</button>
+          <button class="sc-button" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            With icon
+          </button>
+          <button class="sc-button" data-size="large" type="button">Large</button>
+          <button class="sc-button" aria-busy="true" type="button">Publishing</button>
+          <button class="sc-button" data-variant="secondary" data-icon type="button" aria-label="More actions">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/></svg>
+          </button>
+          <div class="sc-button-group" role="group" aria-label="Zoom">
+            <button class="sc-button" data-variant="secondary" type="button">Zoom out</button>
+            <button class="sc-button" data-variant="secondary" type="button">Zoom in</button>
+          </div>
         </div>
       </div>
-    </section>
-
-    <section class="panel playground-section catalog-panel" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Workspace catalog</h2>
-      <p class="sc-hint">Search by region, code, or team, then apply the selection to the workspace.</p>
-      <form id="catalog-form" class="playground-grid">
-        <div class="sc-field">
-          <label class="sc-label" for="storage-region">Storage region</label>
-          <select class="sc-select" id="storage-region" name="region" required>
-            <option value="">Choose a region</option>
-            <optgroup label="Americas">
-              <option value="ca-east" data-search="ca-east Canada">Montréal</option>
-              <option value="us-east" data-search="us-east United States Virginia">Ashburn</option>
-              <option value="us-west" data-search="us-west United States California">San Jose</option>
-              <option value="sa-east" data-search="sa-east Brazil">São Paulo</option>
-            </optgroup>
-            <optgroup label="Europe">
-              <option value="de-central" data-search="de-central Germany">Frankfurt</option>
-              <option value="es-south" data-search="es-south Spain">Madrid</option>
-              <option value="gb-north" data-search="gb-north United Kingdom" disabled>London (maintenance)</option>
-            </optgroup>
-            <optgroup label="Asia Pacific">
-              <option value="sg-south" data-search="sg-south Singapore">Singapore</option>
-              <option value="jp-east" data-search="jp-east Japan">Tokyo</option>
-              <option value="au-east" data-search="au-east Australia">Sydney</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="sc-field">
-          <label class="sc-label" for="project-labels">Project labels</label>
-          <select class="sc-select" id="project-labels" name="labels" multiple>
-            <optgroup label="Platform">
-              <option value="observability" data-search="metrics logging" selected>Observability</option>
-              <option value="backups" data-search="recovery storage">Backups</option>
-              <option value="security" data-search="compliance">Security</option>
-            </optgroup>
-            <optgroup label="Product">
-              <option value="billing" data-search="payments finance">Billing</option>
-              <option value="onboarding" data-search="accounts signup">Onboarding</option>
-              <option value="reporting" data-search="data export">Reporting</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="actions">
-          <button class="sc-button" type="submit">Apply selection</button>
-          <button class="sc-button" data-variant="ghost" type="reset">Reset catalog</button>
-        </div>
-        <p class="sc-hint catalog-result" id="catalog-result" role="status"></p>
-      </form>
     </section>
 
     <div class="examples">
@@ -339,6 +264,121 @@
       </form>
     </section>
 
+    <section class="panel playground-section catalog-panel" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Workspace catalog</h2>
+      <p class="sc-hint">Search by region, code, or team, then apply the selection to the workspace.</p>
+      <form id="catalog-form" class="playground-grid">
+        <div class="sc-field">
+          <label class="sc-label" for="storage-region">Storage region</label>
+          <select class="sc-select" id="storage-region" name="region" required>
+            <option value="">Choose a region</option>
+            <optgroup label="Americas">
+              <option value="ca-east" data-search="ca-east Canada">Montréal</option>
+              <option value="us-east" data-search="us-east United States Virginia">Ashburn</option>
+              <option value="us-west" data-search="us-west United States California">San Jose</option>
+              <option value="sa-east" data-search="sa-east Brazil">São Paulo</option>
+            </optgroup>
+            <optgroup label="Europe">
+              <option value="de-central" data-search="de-central Germany">Frankfurt</option>
+              <option value="es-south" data-search="es-south Spain">Madrid</option>
+              <option value="gb-north" data-search="gb-north United Kingdom" disabled>London (maintenance)</option>
+            </optgroup>
+            <optgroup label="Asia Pacific">
+              <option value="sg-south" data-search="sg-south Singapore">Singapore</option>
+              <option value="jp-east" data-search="jp-east Japan">Tokyo</option>
+              <option value="au-east" data-search="au-east Australia">Sydney</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="project-labels">Project labels</label>
+          <select class="sc-select" id="project-labels" name="labels" multiple>
+            <optgroup label="Platform">
+              <option value="observability" data-search="metrics logging" selected>Observability</option>
+              <option value="backups" data-search="recovery storage">Backups</option>
+              <option value="security" data-search="compliance">Security</option>
+            </optgroup>
+            <optgroup label="Product">
+              <option value="billing" data-search="payments finance">Billing</option>
+              <option value="onboarding" data-search="accounts signup">Onboarding</option>
+              <option value="reporting" data-search="data export">Reporting</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="sc-button" type="submit">Apply selection</button>
+          <button class="sc-button" data-variant="ghost" type="reset">Reset catalog</button>
+        </div>
+        <p class="sc-hint catalog-result" id="catalog-result" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel records-panel playground-section" aria-labelledby="records-title">
+      <div class="records-heading">
+        <div>
+          <h2 id="records-title">Work orders</h2>
+          <p class="sc-hint">Filter by team or status, sort any column, and keep selections across pages.</p>
+        </div>
+        <label class="sc-check sc-switch">
+          <input type="checkbox" id="records-server" role="switch">
+          <span class="sc-switch-track" aria-hidden="true"></span>
+          Simulate remote data
+        </label>
+      </div>
+      <div class="records-filters">
+        <div class="sc-field">
+          <label class="sc-label" for="records-search">Search work orders</label>
+          <input class="sc-input" id="records-search" type="search" placeholder="Order ID, task, or location">
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="records-team">Team</label>
+          <select class="sc-select" id="records-team">
+            <option value="">All teams</option>
+            <option>Finance</option><option>Operations</option><option>Platform</option>
+          </select>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="records-status">Status</label>
+          <select class="sc-select" id="records-status">
+            <option value="">All statuses</option>
+            <option>Open</option><option>In progress</option><option>Resolved</option><option>Blocked</option>
+          </select>
+        </div>
+      </div>
+      <div class="records-selection">
+        <p class="sc-hint" id="records-selected" role="status"></p>
+        <button class="sc-button" id="records-clear" data-variant="ghost" data-size="small" type="button" disabled>Clear row selection</button>
+      </div>
+      <div class="sc-table-scroll" role="region" aria-label="Scrollable work orders" tabindex="0">
+        <table class="sc-table" id="work-orders" aria-labelledby="records-title">
+          <thead>
+            <tr>
+              <th scope="col" class="sc-table-choice"><input class="sc-choice" id="records-select-page" type="checkbox" aria-label="Select this page" disabled></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="id">Order</button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="task">Task</button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="team">Team</button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="status">Status</button></th>
+              <th scope="col" class="sc-table-number"><button class="sc-table-sort" type="button" data-sc-sort="hours">Hours</button></th>
+              <th scope="col"><button class="sc-table-sort" type="button" data-sc-sort="updated">Updated</button></th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="sc-table-message" colspan="7">Enable JavaScript to load the sample work orders.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="sc-table-pager">
+        <p class="sc-hint" id="records-summary" role="status"></p>
+        <div class="actions records-pages" role="group" aria-label="Work order pages">
+          <label for="records-size">Rows per page</label>
+          <select class="sc-select" id="records-size">
+            <option selected>8</option><option>16</option><option>32</option>
+          </select>
+          <button class="sc-button" id="records-previous" data-variant="secondary" data-size="small" type="button" disabled>Previous page</button>
+          <button class="sc-button" id="records-next" data-variant="secondary" data-size="small" type="button" disabled>Next page</button>
+          <button class="sc-button" id="records-retry" type="button" hidden>Retry</button>
+        </div>
+      </div>
+    </section>
+
     <section class="panel playground-section" aria-labelledby="overlays-title">
       <h2 id="overlays-title">Overlays and notifications</h2>
       <div class="actions">
@@ -386,5 +426,6 @@
       </form>
     </section>
   </main>
+  </div>
 </body>
 </html>

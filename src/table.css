@@ -2,7 +2,7 @@
   .sc-table-scroll {
     max-block-size: var(--sc-table-max-height, 35rem);
     overflow: auto;
-    border: 1px solid var(--sc-border);
+    border: 1px solid var(--sc-divider);
     border-radius: var(--sc-radius);
     background: var(--sc-surface);
   }
@@ -22,7 +22,7 @@
 
   .sc-table :where(th, td) {
     padding: 0.625rem 0.875rem;
-    border-block-end: 1px solid color-mix(in srgb, var(--sc-border), transparent 55%);
+    border-block-end: 1px solid var(--sc-divider);
     text-align: start;
   }
 
@@ -30,19 +30,22 @@
     position: sticky;
     z-index: 1;
     inset-block-start: 0;
-    background: var(--sc-surface-raised);
+    background: color-mix(in srgb, var(--sc-surface-raised) 60%, var(--sc-surface));
+    color: var(--sc-text-muted);
+    font-size: 0.875em;
+    font-weight: var(--sc-weight);
     white-space: nowrap;
   }
 
   .sc-table tbody tr:last-child td { border-block-end: 0; }
-  .sc-table tbody tr[data-selected] { background: color-mix(in srgb, var(--sc-accent) 10%, var(--sc-surface)); }
-  .sc-table thead th[aria-sort] { background: color-mix(in srgb, var(--sc-accent) 9%, var(--sc-surface)); }
+  .sc-table tbody tr[data-selected] { background: color-mix(in srgb, var(--sc-accent) 8%, var(--sc-surface)); }
   @media (hover: hover) {
-    .sc-table tbody tr:not([data-selected]):hover { background: color-mix(in srgb, var(--sc-accent) 4%, var(--sc-surface)); }
+    .sc-table tbody tr:not([data-selected]):hover { background: color-mix(in srgb, var(--sc-surface-raised) 45%, var(--sc-surface)); }
   }
   .sc-table .sc-table-choice { inline-size: 1%; white-space: nowrap; }
+  .sc-table-choice > .sc-choice { display: grid; }
   .sc-table .sc-table-number { text-align: end; font-variant-numeric: tabular-nums; }
-  .sc-table .sc-table-message { padding-block: 1.5rem; color: var(--sc-text-muted); text-align: center; }
+  .sc-table .sc-table-message { padding-block: 3rem; color: var(--sc-text-muted); text-align: center; }
 
   .sc-table-sort {
     display: inline-flex;
@@ -64,12 +67,14 @@
     block-size: 0.375em;
     border-inline-end: 1.5px solid var(--sc-text-muted);
     border-block-end: 1.5px solid var(--sc-text-muted);
+    margin-block-start: -0.25em;
     rotate: 45deg;
+    opacity: 0.55;
   }
 
-  [aria-sort] > .sc-table-sort { color: var(--sc-accent); }
-  [aria-sort] > .sc-table-sort::after { border-color: currentColor; }
-  [aria-sort="ascending"] > .sc-table-sort::after { rotate: 225deg; }
+  :is([aria-sort] > .sc-table-sort, .sc-table-sort:hover) { color: var(--sc-text); }
+  [aria-sort] > .sc-table-sort::after { border-color: var(--sc-accent); opacity: 1; }
+  [aria-sort="ascending"] > .sc-table-sort::after { margin-block-start: 0.25em; rotate: 225deg; }
 
   .sc-table-pager {
     display: flex;

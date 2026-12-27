@@ -160,3 +160,8 @@ test("native controls work with JavaScript disabled", async ({ browser, baseURL 
     await page.close();
   }
 });
+
+test("the hidden attribute wins over control display styles", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#records-retry")).toBeHidden();
+});
