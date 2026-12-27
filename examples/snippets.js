@@ -1,0 +1,227 @@
+// Code samples shown in the playground, keyed by the data-code attribute that receives them.
+export const snippets = {
+  "install-npm": `npm install github:SweetMeSoft/SweetControls`,
+
+  "start-html": `<!doctype html>
+<html lang="en" data-sc-theme="system">
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SweetMeSoft/SweetControls@main/src/all.css">
+</head>
+<body>
+  <div class="sc-float">
+    <input class="sc-input" id="name" placeholder="As shown on your ID">
+    <label class="sc-label" for="name">Full name</label>
+  </div>
+  <button class="sc-button" type="button" id="save">Save</button>
+  <div class="sc-toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <script type="module">
+    import { showToast } from "https://cdn.jsdelivr.net/gh/SweetMeSoft/SweetControls@main/src/index.js";
+
+    document.querySelector("#save").addEventListener("click", () => {
+      showToast(document.querySelector("#toasts"), "Saved.", { tone: "success" });
+    });
+  </script>
+</body>
+</html>`,
+
+  "start-bundler": `// main.js
+import "@sweetmesoft/sweetcontrols/all.css";
+import { enhanceCombobox, showToast } from "@sweetmesoft/sweetcontrols";
+
+enhanceCombobox(document.querySelector("#country"));`,
+
+  "start-angular": `/* styles.css */
+@import "@sweetmesoft/sweetcontrols/all.css";
+
+// country-field.ts
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, viewChild } from "@angular/core";
+import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { enhanceCombobox } from "@sweetmesoft/sweetcontrols/combobox";
+
+@Component({
+  selector: "app-country-field",
+  imports: [ReactiveFormsModule],
+  template: \`
+    <div class="sc-float">
+      <select #country class="sc-select" id="country" [formControl]="control">
+        <option value=""></option>
+        <option value="CO">Colombia</option>
+        <option value="MX">Mexico</option>
+      </select>
+      <label class="sc-label" for="country">Country</label>
+    </div>
+  \`,
+})
+export class CountryField {
+  control = new FormControl("");
+  private country = viewChild.required<ElementRef<HTMLSelectElement>>("country");
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const combobox = enhanceCombobox(this.country().nativeElement);
+      // Values set from code need one refresh. User changes sync on their own.
+      const changes = this.control.valueChanges.subscribe(() => combobox.refresh());
+      destroyRef.onDestroy(() => {
+        changes.unsubscribe();
+        combobox.destroy();
+      });
+    });
+  }
+}`,
+
+  "start-react": `// app/layout.jsx in Next.js, or main.jsx with Vite
+import "@sweetmesoft/sweetcontrols/all.css";
+
+// date-field.jsx
+"use client";
+import { useEffect, useId, useRef } from "react";
+import { enhanceDatePicker } from "@sweetmesoft/sweetcontrols/datepicker";
+
+export function DateField({ label, ...props }) {
+  const id = useId();
+  const input = useRef(null);
+
+  useEffect(() => {
+    const picker = enhanceDatePicker(input.current);
+    return () => picker.destroy();
+  }, []);
+
+  return (
+    <div className="sc-float">
+      <div className="sc-date">
+        <input ref={input} className="sc-input" id={id} type="date" {...props} />
+      </div>
+      <label className="sc-label" htmlFor={id}>{label}</label>
+    </div>
+  );
+}`,
+
+  "start-pick": `/* Only what the page uses, instead of all.css */
+@import "@sweetmesoft/sweetcontrols/styles.css"; /* always first */
+@import "@sweetmesoft/sweetcontrols/forms.css";
+@import "@sweetmesoft/sweetcontrols/table.css";`,
+
+  theming: `import { applyPalette } from "@sweetmesoft/sweetcontrols/theme";
+
+// One brand color is enough. Any tone can be replaced.
+applyPalette(document.documentElement, "#7c3aed");
+applyPalette(document.documentElement, { accent: "#7c3aed", danger: "#be123c" });`,
+
+  buttons: `<button class="sc-button">Primary</button>
+<button class="sc-button" data-variant="secondary">Secondary</button>
+<button class="sc-button" data-variant="soft" data-tone="success">Approve</button>
+<button class="sc-button" data-size="small">Small</button>
+<button class="sc-button" aria-busy="true">Publishing</button>
+<button class="sc-button" data-variant="secondary" data-icon aria-label="More actions"><svg>…</svg></button>`,
+
+  float: `<!-- data-variant: "on" (default), "over", or "in" -->
+<div class="sc-float" data-variant="on">
+  <input class="sc-input" id="company" placeholder="Registered name">
+  <label class="sc-label" for="company">Company</label>
+</div>
+
+<!-- An empty first option lets the label rest inside a select -->
+<div class="sc-float">
+  <select class="sc-select" id="country">
+    <option value=""></option>
+    <option value="CO">Colombia</option>
+  </select>
+  <label class="sc-label" for="country">Country</label>
+</div>`,
+
+  forms: `<div class="sc-field">
+  <label class="sc-label" for="customer">Find a customer</label>
+  <div class="sc-icon-field">
+    <svg>…</svg>
+    <input class="sc-input" id="customer" placeholder="Name or tax ID">
+  </div>
+</div>
+
+<label class="sc-check sc-switch">
+  <input type="checkbox" role="switch" name="reminders">
+  <span class="sc-switch-track" aria-hidden="true"></span>
+  Enable reminders
+</label>
+
+<div class="sc-segmented">
+  <label><input type="radio" name="period" value="month" checked>Month</label>
+  <label><input type="radio" name="period" value="year">Year</label>
+</div>`,
+
+  selects: `<label class="sc-label" for="region">Storage region</label>
+<select class="sc-select" id="region" name="region" required>
+  <option value="">Choose a region</option>
+  <optgroup label="Americas">
+    <option value="us-east" data-search="Virginia">Ashburn</option>
+  </optgroup>
+</select>
+
+<script type="module">
+  import { enhanceCombobox } from "@sweetmesoft/sweetcontrols/combobox";
+  // Add "multiple" to the select for removable chips.
+  enhanceCombobox(document.querySelector("#region"));
+</script>`,
+
+  dates: `<label class="sc-label" for="due">Due date</label>
+<div class="sc-date">
+  <input class="sc-input" id="due" name="due" type="date" min="2026-01-10">
+</div>
+
+<script type="module">
+  import { enhanceDatePicker } from "@sweetmesoft/sweetcontrols/datepicker";
+  enhanceDatePicker(document.querySelector("#due"), {
+    locale: "es-CO",
+    isDisabled: (date) => [0, 6].includes(new Date(date).getUTCDay()),
+  });
+</script>`,
+
+  table: `import { enhanceTable } from "@sweetmesoft/sweetcontrols/table";
+
+enhanceTable(document.querySelector("#orders"), {
+  columns: [{ key: "id" }, { key: "task" }, { key: "hours", numeric: true }],
+  rows,
+  // Or page on the server: load: ({ page, pageSize, sort, search, signal }) => fetch(…)
+  controls: {
+    search: document.querySelector("#search"),
+    pageSize: document.querySelector("#size"),
+    pages: document.querySelector("#pages"),
+    status: document.querySelector("#summary"),
+  },
+});`,
+
+  display: `<span class="sc-badge" data-tone="success">Verified</span>
+<span class="sc-avatar" role="img" aria-label="Laura Peña">LP</span>
+<span class="sc-chip">Colombia</span>
+<span class="sc-spinner" role="status" aria-label="Loading"></span>
+
+<ol class="sc-steps" role="list">
+  <li>Cart</li>
+  <li aria-current="step">Payment</li>
+  <li>Review</li>
+</ol>`,
+
+  overlays: `import { confirmAction, bindMenu, showToast } from "@sweetmesoft/sweetcontrols";
+
+const confirmed = await confirmAction({
+  title: "Delete this workspace?",
+  message: "Its projects and files are removed for every member.",
+  confirmLabel: "Delete",
+  tone: "danger",
+});
+
+bindMenu(menuButton, menuElement);
+showToast(toastRegion, "Saved.", { tone: "success", duration: 4000 });`,
+
+  files: `import { bindFilePicker, uploadFiles } from "@sweetmesoft/sweetcontrols/files";
+
+bindFilePicker(input, {
+  dropTarget: dropzone,
+  maxFiles: 3,
+  maxFileBytes: 2 * 1024 ** 2,
+  onSelection: ({ files, rejected }) => render(files, rejected),
+});
+
+await uploadFiles(input, sendToServer, { signal, onProgress });`,
+};

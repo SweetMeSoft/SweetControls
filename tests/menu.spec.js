@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("menus support arrow keys, typeahead, disabled items, and focus return", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const button = page.getByRole("button", { name: "Export options" });
   await button.press("ArrowDown");
   const menu = page.getByRole("menu", { name: "Export options" });
@@ -27,7 +27,7 @@ test("menus support arrow keys, typeahead, disabled items, and focus return", as
 });
 
 test("generated confirmations focus the safe choice, report the result, and clean up", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const trigger = page.getByRole("button", { name: "Delete workspace" });
   const dialog = page.getByRole("alertdialog", { name: "Delete this workspace?" });
   await trigger.press("Enter");

@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("the calendar follows min, disabled days, and keyboard navigation and returns focus", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const input = page.getByLabel("Due date");
   const button = page.locator("#due-date + .sc-date-button");
   await page.evaluate(() => {
@@ -42,7 +42,7 @@ test("the calendar follows min, disabled days, and keyboard navigation and retur
 });
 
 test("the calendar localizes, clears, follows the disabled state, and is removable", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const input = page.locator("#start-date");
   const button = page.locator("#start-date + .sc-date-button");
   await input.fill("2024-02-29");

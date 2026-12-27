@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("grouped search supports accents, keyboard selection, native validation, and reset", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const region = page.getByRole("combobox", { name: "Storage region" });
   await page.getByRole("button", { name: "Apply selection" }).click();
   await expect(region).toBeFocused();
@@ -24,7 +24,7 @@ test("grouped search supports accents, keyboard selection, native validation, an
 });
 
 test("multiple selection keeps native form values and can remove and clear selections", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const labels = page.getByRole("combobox", { name: "Project labels" });
   const catalog = page.locator("#catalog-form");
 
@@ -44,7 +44,7 @@ test("multiple selection keeps native form values and can remove and clear selec
 });
 
 test("disabled options stay disabled and the open popup passes automated accessibility checks", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const region = page.getByRole("combobox", { name: "Storage region" });
   await region.fill("London");
   await expect(page.getByRole("option", { name: "London (maintenance)" })).toHaveAttribute("aria-disabled", "true");
@@ -58,7 +58,7 @@ test("disabled options stay disabled and the open popup passes automated accessi
 });
 
 test("large option lists cap rendered matches and restore the native control on destroy", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   await page.evaluate(async () => {
     const { enhanceCombobox } = await import("/src/combobox.js");
     const select = document.createElement("select");
@@ -93,7 +93,7 @@ test("large option lists cap rendered matches and restore the native control on 
 });
 
 test("the list opens above clipping ancestors and matches the control width", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   await page.locator("#catalog-form").evaluate((form) => { form.style.overflow = "hidden"; });
   const region = page.getByRole("combobox", { name: "Storage region" });
   await region.click();

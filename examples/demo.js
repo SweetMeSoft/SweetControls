@@ -7,6 +7,8 @@ import { bindNumberPreview, bindPasswordToggle } from "../src/forms.js";
 import { enhanceTabs } from "../src/tabs.js";
 import { showToast } from "../src/toast.js";
 import { bindTooltip } from "../src/tooltip.js";
+import { applyPalette, createPalette } from "../src/theme.js";
+import { snippets } from "./snippets.js";
 import "./records.js";
 
 enhanceCombobox(document.querySelector("#storage-region"));
@@ -67,21 +69,116 @@ document.querySelector("#send-toast").addEventListener("click", () => {
   showToast(document.querySelector("#notifications"), "Notification settings saved.", { tone: "success" });
 });
 
-for (const [id, attribute] of [["theme", "scTheme"], ["palette", "scPalette"]]) {
-  const picker = document.getElementById(id);
-  const key = `sweetcontrols:${id}`;
-  try {
-    const saved = localStorage.getItem(key);
-    if ([...picker.options].some((option) => option.value === saved)) picker.value = saved;
-  } catch {
-    // Appearance controls also work when browser storage is unavailable.
-  }
-  document.documentElement.dataset[attribute] = picker.value;
-  picker.addEventListener("change", () => {
-    document.documentElement.dataset[attribute] = picker.value;
-    try { localStorage.setItem(key, picker.value); } catch { /* The choice still applies to this page. */ }
-  });
+const store = {
+  get(key) { try { return localStorage.getItem(`sweetcontrols:${key}`); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(`sweetcontrols:${key}`, value); } catch { /* The choice still applies to this page. */ } },
+};
+
+const page = document.documentElement;
+const palettePicker = document.querySelector("#palette");
+const paletteForm = document.querySelector("#palette-form");
+const colorInputs = [...paletteForm.querySelectorAll("[data-color]")];
+let removePalette = () => {};
+
+function showPalette() {
+  const colors = Object.fromEntries(colorInputs.map((input) => [input.dataset.color, input.value]));
+  removePalette();
+  removePalette = palettePicker.value === "custom" ? applyPalette(page, colors) : () => {};
+  page.dataset.scPalette = palettePicker.value;
+  const lines = Object.entries(createPalette(colors)).map(([name, value]) => `  ${name}: ${value};`);
+  document.querySelector("#palette-css").firstChild.textContent = `:root {\n${lines.join("\n")}\n}`;
 }
+
+function useCustomPalette() {
+  palettePicker.value = "custom";
+  store.set("palette", "custom");
+  store.set("colors", JSON.stringify(Object.fromEntries(colorInputs.map((input) => [input.dataset.color, input.value]))));
+  showPalette();
+}
+
+for (const block of document.querySelectorAll("pre")) {
+  const code = document.createElement("code");
+  code.textContent = snippets[block.dataset.code] ?? "";
+  block.replaceChildren(code);
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "sc-button code-copy";
+  copy.dataset.variant = "secondary";
+  copy.dataset.size = "small";
+  copy.textContent = "Copy";
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(code);
+      copy.textContent = "Selected";
+    }
+    setTimeout(() => { copy.textContent = "Copy"; }, 1600);
+  });
+  const frame = document.createElement("div");
+  frame.className = "code-frame";
+  block.replaceWith(frame);
+  frame.append(block, copy);
+}
+
+try {
+  const saved = JSON.parse(store.get("colors") ?? "{}");
+  for (const input of colorInputs) {
+    if (/^#[\da-f]{6}$/i.test(saved[input.dataset.color])) input.value = saved[input.dataset.color];
+  }
+} catch { /* Ignore colors saved in an unreadable format. */ }
+
+const themePicker = document.querySelector("#theme");
+for (const picker of [themePicker, palettePicker]) {
+  const saved = store.get(picker.id);
+  if ([...picker.options].some((option) => option.value === saved)) picker.value = saved;
+}
+page.dataset.scTheme = themePicker.value;
+showPalette();
+
+themePicker.addEventListener("change", () => {
+  page.dataset.scTheme = themePicker.value;
+  store.set("theme", themePicker.value);
+});
+palettePicker.addEventListener("change", () => {
+  store.set("palette", palettePicker.value);
+  showPalette();
+  if (palettePicker.value === "custom") location.hash = "theming";
+});
+paletteForm.addEventListener("input", useCustomPalette);
+paletteForm.addEventListener("submit", (event) => event.preventDefault());
+paletteForm.addEventListener("reset", () => setTimeout(useCustomPalette));
+
+const views = [...document.querySelectorAll("[data-view]")];
+const viewLinks = [...document.querySelectorAll(".side-nav a")];
+
+function showView() {
+  const id = location.hash.slice(1);
+  const target = id && id !== "all" ? document.getElementById(id) : null;
+  const current = target?.closest("[data-view]") ?? views[0];
+  for (const view of views) view.hidden = id !== "all" && view !== current;
+  const active = id === "all" ? id : current.id;
+  for (const link of viewLinks) {
+    if (link.hash === `#${active}`) {
+      link.setAttribute("aria-current", "page");
+      document.title = `${link.textContent} · SweetControls`;
+    } else link.removeAttribute("aria-current");
+  }
+  if (target && target !== current) target.scrollIntoView();
+  else scrollTo(0, 0);
+}
+
+addEventListener("hashchange", showView);
+showView();
+
+for (const selector of ["#float-warehouse", "#float-cities"]) enhanceCombobox(document.querySelector(selector));
+enhanceDatePicker(document.querySelector("#float-date"));
+document.querySelector("#float-demo").addEventListener("submit", (event) => event.preventDefault());
+document.querySelector("#float-variant").addEventListener("change", (event) => {
+  for (const field of document.querySelectorAll("#float-demo .sc-float")) field.dataset.variant = event.target.value;
+});
+enhanceTabs(document.querySelector("#start-tabs"));
 
 const form = document.querySelector("#settings");
 const status = document.querySelector("#form-status");

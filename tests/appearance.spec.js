@@ -19,7 +19,7 @@ function luminance(rgb) {
 
 test("palettes work in both schemes, retain text contrast, and persist independently", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/#all");
   const theme = page.getByRole("combobox", { name: "Theme", exact: true });
   const palette = page.getByRole("combobox", { name: "Palette", exact: true });
   const primary = page.getByRole("button", { name: "Save settings" });
@@ -53,7 +53,7 @@ test("palettes work in both schemes, retain text contrast, and persist independe
 
 test("drawers and switches animate and respect reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
+  await page.goto("/#all");
   const drawer = page.locator("#sample-drawer");
   const thumb = page.locator("#records-server + .sc-switch-track");
 

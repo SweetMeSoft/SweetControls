@@ -68,7 +68,7 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 | --- | --- | --- | --- | --- |
 | Button | 328 | 10 | `sc-button`, `sc-button-group` | Ready |
 | InputText, Textarea | 307 | 12 | `sc-input` | Ready |
-| Select | 161 | 12 | `sc-select`, `enhanceCombobox` | Ready. Needs a form adapter for programmatic values |
+| Select | 161 | 12 | `sc-select`, `enhanceCombobox` | Ready. Needs automatic sync for values set from code |
 | Dialog, ConfirmDialog | 201 | 10 | `sc-dialog`, `confirmDialog`, `confirmAction` | Ready |
 | FloatLabel, IconField | 162 | 10 | `sc-float`, `sc-icon-field` | Ready |
 | Table, Paginator | 137 | 11 | `enhanceTable` | Local and remote paging, sorting, filters, selection, numbered pages. Missing row expansion, column filter menus, grouping, editing, virtual scroll |
@@ -76,7 +76,7 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 | Toast, Message | 122 | 9 | `showToast`, `sc-message` | Ready |
 | Tag, Badge, Chip, Avatar | 127 | 5 | `sc-badge`, `sc-count`, `sc-chip`, `sc-avatar` | Ready |
 | Card, Divider, Toolbar, Skeleton, ProgressSpinner | 135 | 3 | `display.css` | Ready |
-| DynamicDialog | 64 | 3 | Native dialog hosted by the framework adapter | Pending |
+| DynamicDialog | 64 | 3 | Native dialog hosted by the application | Pending |
 | DatePicker | 36 | 6 | `enhanceDatePicker` | Single dates. Missing ranges, multiple dates, month view, time |
 | Checkbox, ToggleSwitch, RadioButton, SelectButton | 80 | 4 | `sc-choice`, `sc-switch`, `sc-segmented` | Ready |
 | MultiSelect, AutoComplete | 32 | 5 | `enhanceCombobox` | Local options. Missing remote suggestions and select all |
@@ -88,7 +88,7 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 
 Next, in order:
 
-1. **Framework adapters.** Publish optional Angular and React entry points over the same modules, starting with a `ControlValueAccessor` for the combobox, a dialog service, and a toast service. Forms that write values from code do not update the combobox today without a `change` event or `refresh()`.
+1. **Values set from code.** Keep the core vanilla and make enhanced controls notice values and options that a framework or script changes, so forms need no `refresh()` call. Add an optional framework helper only if a pilot migration shows a real need.
 2. **Number input** with in-place currency and grouping while keeping a plain numeric form value.
 3. **Table additions**: row expansion, column filter menus, and CSV export, then virtual scroll.
 4. **Date ranges and time**, then remote combobox suggestions.

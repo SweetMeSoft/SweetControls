@@ -6,6 +6,30 @@ Try the [interactive controls playground](https://sweetmesoft.github.io/SweetCon
 
 Available controls include buttons, form fields, native and searchable selects, a date picker, switches, segmented controls, data tables, menus, dialogs, drawers, popovers, toasts, tabs, steps, cards, avatars, and file selection. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
 
+## Getting started
+
+The library is plain CSS and JavaScript, so it needs no framework, build step, or runtime dependency. In an HTML page, load the files from a CDN or copy the `src` folder into your site:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SweetMeSoft/SweetControls@main/src/all.css">
+<script type="module">
+  import { enhanceDatePicker } from "https://cdn.jsdelivr.net/gh/SweetMeSoft/SweetControls@main/src/index.js";
+</script>
+```
+
+In a project with a bundler, install it from GitHub. It is not on the npm registry yet.
+
+```sh
+npm install github:SweetMeSoft/SweetControls
+```
+
+```js
+import "@sweetmesoft/sweetcontrols/all.css";
+import { enhanceDatePicker } from "@sweetmesoft/sweetcontrols";
+```
+
+Both entry points cover the whole library. Pin a commit in production, because `main` changes. Each control also has its own stylesheet and module, described below, for pages that need less. The playground has complete examples for Angular, React, and Next.js.
+
 ## Use the stylesheet
 
 Import `@sweetmesoft/sweetcontrols/styles.css` from an installed package, or serve `src/sweetcontrols.css` as a static stylesheet. Apply classes to the original HTML elements, preserving their form attributes and events.
@@ -31,7 +55,9 @@ Load `@sweetmesoft/sweetcontrols/forms.css` for switches, password groups, bread
 
 The optional `@sweetmesoft/sweetcontrols/forms` module exports `bindNumberPreview(input, output, { locale, format, signal })` and `bindPasswordToggle(input, button, { signal })`. The preview applies `Intl.NumberFormat` to a separate output, preserving the number input and the value submitted by the form. The password helper uses a regular button with `type="button"` and updates `aria-pressed`. Use native input types and attributes for colors, dates, and one-time codes. The playground shows the complete markup.
 
-For a floating label, wrap an `sc-input` that has a `placeholder` in `sc-float` and put its label after it. The label rests inside the field while it is empty and unfocused. `sc-icon-field` positions an SVG before or after an input. `sc-segmented` turns a radio group, or buttons with `aria-pressed`, into a segmented control.
+For a floating label, wrap a control in `sc-float` and put its `sc-label` last. It works with inputs, textareas, native selects, searchable selects, icon fields, and date inputs. Text controls need a `placeholder`, and selects need an empty first `<option value=""></option>`, so the label can rest inside while the field is empty. Set `data-variant="over"` to move the label above the field or `"in"` to keep it inside a taller field. The default sits on the border. Native date inputs always show their own format, so their label stays raised.
+
+`sc-icon-field` positions an SVG before or after an input. `sc-segmented` turns a radio group, or buttons with `aria-pressed`, into a segmented control.
 
 ## Display patterns
 
@@ -72,6 +98,10 @@ Load `@sweetmesoft/sweetcontrols/themes.css` to use the built-in `teal`, `cobalt
 ```
 
 Override semantic tokens such as `--sc-surface`, `--sc-text`, and `--sc-focus`, or use per-control overrides such as `--sc-button-bg`, `--sc-input-border`, and `--sc-dialog-width`. Check contrast in both modes when overriding the default colors. The shipped paired palettes use the broadly supported [CSS light-dark() function](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark).
+
+### Use your own colors
+
+`applyPalette(element, colors)` from `@sweetmesoft/sweetcontrols/theme` accepts a hex color, or an object with `accent`, `success`, `warning`, `danger`, and `info`. It generates light and dark values, and shifts lightness only when text on or in that color would fall below the WCAG AA contrast ratio. It returns a function that removes the palette. `createPalette(colors)` returns the same custom properties as an object for server rendering or a static stylesheet. The playground can export that CSS from a color picker.
 
 ## Enable motion
 

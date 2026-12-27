@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("sorts semantic headers, filters by multiple columns, and recovers from empty results", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const table = page.getByRole("table", { name: "Work orders" });
   const rows = table.locator("tbody tr");
   const hours = table.getByRole("button", { name: "Hours", exact: true });
@@ -34,7 +34,7 @@ test("sorts semantic headers, filters by multiple columns, and recovers from emp
 });
 
 test("row selection persists across pages and the table limits rendered rows", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const table = page.getByRole("table", { name: "Work orders" });
   const first = table.getByRole("checkbox", { name: "Select WO-1042" });
   const all = table.getByRole("checkbox", { name: "Select this page" });
@@ -55,7 +55,7 @@ test("row selection persists across pages and the table limits rendered rows", a
 });
 
 test("the remote playground shows loading and filters on the requested page", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const table = page.getByRole("table", { name: "Work orders" });
   await page.getByRole("switch", { name: "Simulate remote data" }).press("Space");
   await expect(table).toHaveAttribute("aria-busy", "true");
@@ -69,7 +69,7 @@ test("the remote playground shows loading and filters on the requested page", as
 });
 
 test("late remote responses cannot overwrite a newer page and failures can be retried", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   await page.evaluate(async () => {
     const { enhanceTable } = await import("/src/table.js");
     const fixture = document.createElement("section");
@@ -109,7 +109,7 @@ test("late remote responses cannot overwrite a newer page and failures can be re
 });
 
 test("numbered pages follow the current page and keep keyboard focus", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#all");
   const pages = page.getByRole("group", { name: "Page numbers" });
   await expect(pages.getByRole("button")).toHaveText(["1", "2", "3", "4", "5"]);
   await pages.getByRole("button", { name: "Page 5" }).press("Enter");
