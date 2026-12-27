@@ -1,13 +1,15 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
+const manifest = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const assets = new Map([
   ["/", ["../examples/index.html", "text/html"]],
   ["/examples/demo.css", ["../examples/demo.css", "text/css"]],
   ["/examples/demo.js", ["../examples/demo.js", "text/javascript"]],
-  ["/src/sweetcontrols.css", ["../src/sweetcontrols.css", "text/css"]],
-  ["/src/dialog.js", ["../src/dialog.js", "text/javascript"]],
-  ["/src/tabs.js", ["../src/tabs.js", "text/javascript"]],
+  ...Object.values(manifest.exports).map((entry) => {
+    const source = typeof entry === "string" ? entry : entry.default;
+    return [source.slice(1), [`.${source}`, source.endsWith(".css") ? "text/css" : "text/javascript"]];
+  }),
 ]);
 
 const host = "127.0.0.1";

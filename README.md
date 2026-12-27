@@ -2,6 +2,8 @@
 
 SweetControls is a lightweight library of native web controls by SweetMeSoft. It ships plain CSS and optional JavaScript modules with zero runtime dependencies. Use the same files from a static page or a framework application.
 
+Try the [interactive controls playground](https://sweetmesoft.github.io/SweetControls/).
+
 Available controls include buttons, text fields, textareas, native selects, input groups, checkboxes, radios, ranges, progress bars, disclosure panels, badges, inline messages, dialogs, and tabs. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
 
 ## Use the stylesheet

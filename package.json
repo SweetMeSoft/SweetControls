@@ -23,6 +23,7 @@
   },
   "scripts": {
     "demo": "node scripts/serve.js",
+    "build:pages": "node scripts/build-pages.js",
     "test": "node --test tests/package.test.js",
     "test:browser": "playwright test"
   },
