@@ -14,6 +14,7 @@
     "./styles.css": "./src/sweetcontrols.css",
     "./themes.css": "./src/themes.css",
     "./motion.css": "./src/motion.css",
+    "./display.css": "./src/display.css",
     "./forms.css": "./src/forms.css",
     "./overlays.css": "./src/overlays.css",
     "./combobox.css": "./src/combobox.css",

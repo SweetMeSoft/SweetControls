@@ -31,6 +31,12 @@ Load `@sweetmesoft/sweetcontrols/forms.css` for switches, password groups, bread
 
 The optional `@sweetmesoft/sweetcontrols/forms` module exports `bindNumberPreview(input, output, { locale, format, signal })` and `bindPasswordToggle(input, button, { signal })`. The preview applies `Intl.NumberFormat` to a separate output, preserving the number input and the value submitted by the form. The password helper uses a regular button with `type="button"` and updates `aria-pressed`. Use native input types and attributes for colors, dates, and one-time codes. The playground shows the complete markup.
 
+For a floating label, wrap an `sc-input` that has a `placeholder` in `sc-float` and put its label after it. The label rests inside the field while it is empty and unfocused. `sc-icon-field` positions an SVG before or after an input. `sc-segmented` turns a radio group, or buttons with `aria-pressed`, into a segmented control.
+
+## Display patterns
+
+Load `@sweetmesoft/sweetcontrols/display.css` for CSS-only patterns: `sc-card`, `sc-avatar` and `sc-avatar-group`, `sc-chip`, `sc-count` (place it in `sc-overlay` to pin it to a control), `sc-divider`, `sc-toolbar`, `sc-spinner`, `sc-skeleton`, and `sc-steps`. Mark the active step with `aria-current="step"`; later steps render as pending. An `sc-accordion` wrapper joins several `sc-disclosure` elements, and a shared `name` on the native `<details>` keeps one open at a time.
+
 ## Searchable selection
 
 Load `@sweetmesoft/sweetcontrols/combobox.css` and call `enhanceCombobox(select, options)` from `@sweetmesoft/sweetcontrols/combobox`. Start with a labelled native select with an ID. Use `optgroup` for section headings, `multiple` for removable selections, and `data-search` on options for aliases such as product codes. Empty values are placeholders. Disabled options stay visible and cannot be chosen.

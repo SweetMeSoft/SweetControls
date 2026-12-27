@@ -53,6 +53,96 @@
 
   .sc-switch > input:disabled + .sc-switch-track { opacity: 0.55; }
 
+  .sc-float { position: relative; min-inline-size: 0; }
+
+  .sc-float > .sc-label {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0.5rem;
+    max-inline-size: calc(100% - 1rem);
+    padding-inline: 0.25rem;
+    background: linear-gradient(transparent 45%, var(--sc-input-bg, var(--sc-surface)) 45%);
+    color: var(--sc-text-muted);
+    font-size: 0.8125em;
+    line-height: 1.25;
+    translate: 0 -50%;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sc-float:focus-within > .sc-label { color: var(--sc-focus); }
+
+  .sc-float:has(> .sc-input:placeholder-shown:not(:focus)) > .sc-label {
+    inset-block-start: calc(var(--sc-control-height) / 2);
+    background: none;
+    font-size: 1em;
+    font-weight: 400;
+  }
+
+  .sc-float > .sc-input:not(:focus)::placeholder { color: transparent; }
+
+  .sc-icon-field { position: relative; display: block; }
+  .sc-icon-field > svg {
+    position: absolute;
+    inset-block-start: calc(50% - 0.5625rem);
+    inset-inline-start: 0.75rem;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    color: var(--sc-text-muted);
+    pointer-events: none;
+  }
+  .sc-icon-field > svg ~ .sc-input { padding-inline-start: 2.375rem; }
+  .sc-icon-field > .sc-input ~ svg { inset-inline: auto 0.75rem; }
+  .sc-icon-field > .sc-input:has(~ svg) { padding-inline-end: 2.375rem; }
+
+  .sc-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.125rem;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: 0.1875rem;
+    border-radius: calc(var(--sc-radius) + 0.125rem);
+    background: var(--sc-surface-raised);
+  }
+
+  .sc-segmented > :where(label, button) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: calc(var(--sc-control-height) - 0.375rem);
+    box-sizing: border-box;
+    padding: 0.125rem 0.875em;
+    border: 0;
+    border-radius: calc(var(--sc-radius) - 0.0625rem);
+    background: none;
+    color: var(--sc-text-muted);
+    font: inherit;
+    font-weight: var(--sc-weight);
+    cursor: pointer;
+  }
+
+  .sc-segmented input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .sc-segmented > :is(label:has(:checked), [aria-pressed="true"]) {
+    background: light-dark(var(--sc-surface), color-mix(in srgb, var(--sc-text) 14%, var(--sc-surface)));
+    color: var(--sc-text);
+    box-shadow: var(--sc-shadow-control);
+  }
+
+  .sc-segmented > :is(label:has(:focus-visible), button:focus-visible) { outline: 2px solid var(--sc-focus); outline-offset: 1px; }
+  .sc-segmented > :is(label:has(:disabled), button:disabled) { opacity: 0.5; cursor: not-allowed; }
+
   .sc-password {
     display: flex;
     flex-wrap: wrap;
@@ -125,6 +215,7 @@
   }
 
   @media (forced-colors: active) {
+    .sc-segmented > :is(label:has(:checked), [aria-pressed="true"]) { outline: 2px solid Highlight; }
     .sc-switch-track::before { background: CanvasText; forced-color-adjust: none; }
     .sc-switch > input:checked + .sc-switch-track { border-color: Highlight; }
     .sc-switch > input:checked + .sc-switch-track::before { background: Highlight; }

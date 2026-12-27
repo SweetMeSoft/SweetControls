@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./src/sweetcontrols.css">
   <link rel="stylesheet" href="./src/themes.css">
   <link rel="stylesheet" href="./src/forms.css">
+  <link rel="stylesheet" href="./src/display.css">
   <link rel="stylesheet" href="./src/overlays.css">
   <link rel="stylesheet" href="./src/combobox.css">
   <link rel="stylesheet" href="./src/table.css">
@@ -49,6 +50,7 @@
         <li><a href="#forms-title">Form controls</a></li>
         <li><a href="#catalog-title">Searchable selection</a></li>
         <li><a href="#records-title">Data table</a></li>
+        <li><a href="#display-title">Display</a></li>
         <li><a href="#overlays-title">Overlays</a></li>
         <li><a href="#files-title">Files</a></li>
       </ul>
@@ -253,6 +255,29 @@
           <label class="sc-label" for="sample-color">Label color</label>
           <input class="sc-input" id="sample-color" type="color" value="#0f766e">
         </div>
+        <div class="sc-float">
+          <input class="sc-input" id="float-company" name="company" placeholder="Registered name">
+          <label class="sc-label" for="float-company">Company</label>
+        </div>
+        <div class="sc-float">
+          <input class="sc-input" id="float-city" name="city" placeholder="City or town" value="Medellín">
+          <label class="sc-label" for="float-city">City</label>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="icon-search">Find a customer</label>
+          <div class="sc-icon-field">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.25"/><path d="m13 13 3.5 3.5"/></svg>
+            <input class="sc-input" id="icon-search" placeholder="Name or tax ID">
+          </div>
+        </div>
+        <fieldset>
+          <legend class="sc-label demo-legend">Billing period</legend>
+          <div class="sc-segmented">
+            <label><input type="radio" name="period" value="month" checked>Month</label>
+            <label><input type="radio" name="period" value="quarter">Quarter</label>
+            <label><input type="radio" name="period" value="year">Year</label>
+          </div>
+        </fieldset>
         <label class="sc-check sc-switch">
           <input type="checkbox" role="switch" name="reminders" value="yes" checked>
           <span class="sc-switch-track" aria-hidden="true"></span>
@@ -375,6 +400,57 @@
           <button class="sc-button" id="records-previous" data-variant="secondary" data-size="small" type="button" disabled>Previous page</button>
           <button class="sc-button" id="records-next" data-variant="secondary" data-size="small" type="button" disabled>Next page</button>
           <button class="sc-button" id="records-retry" type="button" hidden>Retry</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel playground-section" aria-labelledby="display-title">
+      <h2 id="display-title">Display</h2>
+      <div class="demo-rows">
+        <ol class="sc-steps" role="list" aria-label="Order progress">
+          <li>Cart</li>
+          <li>Shipping</li>
+          <li aria-current="step">Payment</li>
+          <li>Review</li>
+        </ol>
+        <div class="demo-row">
+          <span class="sc-avatar" role="img" aria-label="Laura Peña">LP</span>
+          <span class="sc-avatar" data-shape="square" role="img" aria-label="SweetMeSoft">SM</span>
+          <span class="sc-avatar-group" role="group" aria-label="Reviewers">
+            <span class="sc-avatar" role="img" aria-label="Ana Díaz">AD</span>
+            <span class="sc-avatar" role="img" aria-label="Juan Ruiz">JR</span>
+            <span class="sc-avatar" role="img" aria-label="3 more">+3</span>
+          </span>
+          <span class="sc-overlay">
+            <button class="sc-button" data-variant="secondary" type="button">Inbox</button>
+            <span class="sc-count" aria-hidden="true">4</span>
+          </span>
+          <span class="sc-chip">Colombia</span>
+          <span class="sc-chip"><span class="sc-avatar" aria-hidden="true">V</span>Valentina <button type="button" aria-label="Remove Valentina">×</button></span>
+          <span class="sc-spinner" role="status" aria-label="Loading"></span>
+        </div>
+        <div class="sc-toolbar" role="group" aria-label="Document actions">
+          <button class="sc-button" data-variant="ghost" data-size="small" type="button">Duplicate</button>
+          <button class="sc-button" data-variant="ghost" data-size="small" type="button">Archive</button>
+          <div class="sc-toolbar-end"><button class="sc-button" data-size="small" type="button">Publish</button></div>
+        </div>
+        <div class="playground-grid">
+          <article class="sc-card">
+            <h3 class="sc-card-title">Team plan</h3>
+            <p class="sc-hint">Up to 20 members, shared workspaces, and priority support.</p>
+            <div class="sc-divider">includes</div>
+            <button class="sc-button" data-variant="soft" type="button">Choose plan</button>
+          </article>
+          <div class="sc-card" role="img" aria-label="Loading preview">
+            <span class="sc-skeleton" data-shape="circle"></span>
+            <span class="sc-skeleton"></span>
+            <span class="sc-skeleton" style="inline-size: 60%"></span>
+            <span class="sc-skeleton" style="block-size: 2.5rem"></span>
+          </div>
+        </div>
+        <div class="sc-accordion">
+          <details class="sc-disclosure" name="faq" open><summary>Can I change plans later?</summary><p>Yes. The new price applies from the next invoice.</p></details>
+          <details class="sc-disclosure" name="faq"><summary>Which currencies are supported?</summary><p>Invoices are issued in COP, USD, or EUR.</p></details>
         </div>
       </div>
     </section>

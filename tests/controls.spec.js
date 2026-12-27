@@ -165,3 +165,21 @@ test("the hidden attribute wins over control display styles", async ({ page }) =
   await page.goto("/");
   await expect(page.locator("#records-retry")).toBeHidden();
 });
+
+test("floating labels rest in empty fields and segmented radios work by keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const company = page.getByLabel("Company");
+  const top = () => page.locator("label[for='float-company']").evaluate((label) => label.getBoundingClientRect().top);
+  const resting = await top();
+  await company.focus();
+  expect(await top()).toBeLessThan(resting - 10);
+  await company.fill("SweetMeSoft");
+  await company.blur();
+  expect(await top()).toBeLessThan(resting - 10);
+
+  const month = page.getByRole("radio", { name: "Month" });
+  await month.focus();
+  await month.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "Quarter" })).toBeChecked();
+});
