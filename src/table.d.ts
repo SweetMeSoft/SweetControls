@@ -1,0 +1,58 @@
+export type TableQuery = {
+  search?: string;
+  filters?: Record<string, string>;
+  sort?: { key: string; direction: "ascending" | "descending" } | null;
+  page?: number;
+  pageSize?: number;
+};
+
+export type TablePage<Row> = { rows: Row[]; total: number };
+
+export type TableColumn<Row> = {
+  key: Extract<keyof Row, string>;
+  compare?: (left: Row, right: Row) => number;
+  render?: (value: Row[keyof Row], row: Row) => string | number | Node | null;
+  searchable?: boolean;
+  numeric?: boolean;
+};
+
+export function createTableSource<Row>(
+  rows: Row[],
+  columns: TableColumn<Row>[],
+  options?: { locale?: string | string[] },
+): (query: TableQuery) => TablePage<Row>;
+
+export function enhanceTable<Row>(table: HTMLTableElement, options: {
+  columns: TableColumn<Row>[];
+  rows?: Row[];
+  load?: (query: Required<TableQuery> & { signal: AbortSignal }) => TablePage<Row> | Promise<TablePage<Row>>;
+  controls?: {
+    search?: HTMLInputElement;
+    filters?: Record<string, HTMLSelectElement>;
+    pageSize?: HTMLSelectElement;
+    previous?: HTMLButtonElement;
+    next?: HTMLButtonElement;
+    retry?: HTMLButtonElement;
+    status?: HTMLElement;
+    selectAll?: HTMLInputElement;
+    clearSelection?: HTMLButtonElement;
+    selectionStatus?: HTMLElement;
+  };
+  pageSize?: number;
+  searchDelay?: number;
+  locale?: string | string[];
+  rowKey?: (row: Row) => string | number;
+  rowLabel?: (row: Row) => string;
+  messages?: {
+    empty?: string;
+    loading?: string;
+    error?: string;
+    range?: (first: number, last: number, total: number) => string;
+    selection?: (total: number) => string;
+  };
+}): {
+  refresh(): Promise<void> | void;
+  getSelectedKeys(): string[];
+  setRows(rows: Row[]): void;
+  destroy(): void;
+};

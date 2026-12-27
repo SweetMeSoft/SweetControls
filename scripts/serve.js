@@ -6,6 +6,7 @@ const assets = new Map([
   ["/", ["../examples/index.html", "text/html"]],
   ["/examples/demo.css", ["../examples/demo.css", "text/css"]],
   ["/examples/demo.js", ["../examples/demo.js", "text/javascript"]],
+  ["/examples/records.js", ["../examples/records.js", "text/javascript"]],
   ...Object.values(manifest.exports).map((entry) => {
     const source = typeof entry === "string" ? entry : entry.default;
     return [source.slice(1), [`.${source}`, source.endsWith(".css") ? "text/css" : "text/javascript"]];

@@ -37,6 +37,14 @@ Load `@sweetmesoft/sweetcontrols/combobox.css` and call `enhanceCombobox(select,
 
 The native select owns the form name, values, required validation, and reset behavior. The enhanced search uses arrow keys and Enter and closes with Escape. Matching ignores accents and renders at most 60 options by default. Override `limit`, `locale`, or `messages` when needed. Call `refresh()` after changing the native options or disabled state. A programmatic selection can be synchronized by dispatching `change` on the select. `destroy()` restores the original native control. [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 
+## Data tables
+
+Load `@sweetmesoft/sweetcontrols/table.css` and call `enhanceTable(table, options)` from `@sweetmesoft/sweetcontrols/table`. Use a semantic table with column headers and an accessible name. A button with `data-sc-sort="columnKey"` inside a header toggles its sort direction. Supply `columns` in display order and either `rows` for local data or an asynchronous `load(query)` for remote data. The returned page has `{ rows, total }`, where `total` is the count after filtering. Query pages are zero-based.
+
+Connect ordinary inputs and buttons through `controls` for search, exact-value column filters, page size, navigation, and optional checkbox selection. Selection uses stable keys and remains intact when changing pages or filters. `getSelectedKeys()` returns copies of the selected keys as strings. `setRows()` replaces local data, and `refresh()` retries the current query. The remote query includes an `AbortSignal`, and older responses are ignored. The playground demonstrates both local and simulated remote modes. [ARIA sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
+
+Only the current page has DOM rows. Local data caches its search index and reuses filtered and sorted results when changing pages. Call `destroy()` to remove listeners and cancel work when unmounting a bound table.
+
 ## Customize a theme
 
 Set `data-sc-theme` to `"system"`, `"light"`, or `"dark"` on the document or a section. System mode follows the operating system. Scoped themes and custom properties inherit through the DOM. SweetControls applies packaged styles in the `sweetcontrols` cascade layer.

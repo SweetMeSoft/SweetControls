@@ -18,6 +18,7 @@ test("the optional modules can be imported without browser globals", async () =>
   const { bindNumberPreview, bindPasswordToggle } = await import("@sweetmesoft/sweetcontrols/forms");
   const { bindFilePicker, uploadFiles } = await import("@sweetmesoft/sweetcontrols/files");
   const { enhanceTabs } = await import("@sweetmesoft/sweetcontrols/tabs");
+  const { createTableSource, enhanceTable } = await import("@sweetmesoft/sweetcontrols/table");
   const { showToast } = await import("@sweetmesoft/sweetcontrols/toast");
   const { bindTooltip } = await import("@sweetmesoft/sweetcontrols/tooltip");
   assert.equal(typeof confirmDialog, "function");
@@ -27,6 +28,8 @@ test("the optional modules can be imported without browser globals", async () =>
   assert.equal(typeof bindFilePicker, "function");
   assert.equal(typeof uploadFiles, "function");
   assert.equal(typeof enhanceTabs, "function");
+  assert.equal(typeof createTableSource, "function");
+  assert.equal(typeof enhanceTable, "function");
   assert.equal(typeof showToast, "function");
   assert.equal(typeof bindTooltip, "function");
 });
@@ -41,6 +44,8 @@ test("shipped browser assets stay within transfer budgets", async () => {
     [manifest.exports["./files"].default, 900, 1100],
     [manifest.exports["./dialog"].default, 450, 550],
     [manifest.exports["./tabs"].default, 1100, 1250],
+    [manifest.exports["./table.css"], 900, 1050],
+    [manifest.exports["./table"].default, 3700, 4300],
     [manifest.exports["./overlays.css"], 850, 1050],
     [manifest.exports["./toast"].default, 650, 775],
     [manifest.exports["./tooltip"].default, 575, 700],

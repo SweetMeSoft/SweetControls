@@ -15,6 +15,7 @@
     "./forms.css": "./src/forms.css",
     "./overlays.css": "./src/overlays.css",
     "./combobox.css": "./src/combobox.css",
+    "./table.css": "./src/table.css",
     "./combobox": {
       "types": "./src/combobox.d.ts",
       "default": "./src/combobox.js"
@@ -34,6 +35,10 @@
     "./tabs": {
       "types": "./src/tabs.d.ts",
       "default": "./src/tabs.js"
+    },
+    "./table": {
+      "types": "./src/table.d.ts",
+      "default": "./src/table.js"
     },
     "./toast": {
       "types": "./src/toast.d.ts",

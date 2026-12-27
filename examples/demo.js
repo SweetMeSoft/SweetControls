@@ -5,6 +5,7 @@ import { bindNumberPreview, bindPasswordToggle } from "../src/forms.js";
 import { enhanceTabs } from "../src/tabs.js";
 import { showToast } from "../src/toast.js";
 import { bindTooltip } from "../src/tooltip.js";
+import "./records.js";
 
 enhanceCombobox(document.querySelector("#storage-region"));
 enhanceCombobox(document.querySelector("#project-labels"));
