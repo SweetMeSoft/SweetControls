@@ -14,6 +14,11 @@
     "./styles.css": "./src/sweetcontrols.css",
     "./forms.css": "./src/forms.css",
     "./overlays.css": "./src/overlays.css",
+    "./combobox.css": "./src/combobox.css",
+    "./combobox": {
+      "types": "./src/combobox.d.ts",
+      "default": "./src/combobox.js"
+    },
     "./forms": {
       "types": "./src/forms.d.ts",
       "default": "./src/forms.js"

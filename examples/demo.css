@@ -117,6 +117,10 @@ fieldset {
   gap: 1rem 1.25rem;
 }
 
+.catalog-panel { margin-block-end: 1.25rem; }
+.catalog-panel > p { margin-block-end: 1.125rem; }
+.catalog-result { align-self: center; }
+
 @media (max-width: 48rem) {
   .examples { grid-template-columns: minmax(0, 1fr); }
 }

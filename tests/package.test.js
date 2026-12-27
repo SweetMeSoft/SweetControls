@@ -14,12 +14,14 @@ test("the published package has no runtime, optional, or peer dependencies", () 
 
 test("the optional modules can be imported without browser globals", async () => {
   const { confirmDialog } = await import("@sweetmesoft/sweetcontrols/dialog");
+  const { enhanceCombobox } = await import("@sweetmesoft/sweetcontrols/combobox");
   const { bindNumberPreview, bindPasswordToggle } = await import("@sweetmesoft/sweetcontrols/forms");
   const { bindFilePicker, uploadFiles } = await import("@sweetmesoft/sweetcontrols/files");
   const { enhanceTabs } = await import("@sweetmesoft/sweetcontrols/tabs");
   const { showToast } = await import("@sweetmesoft/sweetcontrols/toast");
   const { bindTooltip } = await import("@sweetmesoft/sweetcontrols/tooltip");
   assert.equal(typeof confirmDialog, "function");
+  assert.equal(typeof enhanceCombobox, "function");
   assert.equal(typeof bindNumberPreview, "function");
   assert.equal(typeof bindPasswordToggle, "function");
   assert.equal(typeof bindFilePicker, "function");
@@ -32,6 +34,8 @@ test("the optional modules can be imported without browser globals", async () =>
 test("shipped browser assets stay within transfer budgets", async () => {
   const assets = [
     [manifest.exports["./styles.css"], 1750, 2100],
+    [manifest.exports["./combobox.css"], 1050, 1200],
+    [manifest.exports["./combobox"].default, 3300, 3800],
     [manifest.exports["./forms.css"], 750, 900],
     [manifest.exports["./forms"].default, 375, 450],
     [manifest.exports["./files"].default, 900, 1100],

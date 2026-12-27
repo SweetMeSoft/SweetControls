@@ -31,6 +31,12 @@ Load `@sweetmesoft/sweetcontrols/forms.css` for switches, password groups, bread
 
 The optional `@sweetmesoft/sweetcontrols/forms` module exports `bindNumberPreview(input, output, { locale, format, signal })` and `bindPasswordToggle(input, button, { signal })`. The preview applies `Intl.NumberFormat` to a separate output, preserving the number input and the value submitted by the form. The password helper uses a regular button with `type="button"` and updates `aria-pressed`. Use native input types and attributes for colors, dates, and one-time codes. The playground shows the complete markup.
 
+## Searchable selection
+
+Load `@sweetmesoft/sweetcontrols/combobox.css` and call `enhanceCombobox(select, options)` from `@sweetmesoft/sweetcontrols/combobox`. Start with a labelled native select with an ID. Use `optgroup` for section headings, `multiple` for removable selections, and `data-search` on options for aliases such as product codes. Empty values are placeholders. Disabled options stay visible and cannot be chosen.
+
+The native select owns the form name, values, required validation, and reset behavior. The enhanced search uses arrow keys and Enter and closes with Escape. Matching ignores accents and renders at most 60 options by default. Override `limit`, `locale`, or `messages` when needed. Call `refresh()` after changing the native options or disabled state. A programmatic selection can be synchronized by dispatching `change` on the select. `destroy()` restores the original native control. [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
+
 ## Customize a theme
 
 Set `data-sc-theme` to `"system"`, `"light"`, or `"dark"` on the document or a section. System mode follows the operating system. Scoped themes and custom properties inherit through the DOM. SweetControls applies packaged styles in the `sweetcontrols` cascade layer.

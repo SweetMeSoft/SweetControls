@@ -1,0 +1,343 @@
+const instances = new WeakMap();
+
+function searchKey(text, locale) {
+  return text.normalize("NFD").replace(/\p{Mark}/gu, "").toLocaleLowerCase(locale);
+}
+
+export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = {}) {
+  if (instances.has(select)) return instances.get(select);
+  if (!select.id || !select.parentNode || !Number.isInteger(limit) || limit < 1) {
+    throw new TypeError("The combobox needs an attached select with a unique ID and a positive limit.");
+  }
+
+  const document = select.ownerDocument;
+  const lifetime = new AbortController();
+  const options = { signal: lifetime.signal };
+  const multiple = select.multiple;
+  const labels = [...select.labels].map((label) => [label, label.getAttribute("for")]);
+  const wasHidden = select.hidden;
+  const root = document.createElement("div");
+  root.className = "sc-combobox";
+
+  const control = document.createElement("div");
+  control.className = "sc-combobox-control";
+  const tags = document.createElement("div");
+  tags.className = "sc-combobox-tags";
+  tags.hidden = true;
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.id = `${select.id}-search`;
+  input.className = "sc-input sc-combobox-input";
+  input.autocomplete = "off";
+  input.placeholder = messages.placeholder ?? "Search options";
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-expanded", "false");
+
+  for (const attribute of ["aria-label", "aria-labelledby", "aria-describedby"]) {
+    if (select.hasAttribute(attribute)) input.setAttribute(attribute, select.getAttribute(attribute));
+  }
+
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "sc-combobox-clear";
+  clear.textContent = "×";
+  clear.setAttribute("aria-label", messages.clear ?? "Clear selection");
+  clear.hidden = true;
+  control.append(tags, input, clear);
+
+  const popup = document.createElement("div");
+  popup.className = "sc-combobox-popup";
+  popup.hidden = true;
+  const list = document.createElement("div");
+  list.id = `${select.id}-options`;
+  list.className = "sc-combobox-list";
+  list.setAttribute("role", "listbox");
+  list.setAttribute("aria-label", messages.suggestions ?? "Suggestions");
+  if (multiple) list.setAttribute("aria-multiselectable", "true");
+  input.setAttribute("aria-controls", list.id);
+
+  const feedback = document.createElement("p");
+  feedback.className = "sc-combobox-feedback";
+  feedback.setAttribute("role", "status");
+  popup.append(list, feedback);
+
+  const error = document.createElement("p");
+  error.id = `${select.id}-error`;
+  error.className = "sc-error sc-combobox-error";
+  error.hidden = true;
+  if (select.hasAttribute("aria-invalid")) {
+    input.setAttribute("aria-invalid", select.getAttribute("aria-invalid"));
+  }
+  const description = input.getAttribute("aria-describedby");
+  root.append(control, popup, error);
+
+  let items = [];
+  let visible = [];
+  let active = -1;
+  let query = "";
+  let edited = false;
+
+  function clearActive() {
+    visible[active]?.element.removeAttribute("data-active");
+    input.removeAttribute("aria-activedescendant");
+    active = -1;
+  }
+
+  function render() {
+    clearActive();
+    const needle = searchKey(query.trim(), locale);
+    const fragment = document.createDocumentFragment();
+    const groups = new Map();
+    let matches = 0;
+    visible = [];
+
+    for (const item of items) {
+      if (!item.search.includes(needle)) continue;
+      if (++matches > limit) continue;
+
+      let parent = fragment;
+      if (item.group) {
+        if (!groups.has(item.group)) {
+          const group = document.createElement("div");
+          group.setAttribute("role", "group");
+          group.setAttribute("aria-label", item.group.label);
+          const heading = document.createElement("div");
+          heading.className = "sc-combobox-group";
+          heading.setAttribute("aria-hidden", "true");
+          heading.textContent = item.group.label;
+          group.append(heading);
+          fragment.append(group);
+          groups.set(item.group, group);
+        }
+        parent = groups.get(item.group);
+      }
+
+      const element = document.createElement("div");
+      element.id = `${list.id}-${item.index}`;
+      element.className = "sc-combobox-option";
+      element.dataset.index = visible.length;
+      element.setAttribute("role", "option");
+      element.setAttribute("aria-selected", String(item.option.selected));
+      if (item.disabled) element.setAttribute("aria-disabled", "true");
+      element.textContent = item.option.label;
+      parent.append(element);
+      visible.push({ ...item, element });
+    }
+
+    list.replaceChildren(fragment);
+    list.hidden = !visible.length;
+    list.scrollTop = 0;
+    feedback.textContent = !matches
+      ? (messages.empty ?? "No matching options.")
+      : matches > limit
+        ? (messages.limited?.(limit, matches) ?? `Showing ${limit} of ${matches}. Refine your search for more.`)
+        : (messages.results?.(matches) ?? `${matches} ${matches === 1 ? "option" : "options"}`);
+  }
+
+  function showError(invalid = !select.validity.valid) {
+    error.hidden = !invalid;
+    error.textContent = invalid ? select.validationMessage : "";
+    if (invalid) {
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", [description, error.id].filter(Boolean).join(" "));
+    } else {
+      input.removeAttribute("aria-invalid");
+      if (description) input.setAttribute("aria-describedby", description);
+      else input.removeAttribute("aria-describedby");
+    }
+  }
+
+  function sync() {
+    const selected = [...select.selectedOptions].filter((option) => option.value !== "");
+    clear.hidden = !selected.length;
+    clear.disabled = input.disabled;
+    if (!multiple && !edited) input.value = selected[0]?.label ?? "";
+    if (multiple) {
+      const fragment = document.createDocumentFragment();
+      for (const option of selected) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "sc-combobox-chip";
+        chip.disabled = input.disabled || option.disabled || Boolean(option.closest("optgroup")?.disabled);
+        chip.dataset.remove = option.index;
+        chip.textContent = `${option.label} ×`;
+        chip.setAttribute("aria-label", messages.remove?.(option.label) ?? `Remove ${option.label}`);
+        fragment.append(chip);
+      }
+      tags.replaceChildren(fragment);
+      tags.hidden = !selected.length;
+    }
+    if (!error.hidden) showError();
+    for (const { element, option } of visible) {
+      element.setAttribute("aria-selected", String(option.selected));
+    }
+  }
+
+  function close() {
+    popup.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    clearActive();
+    query = "";
+    edited = false;
+    if (multiple) input.value = "";
+    else input.value = select.value ? select.selectedOptions[0]?.label ?? "" : "";
+  }
+
+  function open() {
+    popup.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    render();
+  }
+
+  function move(direction) {
+    if (popup.hidden) open();
+    const start = active < 0 ? (direction > 0 ? 0 : visible.length - 1) : active + direction;
+    for (let index = start; index >= 0 && index < visible.length; index += direction) {
+      if (visible[index].disabled) continue;
+      clearActive();
+      active = index;
+      const element = visible[index].element;
+      element.dataset.active = "";
+      input.setAttribute("aria-activedescendant", element.id);
+      const bounds = list.getBoundingClientRect();
+      const itemBounds = element.getBoundingClientRect();
+      if (itemBounds.top < bounds.top) list.scrollTop += itemBounds.top - bounds.top;
+      else if (itemBounds.bottom > bounds.bottom) list.scrollTop += itemBounds.bottom - bounds.bottom;
+      break;
+    }
+  }
+
+  function publish() {
+    select.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function choose(item) {
+    if (!item || item.disabled) return;
+    if (multiple) item.option.selected = !item.option.selected;
+    else {
+      select.selectedIndex = item.index;
+      close();
+    }
+    publish();
+    if (multiple) input.focus({ preventScroll: true });
+  }
+
+  function refresh() {
+    items = [...select.options].flatMap((option, index) => {
+      const group = option.closest("optgroup");
+      if (option.value === "" || option.hidden || group?.hidden) return [];
+      return [{
+        option, index, group,
+        disabled: option.disabled || Boolean(group?.disabled),
+        search: searchKey(`${option.label} ${group?.label ?? ""} ${option.dataset.search ?? ""}`, locale),
+      }];
+    });
+    input.disabled = select.matches(":disabled");
+    input.setAttribute("aria-required", String(select.required));
+    if (input.disabled) close();
+    sync();
+    if (!popup.hidden) render();
+  }
+
+  input.addEventListener("focus", () => {
+    if (!multiple && !edited) input.select();
+  }, options);
+
+  input.addEventListener("click", () => {
+    if (popup.hidden) {
+      if (!multiple) input.select();
+      open();
+    }
+  }, options);
+
+  function search() {
+    query = input.value;
+    edited = true;
+    open();
+  }
+
+  input.addEventListener("input", (event) => {
+    if (!event.isComposing) search();
+  }, options);
+  input.addEventListener("compositionend", search, options);
+
+  input.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      move(event.key === "ArrowDown" ? 1 : -1);
+    } else if (event.key === "Enter" && !popup.hidden) {
+      event.preventDefault();
+      choose(visible[active]);
+    } else if (event.key === "Escape" && !popup.hidden) {
+      event.preventDefault();
+      close();
+    }
+  }, options);
+
+  root.addEventListener("focusout", (event) => {
+    if (!root.contains(event.relatedTarget)) close();
+  }, options);
+
+  list.addEventListener("mousedown", (event) => event.preventDefault(), options);
+  list.addEventListener("click", (event) => {
+    const item = event.target.closest(".sc-combobox-option");
+    if (item) choose(visible[Number(item.dataset.index)]);
+  }, options);
+
+  clear.addEventListener("click", () => {
+    if (multiple) select.selectedIndex = -1;
+    else select.value = "";
+    close();
+    publish();
+    input.focus();
+  }, options);
+
+  tags.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-remove]");
+    if (!chip) return;
+    select.options[chip.dataset.remove].selected = false;
+    input.focus({ preventScroll: true });
+    publish();
+  }, options);
+
+  select.addEventListener("change", sync, options);
+  select.addEventListener("invalid", (event) => {
+    event.preventDefault();
+    showError();
+    const firstInvalid = select.form?.querySelector("input:invalid, select:invalid, textarea:invalid");
+    if (!firstInvalid || firstInvalid === select) input.focus();
+  }, options);
+  select.form?.addEventListener("reset", () => {
+    setTimeout(() => {
+      if (lifetime.signal.aborted) return;
+      close();
+      if (!error.hidden) showError(false);
+      sync();
+    });
+  }, options);
+
+  select.after(root);
+  select.hidden = true;
+  for (const [label] of labels) label.htmlFor = input.id;
+  refresh();
+
+  const instance = {
+    refresh,
+    destroy() {
+      lifetime.abort();
+      instances.delete(select);
+      select.hidden = wasHidden;
+      for (const [label, previous] of labels) {
+        if (previous === null) label.removeAttribute("for");
+        else label.htmlFor = previous;
+      }
+      root.remove();
+    },
+  };
+  instances.set(select, instance);
+  return instance;
+}

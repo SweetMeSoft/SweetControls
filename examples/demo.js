@@ -1,9 +1,23 @@
 import { confirmDialog } from "../src/dialog.js";
+import { enhanceCombobox } from "../src/combobox.js";
 import { bindFilePicker, uploadFiles } from "../src/files.js";
 import { bindNumberPreview, bindPasswordToggle } from "../src/forms.js";
 import { enhanceTabs } from "../src/tabs.js";
 import { showToast } from "../src/toast.js";
 import { bindTooltip } from "../src/tooltip.js";
+
+enhanceCombobox(document.querySelector("#storage-region"));
+enhanceCombobox(document.querySelector("#project-labels"));
+
+const catalog = document.querySelector("#catalog-form");
+const catalogResult = document.querySelector("#catalog-result");
+catalog.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(catalog);
+  const labels = data.getAll("labels");
+  catalogResult.textContent = `Region: ${data.get("region")}. Labels: ${labels.join(", ") || "none"}.`;
+});
+catalog.addEventListener("reset", () => { catalogResult.textContent = ""; });
 
 enhanceTabs(document.querySelector("#feedback-tabs"));
 bindNumberPreview(document.querySelector("#sample-price"), document.querySelector("#price-preview"), {
