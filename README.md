@@ -1,0 +1,65 @@
+# SweetControls
+
+SweetControls is a lightweight library of native web controls by SweetMeSoft. It ships plain CSS and optional JavaScript modules with zero runtime dependencies. Use the same files from a static page or a framework application.
+
+Available controls include buttons, text fields, textareas, native selects, input groups, checkboxes, radios, ranges, progress bars, disclosure panels, badges, inline messages, and dialogs. See the [project plan](PROJECT_PLAN.md) for the wider catalog.
+
+## Use the stylesheet
+
+Import `@sweetmesoft/sweetcontrols/styles.css` from an installed package, or serve `src/sweetcontrols.css` as a static stylesheet. Apply classes to the original HTML elements, preserving their form attributes and events.
+
+```html
+<link rel="stylesheet" href="/src/sweetcontrols.css">
+
+<form data-sc-theme="system">
+  <div class="sc-field">
+    <label class="sc-label" for="name">Display name</label>
+    <input class="sc-input" id="name" name="name" required aria-describedby="name-hint">
+    <p class="sc-hint" id="name-hint">Shown on notifications you send.</p>
+  </div>
+  <button class="sc-button" type="submit">Save settings</button>
+</form>
+```
+
+Use `data-variant="secondary"`, `"ghost"`, or `"danger"` to style a button. Use `aria-invalid="true"` and link an error message with `aria-describedby` when showing an application-supplied error. The browser still handles native validation. For a select, use `class="sc-select"`. For a checkbox or radio, apply `class="sc-choice"` to the input and `class="sc-check"` to the surrounding label.
+
+## Customize a theme
+
+Set `data-sc-theme` to `"system"`, `"light"`, or `"dark"` on the document or a section. System mode follows the operating system. Scoped themes and custom properties inherit through the DOM. SweetControls applies packaged styles in the `sweetcontrols` cascade layer.
+
+```css
+.account-area {
+  --sc-accent: light-dark(#4338ca, #a5b4fc);
+  --sc-on-accent: light-dark(#fff, #1e1b4b);
+  --sc-radius: 0.75rem;
+}
+```
+
+Override semantic tokens such as `--sc-surface`, `--sc-text`, and `--sc-focus`, or use per-control overrides such as `--sc-button-bg`, `--sc-input-border`, and `--sc-dialog-width`. Check contrast in both modes when overriding the default colors. The shipped paired palettes use the broadly supported [CSS light-dark() function](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark).
+
+## Open a confirmation dialog
+
+Style a native `<dialog>` with `sc-dialog`. Give it an accessible name and keep any dialog form outside other forms. Use `<form method="dialog">` with submit buttons whose values are `cancel` and `confirm`. Put `autofocus` on the cancel button for destructive actions.
+
+The optional `confirmDialog(dialog, { signal })` helper is exported from `@sweetmesoft/sweetcontrols/dialog`. It resolves to `true` only for the `confirm` result. Escape, other return values, and an abort signal resolve to `false`. The dialog must be connected and closed, and rejects overlapping calls. Abort the signal when a view that owns an open dialog is unmounted.
+
+## Run locally
+
+```sh
+npm ci
+npm run demo
+```
+
+The demo runs at [http://127.0.0.1:4173](http://127.0.0.1:4173).
+
+```sh
+npm test
+npx playwright install --only-shell chromium firefox webkit
+npm run test:browser
+```
+
+The package test checks runtime dependencies, server-safe imports, and per-file Brotli and gzip budgets. The browser suite covers form behavior, themes, dialog interactions, a narrow layout, and automated accessibility checks. Playwright and axe are development dependencies.
+
+## License
+
+[MIT](LICENSE). Copyright SweetMeSoft.

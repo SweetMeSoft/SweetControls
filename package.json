@@ -1,0 +1,29 @@
+{
+  "name": "@sweetmesoft/sweetcontrols",
+  "version": "0.1.0",
+  "description": "Lightweight, framework-independent controls for the web.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SweetMeSoft",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SweetMeSoft/SweetControls.git"
+  },
+  "files": ["src"],
+  "exports": {
+    "./styles.css": "./src/sweetcontrols.css",
+    "./dialog": {
+      "types": "./src/dialog.d.ts",
+      "default": "./src/dialog.js"
+    }
+  },
+  "scripts": {
+    "demo": "node scripts/serve.js",
+    "test": "node --test tests/package.test.js",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}

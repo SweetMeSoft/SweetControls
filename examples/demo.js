@@ -1,0 +1,41 @@
+import { confirmDialog } from "../src/dialog.js";
+
+const theme = document.querySelector("#theme");
+theme.addEventListener("change", () => {
+  document.documentElement.dataset.scTheme = theme.value;
+});
+
+const form = document.querySelector("#settings");
+const status = document.querySelector("#form-status");
+const displayName = document.querySelector("#display-name");
+const nameError = document.querySelector("#name-error");
+const restoreDialog = document.querySelector("#restore-dialog");
+
+function showNameError(invalid) {
+  nameError.hidden = !invalid;
+  if (invalid) {
+    displayName.setAttribute("aria-invalid", "true");
+  } else {
+    displayName.removeAttribute("aria-invalid");
+  }
+  displayName.setAttribute("aria-describedby", invalid ? "name-hint name-error" : "name-hint");
+}
+
+displayName.addEventListener("invalid", () => showNameError(true));
+displayName.addEventListener("input", () => {
+  if (displayName.validity.valid) showNameError(false);
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const { displayName: name, frequency } = Object.fromEntries(new FormData(form));
+  status.textContent = `Settings saved for ${name}. Frequency set to ${frequency.toLowerCase()}.`;
+});
+
+document.querySelector("#restore-button").addEventListener("click", async () => {
+  if (await confirmDialog(restoreDialog)) {
+    form.reset();
+    showNameError(false);
+    status.textContent = "Default settings restored.";
+  }
+});

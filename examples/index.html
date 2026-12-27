@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-sc-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SweetControls</title>
+  <link rel="stylesheet" href="/src/sweetcontrols.css">
+  <link rel="stylesheet" href="/examples/demo.css">
+  <script type="module" src="/examples/demo.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">SweetControls</a>
+      <div class="theme-picker">
+        <label class="sc-label" for="theme">Theme</label>
+        <select class="sc-select" id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Native web controls</h1>
+      <p>Try a SweetControls form, preview its states, and switch themes.</p>
+    </div>
+
+    <div class="examples">
+      <section class="panel" aria-labelledby="settings-title">
+        <h2 id="settings-title">Notification settings</h2>
+
+        <form id="settings">
+          <div class="sc-field">
+            <label class="sc-label" for="display-name">Display name</label>
+            <input class="sc-input" id="display-name" name="displayName"
+              autocomplete="nickname" value="Alex Morgan" required aria-describedby="name-hint">
+            <p class="sc-hint" id="name-hint">Shown on notifications you send.</p>
+            <p class="sc-error" id="name-error" hidden>Enter a display name.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="sc-field">
+              <label class="sc-label" for="frequency">Frequency</label>
+              <select class="sc-select" id="frequency" name="frequency">
+                <option>Daily</option>
+                <option selected>Weekly</option>
+                <option>Monthly</option>
+              </select>
+            </div>
+            <div class="sc-field">
+              <label class="sc-label" for="reply-to">Reply-to email</label>
+              <input class="sc-input" type="email" id="reply-to" name="replyTo"
+                autocomplete="email" placeholder="name@example.com">
+            </div>
+          </div>
+
+          <div class="sc-field">
+            <label class="sc-label" for="signature">Signature</label>
+            <textarea class="sc-input" id="signature" name="signature"
+              rows="3" placeholder="Optional"></textarea>
+          </div>
+
+          <div class="sc-field">
+            <label class="sc-label" for="dashboard-url">Dashboard address</label>
+            <div class="sc-group">
+              <span class="sc-group-addon" id="url-scheme">https://</span>
+              <input class="sc-input" id="dashboard-url" name="dashboard"
+                placeholder="example.com" aria-describedby="url-scheme">
+            </div>
+          </div>
+
+          <fieldset>
+            <legend class="sc-label">Delivery channel</legend>
+            <div class="choices">
+              <label class="sc-check">
+                <input class="sc-choice" type="radio" name="channel" value="email" checked>
+                Email
+              </label>
+              <label class="sc-check">
+                <input class="sc-choice" type="radio" name="channel" value="web">
+                Web
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="sc-check">
+            <input class="sc-choice" type="checkbox" checked name="summaries" value="yes">
+            Include a summary
+          </label>
+
+          <div class="actions">
+            <button class="sc-button" type="submit">Save settings</button>
+            <button class="sc-button" id="restore-button" data-variant="ghost" type="button">
+              Restore defaults
+            </button>
+          </div>
+        </form>
+        <p id="form-status" class="sc-hint" role="status"></p>
+
+        <dialog class="sc-dialog" id="restore-dialog" aria-labelledby="restore-title"
+          aria-describedby="restore-description">
+          <h2 id="restore-title">Restore defaults?</h2>
+          <p id="restore-description">This clears your changes to these settings.</p>
+          <form class="sc-dialog-actions" method="dialog">
+            <button class="sc-button" data-variant="secondary" value="cancel" autofocus>
+              Cancel
+            </button>
+            <button class="sc-button" data-variant="danger" value="confirm">
+              Restore defaults
+            </button>
+          </form>
+        </dialog>
+      </section>
+
+      <aside class="side">
+        <section class="panel" aria-labelledby="feedback-title">
+          <h2 id="feedback-title">Feedback</h2>
+          <div class="badges">
+            <span class="sc-badge" data-tone="success">Verified</span>
+            <span class="sc-badge" data-tone="warning">Pending</span>
+            <span class="sc-badge">Draft</span>
+          </div>
+          <p class="sc-message" data-tone="warning">Check notification settings before going live.</p>
+          <div class="sc-field">
+            <label class="sc-label" for="setup-progress">Setup progress</label>
+            <progress class="sc-progress" id="setup-progress" value="75" max="100">75%</progress>
+          </div>
+          <details class="sc-disclosure">
+            <summary>What gets sent?</summary>
+            <p>Updates follow your schedule and use the delivery channel you choose.</p>
+          </details>
+        </section>
+        <section class="panel brand-preview" data-sc-theme="dark" aria-labelledby="brand-title">
+          <h2 id="brand-title">Scoped theme</h2>
+          <p>This section has its own colors and stays dark when the page theme changes.</p>
+          <a class="sc-button" href="https://github.com/SweetMeSoft/SweetControls">View source</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

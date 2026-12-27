@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { brotliCompressSync, gzipSync } from "node:zlib";
+
+const root = new URL("../", import.meta.url);
+const manifest = JSON.parse(await readFile(new URL("package.json", root), "utf8"));
+
+test("the published package has no runtime, optional, or peer dependencies", () => {
+  for (const field of ["dependencies", "optionalDependencies", "peerDependencies"]) {
+    assert.deepEqual(manifest[field] ?? {}, {});
+  }
+});
+
+test("the exported dialog can be imported without browser globals", async () => {
+  const { confirmDialog } = await import("@sweetmesoft/sweetcontrols/dialog");
+  assert.equal(typeof confirmDialog, "function");
+});
+
+test("shipped browser assets stay within transfer budgets", async () => {
+  const assets = [
+    [manifest.exports["./styles.css"], 1750, 2100],
+    [manifest.exports["./dialog"].default, 450, 550],
+  ];
+
+  for (const [path, brotliLimit, gzipLimit] of assets) {
+    const contents = await readFile(new URL(path, root));
+    const brotli = brotliCompressSync(contents).length;
+    const gzip = gzipSync(contents, { level: 9 }).length;
+    assert.ok(brotli <= brotliLimit, `${path}: ${brotli} bytes Brotli exceeds ${brotliLimit}`);
+    assert.ok(gzip <= gzipLimit, `${path}: ${gzip} bytes gzip exceeds ${gzipLimit}`);
+    console.log(`${path}: ${brotli} bytes Brotli, ${gzip} bytes gzip`);
+  }
+});
