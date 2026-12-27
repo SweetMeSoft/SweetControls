@@ -407,7 +407,7 @@
     <div class="view" id="dates" data-view>
       <div class="intro">
         <h1>Dates</h1>
-        <p>A calendar on top of the native date input.</p>
+        <p>A calendar for single dates, ranges, date and time, and months, on top of native inputs.</p>
       </div>
     <section class="panel playground-section" aria-labelledby="dates-title">
       <h2 id="dates-title">Date picker</h2>
@@ -421,6 +421,24 @@
           <label class="sc-label" for="start-date">Fecha de inicio</label>
           <div class="sc-date"><input class="sc-input" id="start-date" name="start" type="date"></div>
           <p class="sc-hint">Calendar localized in Spanish.</p>
+        </div>
+        <div class="sc-field">
+          <span class="sc-label" id="stay-label">Stay</span>
+          <div class="sc-date-range" role="group" aria-labelledby="stay-label">
+            <div class="sc-date"><input class="sc-input" id="stay-start" name="check-in" type="date" aria-label="Check-in" value="2026-03-10"></div>
+            <div class="sc-date"><input class="sc-input" id="stay-end" name="check-out" type="date" aria-label="Check-out" value="2026-03-14"></div>
+          </div>
+          <p class="sc-hint">Two native inputs share one calendar.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="pickup-time">Pickup time</label>
+          <div class="sc-date"><input class="sc-input" id="pickup-time" name="pickup" type="datetime-local" value="2026-03-18T14:30"></div>
+          <p class="sc-hint">Date and time in one value.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="billing-month">Billing month</label>
+          <div class="sc-date"><input class="sc-input" id="billing-month" name="period" type="month" min="2025-06" value="2026-03"></div>
+          <p class="sc-hint">Whole months for reports and statements.</p>
         </div>
       </div>
     </section>

@@ -129,6 +129,10 @@ When there is no markup to reuse, `confirmAction({ title, message, confirmLabel,
 
 Wrap a native `input[type="date"]` in an `sc-date` element, load `@sweetmesoft/sweetcontrols/datepicker.css`, and call `enhanceDatePicker(input, options)` from `@sweetmesoft/sweetcontrols/datepicker`. It adds a calendar button and popover. The native input keeps typing, `min`, `max`, validation, reset, and a `YYYY-MM-DD` value with no time zone shift. Touch devices keep their system picker.
 
+The same function accepts `type="datetime-local"`, which adds a time field and keeps the panel open until Done, and `type="month"`, which shows months instead of days. `defaultTime` sets the time used when a day is chosen first.
+
+For a range, put two date inputs in their own `sc-date` elements inside an `sc-date-range` group and call `enhanceDateRange(start, end, options)`. Both buttons open one calendar. Values are written when both ends are chosen, and a typed end date before the start fails native validation.
+
 Set `locale`, `firstDay` (1 for Monday to 7 for Sunday), `isDisabled(date)`, or `messages` as needed. `isDisabled` guides the calendar only, so validate typed dates separately. Arrow keys move by day and week, Page Up and Page Down by month, and Shift adds a year. `destroy()` or an aborted `signal` leaves the native input in place.
 
 ## Action menus

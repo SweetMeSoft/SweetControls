@@ -77,7 +77,7 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 | Tag, Badge, Chip, Avatar | 127 | 5 | `sc-badge`, `sc-count`, `sc-chip`, `sc-avatar` | Ready |
 | Card, Divider, Toolbar, Skeleton, ProgressSpinner | 135 | 3 | `display.css` | Ready |
 | DynamicDialog | 64 | 3 | Native dialog hosted by the application | Pending |
-| DatePicker | 36 | 6 | `enhanceDatePicker` | Single dates. Missing ranges, multiple dates, month view, time |
+| DatePicker | 36 | 6 | `enhanceDatePicker`, `enhanceDateRange` | Dates, ranges, date and time, months. Missing multiple dates |
 | Checkbox, ToggleSwitch, RadioButton, SelectButton | 80 | 4 | `sc-choice`, `sc-switch`, `sc-segmented` | Ready |
 | MultiSelect, AutoComplete | 32 | 5 | `enhanceCombobox` | Local options. Missing remote suggestions and select all |
 | InputNumber | 28 | 8 | `bindNumberPreview` | Missing in-place currency and grouping |

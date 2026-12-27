@@ -1,5 +1,5 @@
 import { confirmAction, confirmDialog } from "../src/dialog.js";
-import { enhanceDatePicker } from "../src/datepicker.js";
+import { enhanceDatePicker, enhanceDateRange } from "../src/datepicker.js";
 import { bindMenu } from "../src/menu.js";
 import { enhanceCombobox } from "../src/combobox.js";
 import { enhanceNumberInput } from "../src/number.js";
@@ -184,6 +184,9 @@ showView();
 
 for (const selector of ["#float-warehouse", "#float-cities"]) enhanceCombobox(document.querySelector(selector));
 enhanceDatePicker(document.querySelector("#float-date"));
+enhanceDateRange(document.querySelector("#stay-start"), document.querySelector("#stay-end"));
+enhanceDatePicker(document.querySelector("#pickup-time"));
+enhanceDatePicker(document.querySelector("#billing-month"));
 document.querySelector("#float-demo").addEventListener("submit", (event) => event.preventDefault());
 document.querySelector("#float-variant").addEventListener("change", (event) => {
   for (const field of document.querySelectorAll("#float-demo .sc-float")) field.dataset.variant = event.target.value;

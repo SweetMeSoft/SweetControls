@@ -181,6 +181,17 @@ applyPalette(document.documentElement, { accent: "#7c3aed", danger: "#be123c" })
     locale: "es-CO",
     isDisabled: (date) => [0, 6].includes(new Date(date).getUTCDay()),
   });
+</script>
+
+<!-- type="datetime-local" and type="month" work the same way. A range uses two inputs: -->
+<div class="sc-date-range" role="group" aria-label="Stay">
+  <div class="sc-date"><input class="sc-input" id="from" name="from" type="date" aria-label="From"></div>
+  <div class="sc-date"><input class="sc-input" id="to" name="to" type="date" aria-label="To"></div>
+</div>
+
+<script type="module">
+  import { enhanceDateRange } from "@sweetmesoft/sweetcontrols/datepicker";
+  enhanceDateRange(document.querySelector("#from"), document.querySelector("#to"));
 </script>`,
 
   table: `import { downloadCSV, enhanceTable, enhanceTableFilter, toCSV } from "@sweetmesoft/sweetcontrols";
