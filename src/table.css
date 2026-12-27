@@ -36,6 +36,10 @@
 
   .sc-table tbody tr:last-child td { border-block-end: 0; }
   .sc-table tbody tr[data-selected] { background: color-mix(in srgb, var(--sc-accent) 10%, var(--sc-surface)); }
+  .sc-table thead th[aria-sort] { background: color-mix(in srgb, var(--sc-accent) 9%, var(--sc-surface)); }
+  @media (hover: hover) {
+    .sc-table tbody tr:not([data-selected]):hover { background: color-mix(in srgb, var(--sc-accent) 4%, var(--sc-surface)); }
+  }
   .sc-table .sc-table-choice { inline-size: 1%; white-space: nowrap; }
   .sc-table .sc-table-number { text-align: end; font-variant-numeric: tabular-nums; }
   .sc-table .sc-table-message { padding-block: 1.5rem; color: var(--sc-text-muted); text-align: center; }

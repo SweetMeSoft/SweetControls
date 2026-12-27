@@ -67,6 +67,10 @@ Load `@sweetmesoft/sweetcontrols/themes.css` to use the built-in `teal`, `cobalt
 
 Override semantic tokens such as `--sc-surface`, `--sc-text`, and `--sc-focus`, or use per-control overrides such as `--sc-button-bg`, `--sc-input-border`, and `--sc-dialog-width`. Check contrast in both modes when overriding the default colors. The shipped paired palettes use the broadly supported [CSS light-dark() function](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark).
 
+## Enable motion
+
+Load `@sweetmesoft/sweetcontrols/motion.css` after the control styles to enable press feedback, switch transitions, and animated dialogs, drawers, popovers, search lists, tooltips, and toasts. Dialogs and popovers animate out on browsers that can make the closing panel inert. Set `--sc-motion-fast`, `--sc-motion-panel`, or `--sc-motion-ease` to adjust timing. The stylesheet respects the system reduced-motion preference, and `data-sc-motion="off"` disables motion for a container. [CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+
 ## Open a confirmation dialog
 
 Style a native `<dialog>` with `sc-dialog`. Give it an accessible name and keep any dialog form outside other forms. Use `<form method="dialog">` with submit buttons whose values are `cancel` and `confirm`. Put `autofocus` on the cancel button for destructive actions.

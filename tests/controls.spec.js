@@ -28,7 +28,7 @@ test("native form validation and serialization work with styled controls", async
 test("the dialog restores defaults, returns keyboard focus, and cancels when reopened", async ({ page }) => {
   await page.goto("/");
   const name = page.getByLabel("Display name");
-  const restore = page.getByRole("button", { name: "Restore defaults" });
+  const restore = page.locator("#settings").getByRole("button", { name: "Restore defaults" });
   const dialog = page.getByRole("dialog");
   await name.fill("Jamie Jones");
   await restore.press("Enter");
@@ -36,6 +36,7 @@ test("the dialog restores defaults, returns keyboard focus, and cancels when reo
   await dialog.getByRole("button", { name: "Restore defaults" }).click();
   await expect(name).toHaveValue("Alex Morgan");
   await expect(restore).toBeFocused();
+  await expect(dialog).toHaveCount(0);
 
   await name.fill("Jamie Jones");
   await restore.press("Enter");

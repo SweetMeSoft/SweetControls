@@ -50,3 +50,33 @@ test("palettes work in both schemes, retain text contrast, and persist independe
   await expect(primary).toHaveCSS("background-color", palettes.cobalt[0]);
   await expect(page.locator("html")).toHaveAttribute("data-sc-palette", "copper");
 });
+
+test("drawers and switches animate and respect reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const drawer = page.locator("#sample-drawer");
+  const thumb = page.locator("#records-server + .sc-switch-track");
+
+  async function openDrawer() {
+    return drawer.evaluate(async (dialog) => {
+      dialog.showModal();
+      await new Promise(requestAnimationFrame);
+      return dialog.getAnimations().some((animation) => animation.effect.getTiming().duration > 0);
+    });
+  }
+
+  expect(await openDrawer()).toBe(true);
+  expect(await thumb.evaluate((track) => getComputedStyle(track, "::before").transitionDuration)).not.toBe("0s");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await openDrawer()).toBe(false);
+  expect(await thumb.evaluate((track) => getComputedStyle(track, "::before").transitionDuration)).toBe("0s");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await drawer.evaluate((element) => { element.dataset.scMotion = "off"; });
+  expect(await openDrawer()).toBe(false);
+});

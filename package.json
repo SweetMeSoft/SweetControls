@@ -13,6 +13,7 @@
   "exports": {
     "./styles.css": "./src/sweetcontrols.css",
     "./themes.css": "./src/themes.css",
+    "./motion.css": "./src/motion.css",
     "./forms.css": "./src/forms.css",
     "./overlays.css": "./src/overlays.css",
     "./combobox.css": "./src/combobox.css",

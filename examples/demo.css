@@ -9,8 +9,9 @@ body {
   position: sticky;
   inset-block-start: 0;
   z-index: 4;
-  border-block-end: 1px solid color-mix(in srgb, var(--sc-border), transparent 65%);
+  border-block-end: 1px solid color-mix(in srgb, var(--sc-accent) 23%, var(--sc-surface));
   background: var(--sc-surface);
+  box-shadow: var(--sc-shadow-control);
 }
 
 html { scroll-padding-block-start: 5.75rem; }
@@ -33,10 +34,22 @@ html { scroll-padding-block-start: 5.75rem; }
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   color: inherit;
   font-weight: 750;
   letter-spacing: -0.03em;
   text-decoration: none;
+}
+
+.brand::before {
+  content: "";
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  border: 0.2rem solid var(--sc-accent);
+  border-radius: 0.35rem;
+  rotate: 12deg;
 }
 
 .theme-picker .sc-select { inline-size: auto; }
@@ -50,7 +63,13 @@ html { scroll-padding-block-start: 5.75rem; }
 
 .page { padding-block: clamp(1.5rem, 5vw, 4rem); }
 
-.intro { margin-block-end: 1.75rem; }
+.intro {
+  margin-block-end: 1.75rem;
+  padding: clamp(1.125rem, 4vw, 3rem);
+  border: 1px solid color-mix(in srgb, var(--sc-accent) 26%, var(--sc-surface));
+  border-radius: calc(var(--sc-radius) * 2);
+  background: linear-gradient(120deg, var(--sc-surface) 35%, color-mix(in srgb, var(--sc-accent) 11%, var(--sc-surface)));
+}
 
 .intro h1 {
   margin: 0;
@@ -63,6 +82,7 @@ html { scroll-padding-block-start: 5.75rem; }
 .intro p, .brand-preview p, #restore-description { color: var(--sc-text-muted); }
 .intro p { margin-block: 0.75rem 0; }
 .intro nav { margin-block-start: 1rem; }
+.intro nav a { border: 1px solid color-mix(in srgb, var(--sc-accent) 28%, var(--sc-surface)); }
 
 .examples {
   display: grid;
@@ -78,9 +98,10 @@ html { scroll-padding-block-start: 5.75rem; }
 .panel {
   padding: clamp(1rem, 3vw, 1.75rem);
   border: 1px solid color-mix(in srgb, var(--sc-border), transparent 60%);
-  border-radius: 0.875rem;
+  border-radius: calc(var(--sc-radius) * 1.5);
   background: var(--sc-surface);
   color: var(--sc-text);
+  box-shadow: var(--sc-shadow-control);
 }
 
 h2 {

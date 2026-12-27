@@ -1,7 +1,7 @@
 @layer sweetcontrols {
   :root {
     --sc-font: system-ui, sans-serif;
-    --sc-radius: 0.5rem;
+    --sc-radius: 0.625rem;
     --sc-space: 0.5rem;
     --sc-control-height: 2.75rem;
     --sc-surface: light-dark(#ffffff, #111827);
@@ -14,6 +14,8 @@
     --sc-focus: light-dark(#1d4ed8, #93c5fd);
     --sc-danger: light-dark(#b91c1c, #fca5a5);
     --sc-on-danger: light-dark(#ffffff, #450a0a);
+    --sc-shadow-control: 0 1px 2px rgb(15 23 42 / 12%);
+    --sc-shadow-popup: 0 12px 36px rgb(15 23 42 / 23%);
     --sc-success: light-dark(#166534, #86efac);
     --sc-warning: light-dark(#92400e, #fde68a);
     --sc-info: light-dark(#1e40af, #bfdbfe);
@@ -38,7 +40,9 @@
   .sc-button {
     --_sc-button-bg: var(--sc-accent);
     --_sc-button-fg: var(--sc-on-accent);
-    --_sc-button-border: transparent;
+    --_sc-button-fill: var(--sc-button-bg, var(--_sc-button-bg));
+    --_sc-button-blend: light-dark(#000000, #ffffff);
+    --_sc-button-border: color-mix(in srgb, var(--_sc-button-fill), var(--_sc-button-blend) 14%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -48,8 +52,9 @@
     padding: 0.5em 1em;
     border: 1px solid var(--sc-button-border, var(--_sc-button-border));
     border-radius: var(--sc-radius);
-    background-color: var(--sc-button-bg, var(--_sc-button-bg));
+    background-color: var(--_sc-button-fill);
     color: var(--sc-button-fg, var(--_sc-button-fg));
+    box-shadow: var(--sc-shadow-control);
     cursor: pointer;
     font-size: inherit;
     font-weight: 650;
@@ -62,12 +67,16 @@
   .sc-button[data-variant="secondary"] {
     --_sc-button-bg: var(--sc-surface);
     --_sc-button-fg: var(--sc-text);
+    --_sc-button-blend: var(--sc-accent);
     --_sc-button-border: var(--sc-border);
   }
 
   .sc-button[data-variant="ghost"] {
     --_sc-button-bg: transparent;
     --_sc-button-fg: var(--sc-text);
+    --_sc-button-blend: var(--sc-accent);
+    --_sc-button-border: transparent;
+    box-shadow: none;
   }
 
   .sc-button[data-variant="danger"] {
@@ -77,12 +86,12 @@
 
   @media (hover: hover) {
     .sc-button:hover:not(:disabled) {
-      background-color: color-mix(in srgb, var(--sc-button-bg, var(--_sc-button-bg)), currentColor 9%);
+      background-color: color-mix(in srgb, var(--_sc-button-fill), var(--_sc-button-blend) 10%);
     }
   }
 
   .sc-button:active:not(:disabled) {
-    background-color: color-mix(in srgb, var(--sc-button-bg, var(--_sc-button-bg)), currentColor 16%);
+    background-color: color-mix(in srgb, var(--_sc-button-fill), var(--_sc-button-blend) 17%);
   }
 
   .sc-button:disabled {
@@ -90,6 +99,7 @@
     background-color: var(--sc-surface-raised);
     color: var(--sc-text-muted);
     border-color: var(--sc-border);
+    box-shadow: none;
   }
 
   .sc-field {
@@ -119,12 +129,36 @@
     border-radius: var(--sc-radius);
     background-color: var(--sc-input-bg, var(--sc-surface));
     color: var(--sc-input-fg, var(--sc-text));
+    box-shadow: var(--sc-shadow-control);
     font-size: inherit;
     line-height: 1.4;
   }
 
   .sc-input::placeholder { color: var(--sc-text-muted); }
   textarea.sc-input { resize: vertical; }
+
+  .sc-select:where(:not([multiple], [size])) {
+    appearance: none;
+    padding-inline-end: 2rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--sc-text-muted) 50%),
+      linear-gradient(135deg, var(--sc-text-muted) 50%, transparent 50%);
+    background-position: right 0.96em center, right 0.65em center;
+    background-size: 0.32em 0.32em;
+    background-repeat: no-repeat;
+  }
+
+  .sc-select:where(:dir(rtl):not([multiple], [size])) {
+    background-position: left 0.65em center, left 0.96em center;
+  }
+
+  @media (forced-colors: active) {
+    .sc-select:where(:not([multiple], [size])) { appearance: auto; background-image: none; padding-inline-end: 0.75em; }
+  }
+
+  :where(.sc-input, .sc-select):where(:focus-visible) {
+    border-color: var(--sc-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-focus) 15%, transparent);
+  }
 
   :where(.sc-input, .sc-select):disabled,
   .sc-input[readonly] {
@@ -140,8 +174,25 @@
     accent-color: var(--sc-accent);
   }
 
-  .sc-choice { inline-size: 1.125em; block-size: 1.125em; }
+  .sc-choice { inline-size: 1.1875em; block-size: 1.1875em; }
   :where(.sc-range, .sc-progress) { inline-size: 100%; }
+
+  .sc-progress[value] {
+    appearance: none;
+    block-size: 0.625rem;
+    border: 0;
+    border-radius: 1rem;
+    background-color: var(--sc-surface-raised);
+    overflow: hidden;
+  }
+
+  .sc-progress[value]::-webkit-progress-bar { background: var(--sc-surface-raised); }
+  .sc-progress[value]::-webkit-progress-value { background: var(--sc-accent); border-radius: 1rem; }
+  .sc-progress[value]::-moz-progress-bar { background: var(--sc-accent); border-radius: 1rem; }
+
+  @media (forced-colors: active) {
+    .sc-progress[value] { appearance: auto; }
+  }
 
   .sc-check {
     display: inline-flex;
@@ -190,7 +241,10 @@
   :where(.sc-badge, .sc-message)[data-tone="warning"] { --_sc-tone: var(--sc-warning); }
   :where(.sc-badge, .sc-message)[data-tone="danger"] { --_sc-tone: var(--sc-danger); }
 
-  .sc-message { border-inline-start: 0.25rem solid var(--_sc-tone); }
+  .sc-message {
+    border-inline-start: 0.25rem solid var(--_sc-tone);
+    background: color-mix(in srgb, var(--_sc-tone) 6%, var(--sc-surface));
+  }
 
   .sc-badge {
     display: inline-block;
@@ -205,22 +259,26 @@
   }
 
   .sc-disclosure > summary { cursor: pointer; font-weight: 650; }
+  .sc-disclosure[open] > summary { color: var(--sc-accent); }
 
   .sc-tab-list {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sc-space);
     margin-block-end: 1rem;
-    border-block-end: 1px solid var(--sc-border);
+    padding: 0.25rem;
+    border-radius: var(--sc-radius);
+    background: var(--sc-surface-raised);
   }
 
   .sc-tab {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    min-block-size: var(--sc-control-height);
+    min-block-size: calc(var(--sc-control-height) - 0.5rem);
     padding-inline: 0.625em;
-    border-block-end: 2px solid transparent;
+    border: 1px solid transparent;
+    border-radius: calc(var(--sc-radius) - 0.125rem);
     color: var(--sc-text);
     font-family: var(--sc-font);
   }
@@ -228,8 +286,10 @@
   .sc-tab[role="tab"] { text-decoration: none; }
 
   .sc-tab[aria-selected="true"] {
-    border-block-end-color: currentColor;
+    border-color: color-mix(in srgb, currentColor 45%, transparent);
+    background: var(--sc-surface);
     color: var(--sc-accent);
+    box-shadow: var(--sc-shadow-control);
   }
 
   .sc-dialog {
@@ -241,6 +301,7 @@
     border-radius: calc(var(--sc-radius) * 2);
     background-color: var(--sc-surface);
     color: var(--sc-text);
+    box-shadow: var(--sc-shadow-popup);
   }
 
   .sc-dialog::backdrop {

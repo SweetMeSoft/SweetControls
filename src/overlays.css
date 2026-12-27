@@ -9,6 +9,7 @@
     background: var(--sc-surface);
     color: var(--sc-text);
     font-family: var(--sc-font);
+    box-shadow: var(--sc-shadow-popup);
   }
 
   @supports (position-area: block-end) {
@@ -46,6 +47,7 @@
     background: var(--sc-surface-raised);
     color: var(--sc-text);
     font: 0.875em / 1.4 var(--sc-font);
+    box-shadow: var(--sc-shadow-control);
     overflow-wrap: anywhere;
   }
 
@@ -71,6 +73,8 @@
     align-items: center;
     gap: var(--sc-space);
     pointer-events: auto;
+    background: var(--sc-surface);
+    box-shadow: var(--sc-shadow-popup);
   }
 
   .sc-toast p { margin: 0; overflow-wrap: anywhere; }
