@@ -168,6 +168,15 @@ applyPalette(document.documentElement, { accent: "#7c3aed", danger: "#be123c" })
   import { enhanceCombobox } from "@sweetmesoft/sweetcontrols/combobox";
   // Add "multiple" to the select for removable chips.
   enhanceCombobox(document.querySelector("#region"));
+
+  // Suggestions from a server. The select only needs its empty option.
+  enhanceCombobox(document.querySelector("#customer"), {
+    minLength: 2,
+    load: async (text, { signal }) => {
+      const response = await fetch("/api/customers?q=" + encodeURIComponent(text), { signal });
+      return response.json(); // [{ value: 7, label: "Laura Peña" }]
+    },
+  });
 </script>`,
 
   dates: `<label class="sc-label" for="due">Due date</label>

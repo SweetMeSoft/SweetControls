@@ -19,7 +19,7 @@ test("native popovers dismiss with Escape and drawers restore focus", async ({ p
 });
 
 test("tooltips are keyboard dismissible and stay open when hovered", async ({ page }) => {
-  await page.goto("/#all");
+  await page.goto("/#overlays");
   const trigger = page.getByRole("button", { name: "Delivery help" });
   const tooltip = page.locator("#sample-tooltip");
   const other = page.getByRole("button", { name: "Show notification" });

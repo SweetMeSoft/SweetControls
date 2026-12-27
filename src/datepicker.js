@@ -261,7 +261,8 @@ function createPicker(inputs, types, {
     move(bound(inputs[opener].value, anchor ?? localToday()), false);
   }, options);
   panel.addEventListener("toggle", (event) => {
-    if (event.newState === "open") body.querySelector("[tabindex='0']")?.focus();
+    // The browser already keeps the panel in view, so focus must not scroll the page.
+    if (event.newState === "open") body.querySelector("[tabindex='0']")?.focus({ preventScroll: true });
   }, options);
 
   if (end) {

@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+// Panel buttons are pressed with the keyboard: Chromium can scroll the page when automation clicks inside
+// a panel that has just opened, although it is already in view.
 test("sorts semantic headers, filters by multiple columns, and recovers from empty results", async ({ page }) => {
   await page.goto("/#all");
   const table = page.getByRole("table", { name: "Work orders" });
@@ -18,8 +20,8 @@ test("sorts semantic headers, filters by multiple columns, and recovers from emp
   const search = page.getByRole("searchbox", { name: "Search work orders" });
   await page.locator("#records-team").selectOption("Finance");
   await table.getByRole("button", { name: "Filter status" }).click();
-  await page.getByRole("checkbox", { name: "Blocked" }).check();
-  await page.getByRole("button", { name: "Apply", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Blocked" }).press("Space");
+  await page.getByRole("button", { name: "Apply", exact: true }).press("Enter");
   await search.fill("sao");
   expect(await rows.count()).toBeGreaterThan(0);
   await expect(rows.first()).toContainText("São Paulo");
@@ -130,10 +132,10 @@ test("header filters match sets, ranges, dates, and text, and can be cleared", a
   const summary = page.locator("#records-summary");
   const status = table.getByRole("button", { name: "Filter status" });
   await status.click();
-  await page.getByRole("checkbox", { name: "Open" }).check();
-  await page.getByRole("checkbox", { name: "Blocked" }).check();
+  await page.getByRole("checkbox", { name: "Open" }).press("Space");
+  await page.getByRole("checkbox", { name: "Blocked" }).press("Space");
   expect((await new AxeBuilder({ page }).include(".records-panel").analyze()).violations).toEqual([]);
-  await page.getByRole("button", { name: "Apply", exact: true }).click();
+  await page.getByRole("button", { name: "Apply", exact: true }).press("Enter");
   await expect(status).toHaveAttribute("data-active", "");
   for (const text of await rows.locator("td:nth-child(6)").allTextContents()) expect(["Open", "Blocked"]).toContain(text);
 
@@ -151,9 +153,9 @@ test("header filters match sets, ranges, dates, and text, and can be cleared", a
 
   await hours.click();
   await expect(page.getByLabel("At least")).toHaveValue("10");
-  await page.getByRole("dialog", { name: "Filter hours" }).getByRole("button", { name: "Clear", exact: true }).click();
+  await page.getByRole("dialog", { name: "Filter hours" }).getByRole("button", { name: "Clear", exact: true }).press("Enter");
   await status.click();
-  await page.getByRole("dialog", { name: "Filter status" }).getByRole("button", { name: "Clear", exact: true }).click();
+  await page.getByRole("dialog", { name: "Filter status" }).getByRole("button", { name: "Clear", exact: true }).press("Enter");
   await expect(status).not.toHaveAttribute("data-active");
   await expect(summary).toHaveText("1–8 of 192 records");
 

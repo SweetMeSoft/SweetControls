@@ -68,10 +68,10 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 | --- | --- | --- | --- | --- |
 | Button | 328 | 10 | `sc-button`, `sc-button-group` | Ready |
 | InputText, Textarea | 307 | 12 | `sc-input` | Ready |
-| Select | 161 | 12 | `sc-select`, `enhanceCombobox` | Ready. Needs automatic sync for values set from code |
+| Select | 161 | 12 | `sc-select`, `enhanceCombobox` | Ready. Follows values set from code |
 | Dialog, ConfirmDialog | 201 | 10 | `sc-dialog`, `confirmDialog`, `confirmAction` | Ready |
 | FloatLabel, IconField | 162 | 10 | `sc-float`, `sc-icon-field` | Ready |
-| Table, Paginator | 137 | 11 | `enhanceTable` | Local and remote paging, sorting, filters, selection, numbered pages. Missing row expansion, column filter menus, grouping, editing, virtual scroll |
+| Table, Paginator | 137 | 11 | `enhanceTable` | Local and remote paging, sorting, filters, selection, numbered pages. Row expansion, column filter menus, CSV export, local virtual scroll. Missing grouping and editing |
 | Tooltip | 116 | 6 | `bindTooltip` | Ready. Needs a one-line form without extra markup |
 | Toast, Message | 122 | 9 | `showToast`, `sc-message` | Ready |
 | Tag, Badge, Chip, Avatar | 127 | 5 | `sc-badge`, `sc-count`, `sc-chip`, `sc-avatar` | Ready |
@@ -79,8 +79,8 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 | DynamicDialog | 64 | 3 | Native dialog hosted by the application | Pending |
 | DatePicker | 36 | 6 | `enhanceDatePicker`, `enhanceDateRange` | Dates, ranges, date and time, months. Missing multiple dates |
 | Checkbox, ToggleSwitch, RadioButton, SelectButton | 80 | 4 | `sc-choice`, `sc-switch`, `sc-segmented` | Ready |
-| MultiSelect, AutoComplete | 32 | 5 | `enhanceCombobox` | Local options. Missing remote suggestions and select all |
-| InputNumber | 28 | 8 | `bindNumberPreview` | Missing in-place currency and grouping |
+| MultiSelect, AutoComplete | 32 | 5 | `enhanceCombobox` | Local and remote options, select all |
+| InputNumber | 28 | 8 | `enhanceNumberInput` | Currency, units, and grouping while typing |
 | FileUpload | 23 | 3 | `bindFilePicker`, `uploadFiles` | Ready |
 | Password | 17 | 5 | `bindPasswordToggle` | Missing strength meter |
 | Tabs, Accordion, Steps, Stepper, Menu, Popover, Drawer | 49 | 4 | `enhanceTabs`, `sc-accordion`, `sc-steps`, `bindMenu`, `overlays.css` | Ready |
@@ -88,11 +88,10 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 
 Next, in order:
 
-1. **Values set from code.** Keep the core vanilla and make enhanced controls notice values and options that a framework or script changes, so forms need no `refresh()` call. Add an optional framework helper only if a pilot migration shows a real need.
-2. **Number input** with in-place currency and grouping while keeping a plain numeric form value.
-3. **Table additions**: row expansion, column filter menus, and CSV export, then virtual scroll.
-4. **Date ranges and time**, then remote combobox suggestions.
-5. **Pilot migration** of one small application to validate the API before publishing 1.0.
+1. **Pilot migration** of one small application to validate the API before publishing 1.0.
+2. **Password strength** and masked input.
+3. **Table editing and grouping**, if the pilot needs them.
+4. **Charts** stay outside the core. Decide on a separate module or an existing library.
 
 ## Delivery sequence
 

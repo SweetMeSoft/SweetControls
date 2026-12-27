@@ -13,7 +13,22 @@ import { snippets } from "./snippets.js";
 import "./records.js";
 
 enhanceCombobox(document.querySelector("#storage-region"));
-enhanceCombobox(document.querySelector("#project-labels"));
+enhanceCombobox(document.querySelector("#project-labels"), { selectAll: true });
+
+const given = ["Laura", "Mateo", "Valentina", "Samuel", "Isabella", "Tomás", "Camila", "Nicolás", "Mariana", "Andrés"];
+const family = ["Peña", "Rojas", "Gómez", "Cárdenas", "Suárez", "Mejía", "Ortiz", "Vargas", "Quintero", "Salazar"];
+const people = Array.from({ length: 5000 }, (_, index) => ({
+  value: index + 1,
+  label: `${given[index % 10]} ${family[Math.floor(index / 10) % 10]} ${String(index + 1).padStart(4, "0")}`,
+}));
+const plain = (text) => text.normalize("NFD").replace(/\p{Mark}/gu, "").toLowerCase();
+async function searchPeople(text, { signal }) {
+  await new Promise((resolve) => setTimeout(resolve, 350));
+  signal.throwIfAborted();
+  return people.filter(({ label }) => plain(label).includes(plain(text))).slice(0, 20);
+}
+enhanceCombobox(document.querySelector("#customer"), { load: searchPeople });
+enhanceCombobox(document.querySelector("#recipients"), { load: searchPeople, minLength: 2, selectAll: true, maxChips: 3 });
 
 const catalog = document.querySelector("#catalog-form");
 const catalogResult = document.querySelector("#catalog-result");

@@ -398,6 +398,21 @@
         <p class="sc-hint catalog-result" id="catalog-result" role="status"></p>
       </form>
     </section>
+    <section class="panel playground-section" aria-labelledby="remote-title">
+      <h2 id="remote-title">Remote suggestions</h2>
+      <div class="playground-grid">
+        <div class="sc-field">
+          <label class="sc-label" for="customer">Customer</label>
+          <select class="sc-select" id="customer" name="customer"><option value=""></option></select>
+          <p class="sc-hint">Searches 5,000 simulated records on a server.</p>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="recipients">Recipients</label>
+          <select class="sc-select" id="recipients" name="recipients" multiple></select>
+          <p class="sc-hint">Starts after two letters and keeps earlier choices.</p>
+        </div>
+      </div>
+    </section>
     <details class="sc-disclosure code-panel">
       <summary>Code</summary>
       <pre tabindex="0" data-code="selects"></pre>

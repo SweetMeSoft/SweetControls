@@ -107,7 +107,10 @@ export function enhanceTableFilter(button, { type = "text", options: choices = [
   }
 
   panel.addEventListener("beforetoggle", (event) => { if (event.newState === "open") show(); }, options);
-  panel.addEventListener("toggle", (event) => { if (event.newState === "open") inputs[0]?.focus(); }, options);
+  panel.addEventListener("toggle", (event) => {
+    // The browser already keeps the panel in view, so focus must not scroll the page.
+    if (event.newState === "open") inputs[0]?.focus({ preventScroll: true });
+  }, options);
   panel.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" || !inputs.includes(event.target)) return;
     // Enter would otherwise submit a form that surrounds the table.

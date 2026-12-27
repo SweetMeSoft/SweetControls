@@ -71,7 +71,11 @@ Load `@sweetmesoft/sweetcontrols/display.css` for CSS-only patterns: `sc-card`, 
 
 Load `@sweetmesoft/sweetcontrols/combobox.css` and call `enhanceCombobox(select, options)` from `@sweetmesoft/sweetcontrols/combobox`. Start with a labelled native select with an ID. Use `optgroup` for section headings, `multiple` for removable selections, and `data-search` on options for aliases such as product codes. Empty values are placeholders. Disabled options stay visible and cannot be chosen.
 
-The native select owns the form name, values, required validation, and reset behavior. The enhanced search uses arrow keys and Enter and closes with Escape. Matching ignores accents and renders at most 60 options by default. Override `limit`, `locale`, or `messages` when needed. Values, options, and the disabled state changed from code or by a framework appear on their own. `destroy()` restores the original native control. [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
+The native select owns the form name, values, required validation, and reset behavior. The enhanced search uses arrow keys and Enter and closes with Escape. Matching ignores accents and renders at most 60 options by default. Override `limit`, `locale`, or `messages` when needed. Values, options, and the disabled state changed from code or by a framework appear on their own. Pass `selectAll: true` on a multiple select for a button that selects every match, and `maxChips` to change how many selections appear before a count.
+
+For remote suggestions, pass `load(query, { signal })` and return `[{ value, label, disabled }]`. `delay` waits after typing and `minLength` sets how many characters start a search. Selected options stay in the native select while results change, and superseded requests are aborted. To show an initial or code-assigned value, render its `<option>` first.
+
+`destroy()` restores the original native control. [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 
 ## Data tables
 

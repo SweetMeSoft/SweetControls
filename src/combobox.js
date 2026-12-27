@@ -4,7 +4,9 @@ function searchKey(text, locale) {
   return text.normalize("NFD").replace(/\p{Mark}/gu, "").toLocaleLowerCase(locale);
 }
 
-export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = {}) {
+export function enhanceCombobox(select, {
+  locale, limit = 60, load, delay = 250, minLength = 0, selectAll = false, maxChips = 20, messages = {},
+} = {}) {
   if (instances.has(select)) return instances.get(select);
   if (!select.id || !select.parentNode || !Number.isInteger(limit) || limit < 1) {
     throw new TypeError("The combobox needs an attached select with a unique ID and a positive limit.");
@@ -63,7 +65,11 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   const feedback = document.createElement("p");
   feedback.className = "sc-combobox-feedback";
   feedback.setAttribute("role", "status");
-  popup.append(list, feedback);
+  const toggleAll = document.createElement("button");
+  toggleAll.type = "button";
+  toggleAll.className = "sc-combobox-all";
+  toggleAll.hidden = true;
+  popup.append(toggleAll, list, feedback);
 
   const error = document.createElement("p");
   error.id = `${select.id}-error`;
@@ -80,6 +86,74 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   let active = -1;
   let query = "";
   let edited = false;
+  let matching = [];
+
+  // With a loader, the select holds the selected options plus the latest results.
+  const added = new Set();
+  let found = [];
+  let loadedQuery = null;
+  let state = "";
+  let pending;
+  let timer;
+
+  function cancel() {
+    clearTimeout(timer);
+    pending?.abort();
+    pending = undefined;
+    state = "";
+  }
+
+  function adopt(results) {
+    const existing = new Map([...select.options].map((option) => [option.value, option]));
+    found = results.map(({ value, label = value, disabled = false }) => {
+      let option = existing.get(String(value));
+      if (!option) {
+        option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        option.disabled = disabled;
+        existing.set(option.value, option);
+        added.add(option);
+        select.append(option);
+      }
+      return option;
+    });
+    const keep = new Set(found);
+    for (const option of added) {
+      if (option.selected || keep.has(option)) continue;
+      option.remove();
+      added.delete(option);
+    }
+  }
+
+  function request() {
+    cancel();
+    const text = query.trim();
+    if (text.length < minLength) {
+      state = "short";
+      found = [];
+      loadedQuery = null;
+    } else if (text !== loadedQuery) {
+      state = "loading";
+      timer = setTimeout(async () => {
+        const controller = pending = new AbortController();
+        try {
+          const results = await load(text, { signal: controller.signal });
+          if (pending !== controller) return;
+          adopt(results);
+          loadedQuery = text;
+          state = "";
+        } catch {
+          if (pending !== controller) return;
+          found = [];
+          loadedQuery = null;
+          state = "error";
+        }
+        pending = undefined;
+        refresh();
+      }, edited ? delay : 0);
+    }
+  }
 
   function clearActive() {
     visible[active]?.element.removeAttribute("data-active");
@@ -89,14 +163,14 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
 
   function render() {
     clearActive();
-    const needle = searchKey(query.trim(), locale);
+    const needle = load ? "" : searchKey(query.trim(), locale);
     const fragment = document.createDocumentFragment();
     const groups = new Map();
     let matches = 0;
     visible = [];
+    matching = items.filter((item) => item.search.includes(needle));
 
-    for (const item of items) {
-      if (!item.search.includes(needle)) continue;
+    for (const item of matching) {
       if (++matches > limit) continue;
 
       let parent = fragment;
@@ -131,12 +205,27 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     list.replaceChildren(fragment);
     list.hidden = !visible.length;
     list.scrollTop = 0;
-    popup.toggleAttribute("data-quiet", matches > 0 && matches <= limit);
-    feedback.textContent = !matches
+    popup.toggleAttribute("data-quiet", !state && matches > 0 && matches <= limit);
+    popup.toggleAttribute("data-loading", state === "loading");
+    updateToggle();
+    const waiting = {
+      loading: messages.loading ?? "Loading options…",
+      error: messages.error ?? "Options could not be loaded.",
+      short: messages.short?.(minLength) ?? `Type at least ${minLength} ${minLength === 1 ? "character" : "characters"}.`,
+    }[state];
+    feedback.textContent = waiting ?? (!matches
       ? (messages.empty ?? "No matching options.")
       : matches > limit
         ? (messages.limited?.(limit, matches) ?? `Showing ${limit} of ${matches}. Refine your search for more.`)
-        : (messages.results?.(matches) ?? `${matches} ${matches === 1 ? "option" : "options"}`);
+        : (messages.results?.(matches) ?? `${matches} ${matches === 1 ? "option" : "options"}`));
+  }
+
+  function updateToggle() {
+    const enabled = matching.filter((item) => !item.disabled);
+    toggleAll.hidden = !multiple || !selectAll || enabled.length < 2;
+    toggleAll.textContent = enabled.every(({ option }) => option.selected)
+      ? messages.deselectAll ?? "Clear all"
+      : messages.selectAll ?? "Select all";
   }
 
   function showError(invalid = !select.validity.valid) {
@@ -159,7 +248,7 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     if (!multiple && !edited) input.value = selected[0]?.label ?? "";
     if (multiple) {
       const fragment = document.createDocumentFragment();
-      for (const option of selected) {
+      for (const option of selected.slice(0, maxChips)) {
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "sc-combobox-chip";
@@ -169,6 +258,12 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
         chip.setAttribute("aria-label", messages.remove?.(option.label) ?? `Remove ${option.label}`);
         fragment.append(chip);
       }
+      if (selected.length > maxChips) {
+        const rest = document.createElement("span");
+        rest.className = "sc-combobox-more";
+        rest.textContent = messages.more?.(selected.length - maxChips) ?? `+${selected.length - maxChips} more`;
+        fragment.append(rest);
+      }
       tags.replaceChildren(fragment);
       tags.hidden = !selected.length;
     }
@@ -176,9 +271,11 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     for (const { element, option } of visible) {
       element.setAttribute("aria-selected", String(option.selected));
     }
+    updateToggle();
   }
 
   function close() {
+    cancel();
     if (layered && !popup.hidden && popup.isConnected) popup.hidePopover();
     popup.hidden = true;
     input.setAttribute("aria-expanded", "false");
@@ -194,6 +291,7 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     popup.hidden = false;
     if (layered && opening) popup.showPopover({ source: control });
     input.setAttribute("aria-expanded", "true");
+    if (load) request();
     render();
   }
 
@@ -221,7 +319,7 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   }
 
   function choose(item) {
-    if (!item || item.disabled) return;
+    if (!item || item.disabled || state === "loading") return;
     if (multiple) item.option.selected = !item.option.selected;
     else {
       select.selectedIndex = item.index;
@@ -258,11 +356,11 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
   function refresh() {
     observer.takeRecords();
     for (const option of select.options) if (!Object.hasOwn(option, "selected")) watch(option, "selected");
-    items = [...select.options].flatMap((option, index) => {
+    items = (load ? found : [...select.options]).flatMap((option) => {
       const group = option.closest("optgroup");
       if (option.value === "" || option.hidden || group?.hidden) return [];
       return [{
-        option, index, group,
+        option, group, index: option.index,
         disabled: option.disabled || Boolean(group?.disabled),
         search: searchKey(`${option.label} ${group?.label ?? ""} ${option.dataset.search ?? ""}`, locale),
       }];
@@ -322,6 +420,16 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     if (item) choose(visible[Number(item.dataset.index)]);
   }, options);
 
+  toggleAll.addEventListener("mousedown", (event) => event.preventDefault(), options);
+  toggleAll.addEventListener("click", () => {
+    if (state === "loading") return;
+    const enabled = matching.filter((item) => !item.disabled);
+    const next = !enabled.every(({ option }) => option.selected);
+    for (const { option } of enabled) option.selected = next;
+    sync();
+    publish();
+  }, options);
+
   clear.addEventListener("click", () => {
     if (multiple) select.selectedIndex = -1;
     else select.value = "";
@@ -354,6 +462,12 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     });
   }, options);
 
+  // Without an empty option, the browser would select the first result on its own.
+  if (load && !multiple && ![...select.options].some((option) => option.value === "")) {
+    select.prepend(document.createElement("option"));
+    select.options[0].value = "";
+  }
+
   select.after(root);
   select.hidden = true;
   for (const [label] of labels) label.htmlFor = input.id;
@@ -373,6 +487,8 @@ export function enhanceCombobox(select, { locale, limit = 60, messages = {} } = 
     refresh,
     destroy() {
       lifetime.abort();
+      cancel();
+      for (const option of added) if (!option.selected) option.remove();
       observer.disconnect();
       delete select.value;
       delete select.selectedIndex;
