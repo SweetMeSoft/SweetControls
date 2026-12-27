@@ -25,6 +25,10 @@
       transition: translate var(--sc-motion-panel) var(--sc-motion-ease);
     }
 
+    .sc-float > .sc-label {
+      transition: translate var(--sc-motion-fast) var(--sc-motion-ease), scale var(--sc-motion-fast) var(--sc-motion-ease);
+    }
+
     .sc-choice::before { transition: scale var(--sc-motion-fast) var(--sc-motion-ease); }
     .sc-disclosure > summary::after { transition: rotate var(--sc-motion-panel) var(--sc-motion-ease); }
 
