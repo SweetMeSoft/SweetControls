@@ -243,21 +243,122 @@ const pager = enhancePager(document.querySelector(".sc-pager"), {
 });
 
 // After filtering. onChange runs if the current page no longer exists.
-pager.update({ total: filtered.length });
+pager.update({ total: filtered.length });`,
 
-// Angular
-rows = input.required<Row[]>();
-page = signal(0);
-pageRows = computed(() => this.rows().slice(this.page() * 8, this.page() * 8 + 8));
-private nav = viewChild.required<ElementRef<HTMLElement>>("nav");
+  "pager-angular": `// pager.ts
+import { afterRenderEffect, Component, ElementRef, input, model, viewChild } from "@angular/core";
+import { enhancePager } from "@sweetmesoft/sweetcontrols/pager";
 
-constructor() {
-  let pager: ReturnType<typeof enhancePager> | undefined;
-  afterRenderEffect(() => {
-    const total = this.rows().length;
-    pager ??= enhancePager(this.nav().nativeElement, { pageSize: 8, onChange: (page) => this.page.set(page) });
-    pager.update({ total });
-  });
+// <app-pager [total]="rows().length" [pageSize]="8" [(page)]="page" />
+@Component({
+  selector: "app-pager",
+  template: \`<nav #nav class="sc-pager" aria-label="Table pages"></nav>\`,
+})
+export class Pager {
+  readonly total = input.required<number>();
+  readonly pageSize = input(10);
+  readonly page = model(0);
+  private readonly nav = viewChild.required<ElementRef<HTMLElement>>("nav");
+
+  constructor() {
+    let pager: ReturnType<typeof enhancePager> | undefined;
+    afterRenderEffect(() => {
+      const state = { total: this.total(), pageSize: this.pageSize(), page: this.page() };
+      pager ??= enhancePager(this.nav().nativeElement, { ...state, onChange: (page) => this.page.set(page) });
+      pager.update(state);
+    });
+  }
+}`,
+
+  "pager-react": `// pager.jsx
+"use client";
+import { useEffect, useRef } from "react";
+import { enhancePager } from "@sweetmesoft/sweetcontrols/pager";
+
+// <Pager total={rows.length} pageSize={8} page={page} onChange={setPage} />
+export function Pager({ total, pageSize = 10, page, onChange }) {
+  const nav = useRef(null);
+  const pager = useRef(null);
+  const change = useRef(onChange);
+
+  useEffect(() => { change.current = onChange; });
+  useEffect(() => {
+    pager.current = enhancePager(nav.current, { onChange: (next) => change.current(next) });
+    return () => pager.current.destroy();
+  }, []);
+  useEffect(() => pager.current.update({ total, pageSize, page }), [total, pageSize, page]);
+
+  return <nav ref={nav} className="sc-pager" aria-label="Table pages" />;
+}`,
+
+  "dialog-angular": `// dialog.ts
+import { afterRenderEffect, Component, ElementRef, input, model, viewChild } from "@angular/core";
+import { openDialog } from "@sweetmesoft/sweetcontrols/dialog";
+
+let nextId = 0;
+
+// <app-dialog title="Delivery address" [(visible)]="editing">…</app-dialog>
+@Component({
+  selector: "app-dialog",
+  template: \`
+    <dialog #dialog class="sc-dialog" [attr.aria-labelledby]="titleId">
+      <header class="sc-dialog-header">
+        <h2 [id]="titleId">{{ title() }}</h2>
+        <button class="sc-button" type="button" data-variant="ghost" data-size="small" data-icon
+          aria-label="Close" (click)="visible.set(false)">✕</button>
+      </header>
+      <div class="sc-dialog-body"><ng-content /></div>
+    </dialog>
+  \`,
+})
+export class Dialog {
+  readonly title = input.required<string>();
+  readonly visible = model(false);
+  protected readonly titleId = "dialog-title-" + nextId++;
+  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>("dialog");
+
+  constructor() {
+    afterRenderEffect(() => {
+      const dialog = this.dialog().nativeElement;
+      if (!this.visible()) dialog.close();
+      else if (!dialog.open) {
+        openDialog(dialog).then(() => { if (!dialog.open) this.visible.set(false); });
+      }
+    });
+  }
+}`,
+
+  "dialog-react": `// dialog.jsx
+"use client";
+import { useEffect, useId, useRef } from "react";
+import { openDialog } from "@sweetmesoft/sweetcontrols/dialog";
+
+// <Dialog title="Delivery address" open={editing} onClose={() => setEditing(false)}>…</Dialog>
+export function Dialog({ title, open, onClose, children }) {
+  const titleId = useId();
+  const dialog = useRef(null);
+  const close = useRef(onClose);
+
+  useEffect(() => { close.current = onClose; });
+  useEffect(() => {
+    if (!open) return;
+    const lifetime = new AbortController();
+    openDialog(dialog.current, { signal: lifetime.signal }).then(() => {
+      if (!lifetime.signal.aborted) close.current();
+    });
+    return () => lifetime.abort();
+  }, [open]);
+
+  return (
+    <dialog ref={dialog} className="sc-dialog" aria-labelledby={titleId}>
+      <header className="sc-dialog-header">
+        <h2 id={titleId}>{title}</h2>
+        <button className="sc-button" type="button" data-variant="ghost" data-size="small" data-icon=""
+          aria-label="Close" onClick={onClose}>✕</button>
+      </header>
+      <div className="sc-dialog-body">{children}</div>
+    </dialog>
+  );
 }`,
 
   display: `<span class="sc-badge" data-tone="success">Verified</span>

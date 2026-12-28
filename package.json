@@ -9,8 +9,32 @@
     "type": "git",
     "url": "git+https://github.com/SweetMeSoft/SweetControls.git"
   },
-  "files": ["src"],
-  "sideEffects": ["*.css"],
+  "homepage": "https://sweetmesoft.github.io/SweetControls/",
+  "bugs": "https://github.com/SweetMeSoft/SweetControls/issues",
+  "keywords": [
+    "ui",
+    "controls",
+    "components",
+    "css",
+    "vanilla",
+    "dialog",
+    "table",
+    "datepicker",
+    "combobox"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "style": "./src/all.css",
+  "unpkg": "./dist/sweetcontrols.min.js",
+  "jsdelivr": "./dist/sweetcontrols.min.js",
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.d.ts",
@@ -94,12 +118,15 @@
   },
   "scripts": {
     "demo": "node scripts/serve.js",
+    "build": "node scripts/build.js",
     "build:pages": "node scripts/build-pages.js",
     "test": "node --test tests/package.test.js",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "prepublishOnly": "npm test && npm run build"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "esbuild": "0.28.2"
   }
 }
