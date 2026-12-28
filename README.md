@@ -30,6 +30,25 @@ import { enhanceDatePicker } from "@sweetmesoft/sweetcontrols";
 
 Both entry points cover the whole library. Pin a commit in production, because `main` changes. Each control also has its own stylesheet and module, described below, for pages that need less. The playground has complete examples for Angular, React, and Next.js.
 
+### Load only what you use
+
+`all.css` is 8.7 kB with Brotli once minified. Importing single stylesheets sends less. A form application with dialogs and tables needs `styles.css`, `forms.css`, `dialog.css`, and `table.css`, which add up to 5.6 kB. Always import `styles.css` first.
+
+| Stylesheet | Contents | Brotli |
+| --- | --- | --- |
+| `styles.css` | Tokens, buttons, inputs, selects, choices, badges, messages, tabs, disclosures, basic dialogs | 3.3 kB |
+| `forms.css` | Floating labels, switches, icon fields, segmented controls, breadcrumbs, pagination | 1.7 kB |
+| `table.css` | Data tables and the pager | 1.3 kB |
+| `datepicker.css` | Calendar. Needs `overlays.css` | 1.3 kB |
+| `display.css` | Cards, avatars, chips, steps, skeletons, toolbars | 1.2 kB |
+| `combobox.css` | Searchable selects | 1.1 kB |
+| `overlays.css` | Popovers, menus, drawers, tooltips, toasts | 0.9 kB |
+| `motion.css` | Animation | 0.7 kB |
+| `dialog.css` | Fixed header, scrolling body, moving and resizing | 0.5 kB |
+| `themes.css` | Built-in palettes | 0.2 kB |
+
+Header filters in tables also need `overlays.css`. Moving from PrimeNG? Read the [migration guide](https://github.com/SweetMeSoft/SweetControls/blob/main/docs/MIGRATING_FROM_PRIMENG.md).
+
 ## Use the stylesheet
 
 Import `@sweetmesoft/sweetcontrols/styles.css` from an installed package, or serve `src/sweetcontrols.css` as a static stylesheet. Apply classes to the original HTML elements, preserving their form attributes and events.
@@ -228,7 +247,17 @@ npx playwright install --only-shell chromium firefox webkit
 npm run test:browser
 ```
 
-The package test checks runtime dependencies, server-safe imports, and per-file Brotli and gzip budgets. The browser suite covers form behavior, themes, dialog interactions, a narrow layout, and automated accessibility checks. Playwright and axe are development dependencies.
+The package test checks runtime dependencies, server-safe imports, and per-file Brotli and gzip budgets. The browser suite covers form behavior, themes, dialog interactions, a narrow layout, and automated accessibility checks. Playwright, axe, and esbuild are development dependencies.
+
+The Angular and React samples of the playground are compiled and used in a browser too:
+
+```sh
+npm run build
+npm ci --prefix tests/frameworks
+npm test --prefix tests/frameworks
+```
+
+`npm run build` writes minified single files to `dist`. To publish a version, run `npm version <version>`, push the commit and its tag, and publish a GitHub release for that tag.
 
 ## License
 

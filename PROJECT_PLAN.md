@@ -86,11 +86,13 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 | Tabs, Accordion, Steps, Stepper, Menu, Popover, Drawer | 49 | 4 | `enhanceTabs`, `sc-accordion`, `sc-steps`, `bindMenu`, `overlays.css` | Ready |
 | Chart | 15 | 3 | Separate module | Pending decision |
 
+The first pilot, MilenFinances, runs without PrimeNG. The [migration guide](docs/MIGRATING_FROM_PRIMENG.md) records what it needed.
+
 Next, in order:
 
-1. **Pilot migration** of one small application to validate the API before publishing 1.0.
+1. **Real devices.** Test Safari, iOS, and Android Chrome before publishing 1.0.
 2. **Password strength** and masked input.
-3. **Table editing and grouping**, if the pilot needs them.
+3. **Table editing and grouping**, when an application needs them.
 4. **Charts** stay outside the core. Decide on a separate module or an existing library.
 
 ## Delivery sequence
