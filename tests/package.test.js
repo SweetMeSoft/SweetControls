@@ -13,7 +13,8 @@ test("the published package has no runtime, optional, or peer dependencies", () 
 });
 
 test("the optional modules can be imported without browser globals", async () => {
-  const { confirmAction, confirmDialog } = await import("@sweetmesoft/sweetcontrols/dialog");
+  const { makeDialogMovable } = await import("@sweetmesoft/sweetcontrols/dialog-move");
+  const { confirmAction, confirmDialog, openDialog } = await import("@sweetmesoft/sweetcontrols/dialog");
   const { enhanceCombobox } = await import("@sweetmesoft/sweetcontrols/combobox");
   const { bindNumberPreview, bindPasswordToggle } = await import("@sweetmesoft/sweetcontrols/forms");
   const { enhanceDatePicker } = await import("@sweetmesoft/sweetcontrols/datepicker");
@@ -25,6 +26,8 @@ test("the optional modules can be imported without browser globals", async () =>
   const { showToast } = await import("@sweetmesoft/sweetcontrols/toast");
   const { bindTooltip } = await import("@sweetmesoft/sweetcontrols/tooltip");
   assert.equal(typeof confirmDialog, "function");
+  assert.equal(typeof openDialog, "function");
+  assert.equal(typeof makeDialogMovable, "function");
   assert.equal(typeof confirmAction, "function");
   assert.equal(typeof enhanceDatePicker, "function");
   assert.equal(typeof bindMenu, "function");
@@ -94,8 +97,9 @@ test("shipped browser assets stay within transfer budgets", async () => {
     [manifest.exports["./forms.css"], 1900, 2200],
     [manifest.exports["./forms"].default, 375, 450],
     [manifest.exports["./files"].default, 900, 1100],
-    [manifest.exports["./dialog.css"], 400, 500],
-    [manifest.exports["./dialog"].default, 800, 950],
+    [manifest.exports["./dialog.css"], 625, 750],
+    [manifest.exports["./dialog-move"].default, 1200, 1400],
+    [manifest.exports["./dialog"].default, 1300, 1500],
     [manifest.exports["./datepicker.css"], 1700, 1950],
     [manifest.exports["./datepicker"].default, 4250, 4850],
     [manifest.exports["./menu"].default, 850, 1000],
@@ -117,7 +121,8 @@ test("shipped browser assets stay within transfer budgets", async () => {
   );
 
   for (const [path, brotliLimit, gzipLimit] of assets) {
-    const contents = await readFile(new URL(path, root));
+    // Windows checkouts can have CRLF line endings, which the published files do not.
+    const contents = (await readFile(new URL(path, root), "utf8")).replaceAll("\r\n", "\n");
     const brotli = brotliCompressSync(contents).length;
     const gzip = gzipSync(contents, { level: 9 }).length;
     assert.ok(brotli <= brotliLimit, `${path}: ${brotli} bytes Brotli exceeds ${brotliLimit}`);

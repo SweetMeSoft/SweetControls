@@ -1,4 +1,5 @@
-import { confirmAction, confirmDialog } from "../src/dialog.js";
+import { confirmAction, confirmDialog, openDialog } from "../src/dialog.js";
+import { makeDialogMovable } from "../src/dialog-move.js";
 import { enhanceDatePicker, enhanceDateRange } from "../src/datepicker.js";
 import { bindMenu } from "../src/menu.js";
 import { enhanceCombobox } from "../src/combobox.js";
@@ -88,12 +89,11 @@ document.querySelector("#delete-workspace").addEventListener("click", async () =
 
 bindTooltip(document.querySelector("#tooltip-trigger"), document.querySelector("#sample-tooltip"));
 const addressDialog = document.querySelector("#address-dialog");
-document.querySelector("#open-dialog").addEventListener("click", () => {
-  addressDialog.returnValue = "";
-  addressDialog.showModal();
-});
-addressDialog.addEventListener("close", () => {
-  overlayResult.textContent = addressDialog.returnValue === "save" ? "Address saved (simulated)." : "Address unchanged.";
+const addressWindow = makeDialogMovable(addressDialog, { resizable: true });
+document.querySelector("#open-dialog").addEventListener("click", async () => {
+  addressWindow.reset();
+  const result = await openDialog(addressDialog, { dismissible: true });
+  overlayResult.textContent = result === "save" ? "Address saved (simulated)." : "Address unchanged.";
 });
 document.querySelector("#open-drawer").addEventListener("click", () => {
   document.querySelector("#sample-drawer").showModal();

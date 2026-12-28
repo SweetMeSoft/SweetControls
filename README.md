@@ -150,7 +150,7 @@ When there is no markup to reuse, `confirmAction({ title, message, confirmLabel,
 Load `@sweetmesoft/sweetcontrols/dialog.css`, included in `all.css`, for dialogs taller than the screen. Put an `sc-dialog-header`, an `sc-dialog-body`, and optionally an `sc-dialog-actions` directly inside an `sc-dialog`. The body scrolls between the other two. It also works in a drawer.
 
 ```html
-<dialog class="sc-dialog" aria-labelledby="address-title" closedby="any">
+<dialog class="sc-dialog" aria-labelledby="address-title">
   <form class="sc-dialog-header" method="dialog">
     <h2 id="address-title">Delivery address</h2>
     <button class="sc-button" data-variant="ghost" data-size="small" data-icon aria-label="Close"><svg>…</svg></button>
@@ -162,7 +162,11 @@ Load `@sweetmesoft/sweetcontrols/dialog.css`, included in `all.css`, for dialogs
 </dialog>
 ```
 
-The header form closes the dialog without JavaScript. Put `autofocus` on the first field, because the close button would receive focus otherwise. Give the body `tabindex="0"` when it holds only text, so it can be scrolled with the keyboard. `closedby="any"` closes on a backdrop click in [browsers that support it](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby).
+The header form closes the dialog without JavaScript. Give the body `tabindex="0"` when it holds only text, so it can be scrolled with the keyboard.
+
+`openDialog(dialog, { dismissible, signal })` from `@sweetmesoft/sweetcontrols/dialog` opens it and resolves to the `value` of the button that closed it, or to an empty string after Escape or an abort. Focus goes to the first field of the body instead of the close button, unless another element has `autofocus`. `dismissible: true` also closes on a click outside. With `showModal()`, add `autofocus` and `closedby="any"` yourself.
+
+`makeDialogMovable(dialog, { movable, resizable, signal })` from `@sweetmesoft/sweetcontrols/dialog-move` lets people drag the dialog by its header, and resize it from the corner with `resizable: true`. The dialog stays inside the window and keeps its place until `reset()`. Neither works from the keyboard, so the content must also be usable at the original place and size.
 
 ## Pick a date
 

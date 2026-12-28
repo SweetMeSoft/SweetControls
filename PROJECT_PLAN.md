@@ -69,14 +69,14 @@ The order of work follows how SweetMeSoft applications use PrimeNG. A December 2
 | Button | 328 | 10 | `sc-button`, `sc-button-group` | Ready |
 | InputText, Textarea | 307 | 12 | `sc-input` | Ready |
 | Select | 161 | 12 | `sc-select`, `enhanceCombobox` | Ready. Follows values set from code |
-| Dialog, ConfirmDialog | 201 | 10 | `sc-dialog`, `confirmDialog`, `confirmAction` | Ready. Fixed header and actions with a scrolling body. Missing dragging and resizing |
+| Dialog, ConfirmDialog | 201 | 10 | `sc-dialog`, `openDialog`, `makeDialogMovable`, `confirmDialog`, `confirmAction` | Ready |
 | FloatLabel, IconField | 162 | 10 | `sc-float`, `sc-icon-field` | Ready |
 | Table, Paginator | 137 | 11 | `enhanceTable`, `enhancePager` | Local and remote paging, sorting, filters, selection, numbered pages. Row expansion, column filter menus, CSV export, local virtual scroll. Missing grouping and editing |
 | Tooltip | 116 | 6 | `bindTooltip` | Ready. Needs a one-line form without extra markup |
 | Toast, Message | 122 | 9 | `showToast`, `sc-message` | Ready |
 | Tag, Badge, Chip, Avatar | 127 | 5 | `sc-badge`, `sc-count`, `sc-chip`, `sc-avatar` | Ready |
 | Card, Divider, Toolbar, Skeleton, ProgressSpinner | 135 | 3 | `display.css` | Ready |
-| DynamicDialog | 64 | 3 | Native dialog hosted by the application | Pending |
+| DynamicDialog | 64 | 3 | `openDialog` on a dialog that the application renders | Ready. Resolves to the return value |
 | DatePicker | 36 | 6 | `enhanceDatePicker`, `enhanceDateRange` | Dates, ranges, date and time, months. Missing multiple dates |
 | Checkbox, ToggleSwitch, RadioButton, SelectButton | 80 | 4 | `sc-choice`, `sc-switch`, `sc-segmented` | Ready |
 | MultiSelect, AutoComplete | 32 | 5 | `enhanceCombobox` | Local and remote options, select all |

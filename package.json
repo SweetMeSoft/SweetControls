@@ -46,6 +46,10 @@
       "types": "./src/dialog.d.ts",
       "default": "./src/dialog.js"
     },
+    "./dialog-move": {
+      "types": "./src/dialog-move.d.ts",
+      "default": "./src/dialog-move.js"
+    },
     "./datepicker.css": "./src/datepicker.css",
     "./datepicker": {
       "types": "./src/datepicker.d.ts",

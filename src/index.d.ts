@@ -2,6 +2,7 @@ export * from "./combobox.js";
 export * from "./csv.js";
 export * from "./datepicker.js";
 export * from "./dialog.js";
+export * from "./dialog-move.js";
 export * from "./files.js";
 export * from "./forms.js";
 export * from "./menu.js";

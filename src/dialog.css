@@ -37,4 +37,23 @@
     padding: 0.75rem clamp(1rem, 4vw, 1.5rem);
     border-block-start: 1px solid var(--sc-divider);
   }
+
+  .sc-dialog[data-movable] > .sc-dialog-header { cursor: move; touch-action: none; user-select: none; }
+  .sc-dialog[data-resizable] {
+    min-inline-size: min(16rem, 100% - 2rem);
+    max-inline-size: calc(100% - 2rem);
+    min-block-size: 10rem;
+  }
+  .sc-dialog[data-resizable]::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    background: linear-gradient(135deg, transparent 60%, var(--sc-border) 60% 66%, transparent 66% 76%, var(--sc-border) 76% 82%, transparent 82%);
+    cursor: nwse-resize;
+    touch-action: none;
+  }
+  .sc-dialog[data-resizable]:dir(rtl)::after { scale: -1 1; cursor: nesw-resize; }
 }
